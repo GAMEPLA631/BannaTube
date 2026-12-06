@@ -463,6 +463,125 @@
       background: var(--bg-elevated); color: var(--yt-blue);
     }
 
+    /* ======================================================================
+       HUDOBNÁ KARTA & TABUĽKA ROZPOZNÁVANIA HUDBY (Nový modul podľa požiadavky)
+       ====================================================================== */
+    .music-recognition-card {
+      position: relative;
+      background: linear-gradient(145deg, #16161d, #0d0d12);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      padding: 18px;
+      margin: 18px 0;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.55);
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .music-card-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #111115;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      z-index: 5;
+      transition: var(--transition);
+    }
+    .music-card-close:hover { transform: scale(1.08); background: #f4f4f5; }
+
+    .music-cover-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: #000;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+    }
+    .music-cover-box img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .music-cover-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, transparent 38%, rgba(0,0,0,0.88) 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px;
+    }
+    .music-album-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      align-self: flex-start;
+      background: rgba(12, 12, 16, 0.68);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .music-note-svg {
+      width: 15px; height: 15px; flex-shrink: 0;
+      filter: drop-shadow(0 0 6px var(--accent-glow));
+    }
+    .music-cover-title {
+      font-size: 1.32rem; font-weight: 800; line-height: 1.15;
+      color: #ffffff; margin-bottom: 4px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+    }
+    .music-cover-artist {
+      font-size: 0.9rem; color: #e4e4e7; font-weight: 500;
+    }
+
+    .music-meta-panel {
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-width: 0; padding-right: 26px;
+    }
+    .music-panel-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .music-panel-head h3 {
+      font-size: 1.02rem; font-weight: 800;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .music-status-pill {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 99px;
+      background: rgba(62, 166, 255, 0.14);
+      color: var(--yt-blue);
+      border: 1px solid rgba(62, 166, 255, 0.3);
+    }
+    .music-info-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .music-info-table tr { border-bottom: 1px solid var(--border); }
+    .music-info-table tr:last-child { border-bottom: none; }
+    .music-info-table th {
+      width: 155px; text-align: left; padding: 9px 12px;
+      color: var(--text-muted); font-weight: 600; font-size: 0.79rem;
+      background: rgba(255,255,255,0.02); vertical-align: top;
+    }
+    .music-info-table td {
+      padding: 9px 12px; color: var(--text-main); word-break: break-word; line-height: 1.4;
+    }
+    .music-panel-footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .music-recognition-card { grid-template-columns: 1fr; }
+      .music-cover-box { max-width: 280px; }
+      .music-meta-panel { padding-right: 0; }
+    }
+
     .notes-box, .comments-box {
       background: var(--bg-surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; margin-top: 16px;
@@ -743,6 +862,7 @@
                 <button class="pill-btn" id="watchDislikeBtn">👎</button>
                 <button class="pill-btn" id="watchLaterBtn">🔖 Neskôr</button>
                 <button class="pill-btn" id="watchPlaylistBtn">➕ Playlist</button>
+                <button class="pill-btn" id="watchMusicToggleBtn" title="Zobraziť hudobnú tabuľku">🎵 Hudba</button>
                 <button class="pill-btn" id="theaterBtn" title="Kino režim (T)">🖥️ Kino</button>
                 <button class="pill-btn" id="pipBtn" title="Mini-prehrávač (M)">🗔 Mini</button>
                 <button class="pill-btn" id="sleepTimerBtn">⏱️ Časovač</button>
@@ -750,6 +870,9 @@
                 <a class="pill-btn" id="externalLinkBtn" target="_blank" rel="noopener">↗ YouTube</a>
               </div>
             </div>
+
+            <!-- HUDOBNÁ TABUĽKA & ROZPOZNÁVAČ HUDBY (Každé video má túto kartu) -->
+            <div id="watchMusicCardWrap"></div>
 
             <div class="desc-box">
               <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -957,6 +1080,13 @@
     </div>
   </div>
 
+  <!-- MUSIC CARD QUICK MODAL (Otvorí hudobnú tabuľku priamo z mriežky) -->
+  <div class="modal-backdrop" id="musicCardModal">
+    <div class="modal" style="max-width:780px; padding:18px;">
+      <div id="musicCardModalBody"></div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
@@ -974,15 +1104,17 @@
         category: 'Tech & AI', duration: '14:22', durationSec: 862, views: 3420000, likes: 185000,
         publishedAt: '2026-11-28T16:00:00Z', tags: ['tech', 'ai', 'smartfony', 'recenzia', 'mkbhd'],
         description: 'Detailný pohľad na najnovšie technologické trendy, AI čipy a budúcnosť mobilných zariadení.',
-        thumbnail: 'https://i.ytimg.com/vi/M7FIvfx5J10/hqdefault.jpg'
+        thumbnail: 'https://i.ytimg.com/vi/M7FIvfx5J10/hqdefault.jpg',
+        license: 'youtube'
       },
       {
         id: 'aircAruvnKk', title: 'Ako fungujú neurónové siete a hlboké učenie?',
         channel: '3Blue1Brown', channelId: 'UCYO_jab_esuFRV4b17AJtAw',
         category: 'Veda', duration: '19:13', durationSec: 1153, views: 19400000, likes: 590000,
         publishedAt: '2026-10-15T12:00:00Z', tags: ['ai', 'matematika', 'veda', 'programovanie'],
-        description: 'Vizuálne vysvetlenie neurónových sietí a algoritmov strojového učenia.',
-        thumbnail: 'https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg'
+        description: 'Vizuálne vysvetlenie neurónových sietí a algoritmov strojového učenia.\nHudba: Vincent Rubinetti - Grant\'s Theme (Album: 3Blue1Brown Soundtrack)',
+        thumbnail: 'https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg',
+        license: 'youtube'
       },
       {
         id: '0e3GPea1Tyg', title: 'Prežil som 50 hodín v extrémnych podmienkach!',
@@ -990,23 +1122,35 @@
         category: 'Vlogy', duration: '16:40', durationSec: 1000, views: 145000000, likes: 4800000,
         publishedAt: '2026-12-01T18:00:00Z', tags: ['mrbeast', 'challenge', 'vlog', 'zabava'],
         description: 'Najväčšia výzva roka s obrovskou produkciou a nečakaným finále.',
-        thumbnail: 'https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg'
+        thumbnail: 'https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg',
+        license: 'youtube'
       },
       {
         id: 'jfKfPfyJRdk', title: 'Lofi Hip Hop Radio — Hudba na sústredenie a coding',
         channel: 'Lofi Girl', channelId: 'UCSJ4gkVC6NrvII8umztf0Ow',
         category: 'Hudba', duration: 'LIVE', durationSec: 3600, views: 89000000, likes: 2100000,
         publishedAt: '2026-12-05T08:00:00Z', tags: ['hudba', 'lofi', 'chill', 'coding'],
-        description: 'Nepretržitý mix relaxačných beatov pre prácu, štúdium aj oddych.',
-        thumbnail: 'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg'
+        description: 'Nepretržitý mix relaxačných beatov pre prácu, štúdium aj oddych.\nSong: Lofi Chill Beats\nArtist: Lofi Girl\nAlbum: Beats to Relax/Study To\nLicensed to YouTube by: Lofi Records',
+        thumbnail: 'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg',
+        license: 'youtube'
       },
       {
-        id: 'dQw4w9WgXcQ', title: 'Klasika internetu v 4K remastrovanej verzii',
-        channel: 'Official Music Vault', channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw',
+        id: 'dQw4w9WgXcQ', title: 'Rick Astley - Never Gonna Give You Up (4K Remaster)',
+        channel: 'Rick Astley', channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw',
         category: 'Hudba', duration: '03:33', durationSec: 213, views: 1600000000, likes: 18000000,
         publishedAt: '2026-09-10T10:00:00Z', tags: ['hudba', 'retro', 'pop', '4k'],
-        description: 'Legendárny hudobný videoklip v najvyššej obrazovej kvalite.',
-        thumbnail: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg'
+        description: 'Legendárny hudobný videoklip v najvyššej obrazovej kvalite.\nSong: Never Gonna Give You Up\nArtist: Rick Astley\nAlbum: Whenever You Need Somebody\nLicensed to YouTube by: SME (on behalf of RCA/Legacy)',
+        thumbnail: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
+        license: 'youtube'
+      },
+      {
+        id: 'JRfuAukYTKg', title: 'David Guetta - Titanium ft. Sia (Official Video)',
+        channel: 'David Guetta', channelId: 'UC1l7rFQWYT4d8v2lH2V8jfw',
+        category: 'Hudba', duration: '04:05', durationSec: 245, views: 1950000000, likes: 12400000,
+        publishedAt: '2026-11-29T19:00:00Z', tags: ['david guetta', 'sia', 'edm', 'hudba', 'listen'],
+        description: 'Provided to YouTube by Parlophone France\n\nTitanium (feat. Sia) · David Guetta\n\nListen (Deluxe) / Nothing but the Beat\n\n℗ 2011 What A Music Ltd, licence exclusive Parlophone / Warner Music France',
+        thumbnail: 'https://i.ytimg.com/vi/JRfuAukYTKg/hqdefault.jpg',
+        license: 'youtube'
       },
       {
         id: 'LXb3EKWsInQ', title: 'Kostarika v 4K HDR — Príroda ako na Netflixe',
@@ -1014,23 +1158,26 @@
         category: 'Filmy & Šport', duration: '05:14', durationSec: 314, views: 74000000, likes: 920000,
         publishedAt: '2026-11-11T14:00:00Z', tags: ['4k', 'hdr', 'priroda', 'film'],
         description: 'Ukážka filmovej 4K 60fps kamery z divokej prírody Kostariky.',
-        thumbnail: 'https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg'
+        thumbnail: 'https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg',
+        license: 'youtube'
       },
       {
         id: 'bNpx7gpSqbY', title: 'Kurzgesagt: Čo sa stane, ak sa zrazia dve čierne diery?',
         channel: 'Kurzgesagt – In a Nutshell', channelId: 'UCsXVk37bltHxD1rDPwtNM8Q',
         category: 'Veda', duration: '11:08', durationSec: 668, views: 21500000, likes: 890000,
         publishedAt: '2026-11-22T15:00:00Z', tags: ['vesmir', 'veda', 'animacia', 'kurzgesagt'],
-        description: 'Vedecky presná animácia najextrémnejších udalostí vo vesmíre.',
-        thumbnail: 'https://i.ytimg.com/vi/bNpx7gpSqbY/hqdefault.jpg'
+        description: 'Vedecky presná animácia najextrémnejších udalostí vo vesmíre.\nSong: Cosmic Collapse\nArtist: Epic Mountain\nAlbum: Kurzgesagt Vol. 6',
+        thumbnail: 'https://i.ytimg.com/vi/bNpx7gpSqbY/hqdefault.jpg',
+        license: 'youtube'
       },
       {
         id: 'aqz-KE-bpKQ', title: 'Big Buck Bunny — Krátky 3D animovaný film (60fps)',
         channel: 'Blender Foundation', channelId: 'UCSMOQeBJ2RAnuFungnQOxLg',
         category: 'Gaming', duration: '00:55', durationSec: 55, views: 12000000, likes: 340000,
         publishedAt: '2026-12-03T11:00:00Z', tags: ['3d', 'animacia', 'shorts', 'blender'],
-        description: 'Rýchla ukážka open-source 3D animácie v 60 snímkach za sekundu.',
-        thumbnail: 'https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg'
+        description: 'Rýchla ukážka open-source 3D animácie v 60 snímkach za sekundu.\nSong: Big Buck Bunny Theme\nArtist: Jan Morgenstern\nAlbum: Peach Open Movie Soundtrack',
+        thumbnail: 'https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg',
+        license: 'creativeCommon'
       }
     ];
 
@@ -1119,7 +1266,8 @@
       syncTimer: null,
       sleepTimer: null,
       theme: 'netflix',
-      miniActive: false
+      miniActive: false,
+      musicCardHidden: false
     };
 
     function createDefaultProfile(userId) {
@@ -1128,10 +1276,10 @@
         likedIds: [],
         dislikedIds: [],
         watchLaterIds: [],
-        subscriptions: [], // { channelId, channel }
-        history: [], // { videoId, watchedAt, progress }
+        subscriptions: [],
+        history: [],
         playlists: [{ id: 'fav', name: 'Obľúbené klipy', videoIds: [] }],
-        notes: {}, // videoId: string
+        notes: {},
         searchHistory: [],
         affinities: { tags: {}, categories: {}, channels: {} }
       };
@@ -1183,7 +1331,6 @@
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
       }
-      // Fallback pre file:// bez crypto.subtle
       let h = 2166136261;
       for (let i = 0; i < pw.length; i++) {
         h ^= pw.charCodeAt(i);
@@ -1193,26 +1340,357 @@
     }
 
     /* ==========================================================================
-       4. ODPORÚČACÍ ALGORITMUS & AUTO-SYNC ENGINE (YouTube API v3)
+       4. ROZPOZNÁVAČ HUDBY & EXTRAKTOR Z YOUTUBE DATA API V3 + POPISU + NÁZVU
+       ========================================================================== */
+    const MODERN_NOTE_SVG = `
+      <svg class="music-note-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="btNoteGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ff3b5c"/>
+            <stop offset="100%" stop-color="#3ea6ff"/>
+          </linearGradient>
+        </defs>
+        <path d="M9 18V5l12-2v13" stroke="url(#btNoteGrad)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3" fill="url(#btNoteGrad)"/>
+        <circle cx="18" cy="16" r="3" fill="url(#btNoteGrad)"/>
+      </svg>`;
+
+    function cleanVideoTitleForTrack(title = '') {
+      return title
+        .replace(/\[[^\]]*\]/g, '')
+        .replace(/\((?:official\s*(?:music\s*)?video|audio|lyrics?|hd|4k|remaster(?:ed)?|visualizer|live)[^)]*\)/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function parseMusicFromMetadata(video) {
+      const desc = video.description || '';
+      const rawTitle = video.title || 'Neznáme video';
+      const cleanedTitle = cleanVideoTitleForTrack(rawTitle);
+      const cleanChannel = (video.channel || 'Neznámy interpret').replace(/\s*-\s*Topic$/i, '').replace(/VEVO$/i, '').trim();
+
+      let song = '';
+      let artist = '';
+      let album = '';
+      let license = '';
+      let musicSummary = '';
+
+      // 1) Detekcia YouTube "Provided to YouTube by ..." bloku
+      if (/Provided to YouTube by/i.test(desc)) {
+        const lines = desc.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const provLine = lines.find(l => /^Provided to YouTube by/i.test(l));
+        const trackArtistLine = lines.find(l => l.includes('·'));
+        if (trackArtistLine) {
+          const parts = trackArtistLine.split('·').map(p => p.trim());
+          song = parts[0] || '';
+          artist = parts.slice(1).join(', ') || '';
+          const idx = lines.indexOf(trackArtistLine);
+          if (idx >= 0 && lines[idx + 1] && !/^(℗|©|Released on|Auto-generated)/i.test(lines[idx + 1])) {
+            album = lines[idx + 1];
+          }
+        }
+        const copyrightLine = lines.find(l => /^(℗|©)/.test(l));
+        if (copyrightLine || provLine) {
+          license = [copyrightLine, provLine].filter(Boolean).join(' • ');
+        }
+      }
+
+      // 2) Detekcia kľúčových polí z popisu videa (SK / CZ / EN)
+      const pickField = (regex) => {
+        const m = desc.match(regex);
+        return m ? m[1].trim() : '';
+      };
+      if (!song) song = pickField(/(?:^|\n)\s*(?:Song|Track|Skladba|Píseň|Hudba|Music)\s*[:\-–]\s*(.+)/i);
+      if (!artist) artist = pickField(/(?:^|\n)\s*(?:Artist|Interpret|Umelec|Singer|Autor)\s*[:\-–]\s*(.+)/i);
+      if (!album) album = pickField(/(?:^|\n)\s*(?:Album|LP|EP)\s*[:\-–]\s*(.+)/i);
+      if (!license) license = pickField(/(?:^|\n)\s*(?:Licensed to YouTube by|Licencia|License|Copyright)\s*[:\-–]?\s*(.+)/i);
+
+      // 3) Ak stále chýba interpret / skladba, rozparsuj názov videa (napr. "Interpret - Skladba")
+      if (!song || !artist) {
+        const splitMatch = cleanedTitle.match(/^(.+?)\s+[-–—|:]\s+(.+)$/);
+        if (splitMatch) {
+          if (!artist) artist = splitMatch[1].trim();
+          if (!song) song = splitMatch[2].trim();
+        } else {
+          if (!song) song = cleanedTitle || rawTitle;
+          if (!artist) artist = cleanChannel;
+        }
+      }
+
+      // 4) Album fallback & licencia z YouTube Data API status.license
+      const isMusicCategory = video.category === 'Hudba' || video.categoryId === '10' ||
+        (video.topicCategories || []).some(u => /music/i.test(u));
+
+      if (!album) {
+        album = isMusicCategory ? `${song} (Single / Album)` : `Soundtrack / Audio z videa (${cleanChannel})`;
+      }
+
+      if (!license) {
+        license = video.license === 'creativeCommon'
+          ? 'Creative Commons Attribution (opätovné použitie povolené)'
+          : 'Štandardná licencia YouTube (YouTube Data API v3)';
+      }
+
+      // 5) Popis a hudba vo videu (Topics + popis)
+      const topicNames = (video.topicCategories || [])
+        .map(u => decodeURIComponent(u.split('/').pop() || '').replace(/_/g, ' '))
+        .filter(Boolean);
+
+      const descPreview = desc.replace(/\s+/g, ' ').trim();
+      musicSummary = [
+        topicNames.length ? `Žáner/Témy: ${topicNames.join(', ')}` : (isMusicCategory ? 'Kategória: Hudba (YouTube Music)' : `Kategória: ${video.category || 'Video'}`),
+        descPreview ? descPreview.slice(0, 210) + (descPreview.length > 210 ? '…' : '') : 'Popis videa neobsahuje doplnkový text.'
+      ].join(' — ');
+
+      return {
+        song: song || rawTitle,
+        album,
+        artist: artist || cleanChannel,
+        license,
+        videoTitle: rawTitle,
+        descriptionSummary: musicSummary,
+        coverUrl: video.musicInfo?.coverUrl || video.thumbnail,
+        source: video.musicInfo?.source || 'Lokálny analyzátor popisu & názvu videa',
+        recognizedAt: new Date().toISOString()
+      };
+    }
+
+    async function recognizeMusicViaYouTubeAPI(video, { forceApi = false } = {}) {
+      if (!video) return null;
+      let parsed = parseMusicFromMetadata(video);
+
+      if (!state.apiConfig.apiKey) {
+        video.musicInfo = parsed;
+        await dbPut('videos', video);
+        return parsed;
+      }
+
+      const apiKey = state.apiConfig.apiKey.trim();
+      try {
+        // Krok 1: Získanie kompletných YouTube Data API v3 dát (status.license, topicDetails, snippet)
+        if (forceApi || !video.apiEnriched) {
+          const detUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics,status,topicDetails&id=${encodeURIComponent(video.id)}&key=${encodeURIComponent(apiKey)}`;
+          const detRes = await fetch(detUrl);
+          if (detRes.ok) {
+            const detData = await detRes.json();
+            const item = detData.items?.[0];
+            if (item) {
+              video.title = item.snippet?.title || video.title;
+              video.channel = item.snippet?.channelTitle || video.channel;
+              video.description = item.snippet?.description || video.description;
+              video.categoryId = item.snippet?.categoryId || video.categoryId;
+              video.license = item.status?.license || video.license;
+              video.topicCategories = item.topicDetails?.topicCategories || video.topicCategories || [];
+              video.apiEnriched = true;
+              state.apiConfig.quotaToday += 1;
+              parsed = parseMusicFromMetadata(video);
+              parsed.source = 'YouTube Data API v3 (Popis, Licencia & Názov videa)';
+            }
+          }
+        }
+
+        // Krok 2: Ak album alebo distribútorská licencia neboli priamo v popise, komunikuj s YouTube Music Recognizerom (Topic / Official Audio vyhľadávanie cez API)
+        const needsMusicLookup = forceApi || /\(Single \/ Album\)|Soundtrack \/ Audio/i.test(parsed.album);
+        if (needsMusicLookup) {
+          const recQuery = `${parsed.artist} ${parsed.song} Provided to YouTube by`.trim();
+          const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=3&q=${encodeURIComponent(recQuery)}&key=${encodeURIComponent(apiKey)}`;
+          const sRes = await fetch(searchUrl);
+          state.apiConfig.quotaToday += 100;
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            const matchIds = (sData.items || []).map(i => i.id?.videoId).filter(Boolean);
+            if (matchIds.length) {
+              const mDetUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,status,topicDetails&id=${matchIds.join(',')}&key=${encodeURIComponent(apiKey)}`;
+              const mDetRes = await fetch(mDetUrl);
+              state.apiConfig.quotaToday += 1;
+              if (mDetRes.ok) {
+                const mData = await mDetRes.json();
+                const best = (mData.items || []).find(it => /Provided to YouTube by/i.test(it.snippet?.description || '')) || mData.items?.[0];
+                if (best) {
+                  const tempVid = {
+                    ...video,
+                    title: best.snippet?.title || video.title,
+                    channel: best.snippet?.channelTitle || video.channel,
+                    description: best.snippet?.description || video.description,
+                    categoryId: best.snippet?.categoryId || '10',
+                    license: best.status?.license || video.license,
+                    topicCategories: best.topicDetails?.topicCategories || video.topicCategories
+                  };
+                  const recognized = parseMusicFromMetadata(tempVid);
+                  parsed.song = recognized.song || parsed.song;
+                  parsed.artist = recognized.artist || parsed.artist;
+                  if (!/\(Single \/ Album\)|Soundtrack \/ Audio/i.test(recognized.album)) {
+                    parsed.album = recognized.album;
+                  }
+                  if (recognized.license && !/Štandardná licencia YouTube/.test(recognized.license)) {
+                    parsed.license = recognized.license;
+                  }
+                  parsed.coverUrl = best.snippet?.thumbnails?.maxres?.url || best.snippet?.thumbnails?.high?.url || parsed.coverUrl;
+                  parsed.source = 'YouTube Data API v3 • Music Recognizer (Topic & Metadata)';
+                }
+              }
+            }
+          }
+        }
+
+        await dbPut('settings', { key: 'apiConfig', value: state.apiConfig });
+        updateSyncIndicator();
+      } catch (err) {
+        console.warn('Music recognizer fallback:', err);
+      }
+
+      video.musicInfo = parsed;
+      await dbPut('videos', video);
+      return parsed;
+    }
+
+    function buildMusicCardHTML(video, info, { isModal = false } = {}) {
+      const closeAction = isModal
+        ? `closeModal('musicCardModal')`
+        : `hideWatchMusicCard()`;
+      return `
+        <div class="music-recognition-card">
+          <button class="music-card-close" onclick="${closeAction}" title="Zavrieť">✕</button>
+
+          <div class="music-cover-box">
+            <img src="${escapeHtml(info.coverUrl || video.thumbnail)}" alt="${escapeHtml(info.album)}" />
+            <div class="music-cover-overlay">
+              <div class="music-album-badge">
+                ${MODERN_NOTE_SVG}
+                <span>Album</span>
+              </div>
+              <div>
+                <div class="music-cover-title">${escapeHtml(info.album)}</div>
+                <div class="music-cover-artist">${escapeHtml(info.artist)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="music-meta-panel">
+            <div>
+              <div class="music-panel-head">
+                <h3>${MODERN_NOTE_SVG} <span>Hudba v tomto videu</span></h3>
+                <span class="music-status-pill">${escapeHtml(info.source)}</span>
+              </div>
+
+              <table class="music-info-table">
+                <tr>
+                  <th>Názov skladby</th>
+                  <td><strong>${escapeHtml(info.song)}</strong></td>
+                </tr>
+                <tr>
+                  <th>Album</th>
+                  <td>${escapeHtml(info.album)}</td>
+                </tr>
+                <tr>
+                  <th>Interpret</th>
+                  <td>${escapeHtml(info.artist)}</td>
+                </tr>
+                <tr>
+                  <th>Licencia</th>
+                  <td>${escapeHtml(info.license)}</td>
+                </tr>
+                <tr>
+                  <th>Názov videa</th>
+                  <td>${escapeHtml(info.videoTitle)}</td>
+                </tr>
+                <tr>
+                  <th>Hudba &amp; Popis</th>
+                  <td>${escapeHtml(info.descriptionSummary)}</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="music-panel-footer">
+              <span style="font-size:0.75rem; color:var(--text-muted);">Dáta zosynchronizované z YouTube Data API v3 + názvu a popisu</span>
+              <button class="pill-btn primary" onclick="triggerManualMusicRecognition('${escapeHtml(video.id)}', ${isModal})" style="padding:6px 12px; font-size:0.78rem;">
+                🔍 Rozpoznať cez YouTube API
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function renderWatchMusicCard(video) {
+      const wrap = document.getElementById('watchMusicCardWrap');
+      if (!wrap || !video) return;
+      if (state.musicCardHidden) {
+        wrap.innerHTML = `<div style="margin:12px 0;"><button class="pill-btn" onclick="showWatchMusicCard()">🎵 Zobraziť hudobnú tabuľku (${escapeHtml(video.musicInfo?.song || video.title)})</button></div>`;
+        return;
+      }
+      const initial = video.musicInfo || parseMusicFromMetadata(video);
+      wrap.innerHTML = buildMusicCardHTML(video, initial, { isModal: false });
+
+      if (state.apiConfig.apiKey && !video.apiEnriched) {
+        const enriched = await recognizeMusicViaYouTubeAPI(video);
+        if (state.currentVideoId === video.id && !state.musicCardHidden && enriched) {
+          wrap.innerHTML = buildMusicCardHTML(video, enriched, { isModal: false });
+        }
+      }
+    }
+
+    window.hideWatchMusicCard = () => {
+      state.musicCardHidden = true;
+      const v = state.videos.find(x => x.id === state.currentVideoId);
+      if (v) renderWatchMusicCard(v);
+    };
+
+    window.showWatchMusicCard = () => {
+      state.musicCardHidden = false;
+      const v = state.videos.find(x => x.id === state.currentVideoId);
+      if (v) renderWatchMusicCard(v);
+    };
+
+    window.openVideoMusicModal = async (videoId) => {
+      const video = state.videos.find(v => v.id === videoId);
+      if (!video) return;
+      const body = document.getElementById('musicCardModalBody');
+      const initial = video.musicInfo || parseMusicFromMetadata(video);
+      body.innerHTML = buildMusicCardHTML(video, initial, { isModal: true });
+      openModal('musicCardModal');
+      if (state.apiConfig.apiKey && !video.apiEnriched) {
+        const enriched = await recognizeMusicViaYouTubeAPI(video);
+        if (enriched) body.innerHTML = buildMusicCardHTML(video, enriched, { isModal: true });
+      }
+    };
+
+    window.triggerManualMusicRecognition = async (videoId, isModal = false) => {
+      const video = state.videos.find(v => v.id === videoId);
+      if (!video) return;
+      if (!state.apiConfig.apiKey) {
+        const localParsed = parseMusicFromMetadata(video);
+        video.musicInfo = localParsed;
+        await dbPut('videos', video);
+        showToast('ℹ️ Analyzované z popisu a názvu. Pre hĺbkové rozpoznanie cez API zadaj YouTube API kľúč.');
+        if (isModal) document.getElementById('musicCardModalBody').innerHTML = buildMusicCardHTML(video, localParsed, { isModal: true });
+        else renderWatchMusicCard(video);
+        return;
+      }
+      showToast('🎵 Komunikujem s YouTube Data API Music Recognizerom...');
+      const res = await recognizeMusicViaYouTubeAPI(video, { forceApi: true });
+      if (res) {
+        showToast(`✅ Rozpoznané: ${res.artist} — ${res.song}`);
+        if (isModal) document.getElementById('musicCardModalBody').innerHTML = buildMusicCardHTML(video, res, { isModal: true });
+        else renderWatchMusicCard(video);
+      }
+    };
+
+    /* ==========================================================================
+       5. ODPORÚČACÍ ALGORITMUS & AUTO-SYNC ENGINE (YouTube API v3)
        ========================================================================== */
     function computeAlgoScore(video) {
       if (!state.profile) return 50;
       const aff = state.profile.affinities;
       let score = 20;
 
-      // Váha za kategóriu
       score += (aff.categories[video.category] || 0) * 6;
-      // Váha za kanál
       score += (aff.channels[video.channelId] || 0) * 8;
-      // Váha za odber kanála
       if (state.profile.subscriptions.some(s => s.channelId === video.channelId)) score += 25;
-      // Váha za tagy
       (video.tags || []).forEach(t => {
         score += (aff.tags[t.toLowerCase()] || 0) * 4;
       });
-      // Penalizácia ak dal user Dislike
       if (state.profile.dislikedIds.includes(video.id)) score -= 80;
-      // Bonus za like a čerstvosť
       if (state.profile.likedIds.includes(video.id)) score += 15;
       const daysOld = Math.max(0, (Date.now() - new Date(video.publishedAt || Date.now()).getTime()) / 86400000);
       score += Math.max(0, 20 - daysOld * 0.5);
@@ -1267,8 +1745,8 @@
           return;
         }
 
-        // Doplnenie detailov (dĺžka, zhliadnutia, tagy)
-        const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${ids.join(',')}&key=${encodeURIComponent(apiKey)}`;
+        // Doplnenie detailov vrátane status.license a topicDetails pre rozpoznávač hudby
+        const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics,status,topicDetails&id=${ids.join(',')}&key=${encodeURIComponent(apiKey)}`;
         const detRes = await fetch(detailsUrl);
         const detData = await detRes.json();
 
@@ -1276,13 +1754,17 @@
         for (const item of (detData.items || [])) {
           const dur = parseIsoDuration(item.contentDetails?.duration);
           const tags = (item.snippet?.tags || [searchQ]).slice(0, 8);
-          const inferredCat = inferCategory(item.snippet?.title + ' ' + tags.join(' '));
+          const inferredCat = item.snippet?.categoryId === '10' ? 'Hudba' : inferCategory(item.snippet?.title + ' ' + tags.join(' '));
           const videoObj = {
             id: item.id,
             title: item.snippet?.title || 'Bez názvu',
             channel: item.snippet?.channelTitle || 'YouTuber',
             channelId: item.snippet?.channelId || '',
             category: inferredCat,
+            categoryId: item.snippet?.categoryId || '',
+            license: item.status?.license || 'youtube',
+            topicCategories: item.topicDetails?.topicCategories || [],
+            apiEnriched: true,
             duration: dur.text,
             durationSec: dur.sec,
             views: parseInt(item.statistics?.viewCount || 0, 10),
@@ -1292,6 +1774,8 @@
             description: item.snippet?.description || '',
             thumbnail: item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url || `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`
           };
+          videoObj.musicInfo = parseMusicFromMetadata(videoObj);
+          videoObj.musicInfo.source = 'YouTube Data API v3 (Popis, Licencia & Názov videa)';
           await dbPut('videos', videoObj);
           const idx = state.videos.findIndex(v => v.id === videoObj.id);
           if (idx >= 0) state.videos[idx] = videoObj;
@@ -1339,7 +1823,7 @@
     }
 
     /* ==========================================================================
-       5. PROFILY, PRIHLASOVANIE & REGISTRÁCIA
+       6. PROFILY, PRIHLASOVANIE & REGISTRÁCIA
        ========================================================================== */
     async function saveProfile() {
       if (state.profile) await dbPut('profiles', state.profile);
@@ -1393,7 +1877,7 @@
     };
 
     /* ==========================================================================
-       6. RENDEROVANIE UI (Netflix Hero, Karusely, Shorts, Škálovateľná Mriežka)
+       7. RENDEROVANIE UI (Netflix Hero, Karusely, Shorts, Škálovateľná Mriežka)
        ========================================================================== */
     function getFilteredVideos() {
       let list = [...state.videos];
@@ -1454,6 +1938,7 @@
             <span class="algo-score-badge">${score}% zhoda</span>
             <span class="duration-badge">${escapeHtml(v.duration)}</span>
             <div class="card-quick-actions">
+              <button class="quick-mini-btn" onclick="event.stopPropagation(); openVideoMusicModal('${escapeHtml(v.id)}')" title="Hudobná tabuľka">🎵</button>
               <button class="quick-mini-btn" onclick="event.stopPropagation(); toggleWatchLater('${escapeHtml(v.id)}')" title="Pozrieť neskôr">🔖</button>
               <button class="quick-mini-btn" onclick="event.stopPropagation(); openPlaylistModal('${escapeHtml(v.id)}')" title="Pridať do playlistu">➕</button>
             </div>
@@ -1529,7 +2014,6 @@
       document.getElementById('forYouSection').style.display = showShelves ? 'block' : 'none';
       document.getElementById('shortsShelfSection').style.display = showShelves ? 'block' : 'none';
 
-      // Continue watching
       const histIds = (state.profile?.history || []).slice(0, 8).map(h => h.videoId);
       const contVideos = histIds.map(id => state.videos.find(v => v.id === id)).filter(Boolean);
       const contSec = document.getElementById('continueSection');
@@ -1540,11 +2024,9 @@
         contSec.style.display = 'none';
       }
 
-      // For you carousel
       const forYou = [...state.videos].sort((a,b) => computeAlgoScore(b) - computeAlgoScore(a)).slice(0, 10);
       document.getElementById('forYouCarousel').innerHTML = forYou.map(createVideoCardHTML).join('');
 
-      // Shorts shelf
       const shorts = state.videos.filter(v => v.durationSec > 0 && v.durationSec <= 75);
       document.getElementById('shortsShelf').innerHTML = (shorts.length ? shorts : state.videos.slice(0, 5)).map(v => `
         <div class="short-card" onclick="openVideo('${escapeHtml(v.id)}')">
@@ -1556,7 +2038,6 @@
         </div>
       `).join('');
 
-      // Main Grid
       const filtered = getFilteredVideos();
       document.getElementById('videoCountBadge').textContent = `${filtered.length} videí`;
       const grid = document.getElementById('videoGrid');
@@ -1566,7 +2047,7 @@
     }
 
     /* ==========================================================================
-       7. PREHRÁVAČ VIDEA, KINO REŽIM, MINI-PLAYER, KOMENTÁRE & POZNÁMKY
+       8. PREHRÁVAČ VIDEA, KINO REŽIM, MINI-PLAYER, KOMENTÁRE & POZNÁMKY
        ========================================================================== */
     function showBrowseView() {
       document.getElementById('watchView').style.display = 'none';
@@ -1578,8 +2059,8 @@
       const video = state.videos.find(v => v.id === videoId);
       if (!video) return;
       state.currentVideoId = videoId;
+      state.musicCardHidden = false;
 
-      // Vrátiť iframe z mini-playera späť do hlavného boxu
       const iframe = document.getElementById('ytIframe');
       const playerBox = document.getElementById('playerBox');
       if (iframe.parentElement !== playerBox) {
@@ -1608,20 +2089,20 @@
       document.getElementById('watchTags').innerHTML = (video.tags || []).map(t => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
       document.getElementById('videoNoteInput').value = state.profile.notes[videoId] || '';
 
-      // Uložiť do histórie a započítať AI váhu
       state.profile.history = state.profile.history.filter(h => h.videoId !== videoId);
       state.profile.history.unshift({ videoId, watchedAt: new Date().toISOString(), progress: Math.floor(Math.random() * 60) + 25 });
       if (state.profile.history.length > 100) state.profile.history.pop();
       await recordInteraction(video, 3);
 
       updateWatchActionButtons();
+      renderWatchMusicCard(video);
       renderComments(videoId);
       renderUpNext(videoId);
     };
 
     function updateWatchActionButtons() {
       const vid = state.currentVideoId;
-      const video = state.videos.find(v => v.id === vid);
+      const video = state.videos.find(x => x.id === vid);
       if (!video || !state.profile) return;
 
       const isLiked = state.profile.likedIds.includes(vid);
@@ -1731,10 +2212,10 @@
     };
 
     /* ==========================================================================
-       8. MODÁLY, ŠTATISTIKY, BACKUP & EVENTY
+       9. MODÁLY, ŠTATISTIKY, BACKUP & EVENTY
        ========================================================================== */
     function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    window.closeModal = function closeModal(id) { document.getElementById(id).classList.remove('open'); };
 
     function renderAnalytics() {
       const p = state.profile;
@@ -1761,13 +2242,11 @@
     }
 
     function bindEvents() {
-      // Kliknutia na karty (delegácia)
       document.addEventListener('click', (e) => {
         const card = e.target.closest('.video-card');
         if (card && card.dataset.vid) openVideo(card.dataset.vid);
       });
 
-      // Sidebar & navigácia
       document.getElementById('sidebarToggleBtn').onclick = () => {
         const sb = document.getElementById('sidebar');
         if (window.innerWidth <= 768) sb.classList.toggle('mobile-open');
@@ -1795,7 +2274,6 @@
         };
       });
 
-      // Téma
       const themes = ['netflix', 'amoled', 'neon'];
       document.getElementById('themeToggleBtn').onclick = () => {
         const next = themes[(themes.indexOf(state.theme) + 1) % themes.length];
@@ -1805,7 +2283,6 @@
         showToast(`🎨 Téma: ${next.toUpperCase()}`);
       };
 
-      // Vyhľadávanie + história vyhľadávania
       const searchIn = document.getElementById('searchInput');
       const histDrop = document.getElementById('searchHistoryDropdown');
       const runSearch = async (val) => {
@@ -1846,7 +2323,6 @@
       };
       document.getElementById('clearSearchBtn').onclick = () => { searchIn.value = ''; runSearch(''); };
 
-      // Hlasové vyhľadávanie
       document.getElementById('voiceSearchBtn').onclick = () => {
         const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!Speech) return showToast('Hlasové vyhľadávanie nie je podporované v tomto prehliadači.');
@@ -1861,14 +2337,12 @@
         showToast('🎙️ Počúvam...');
       };
 
-      // Škálovanie mriežky & radenie
       document.getElementById('gridScaleRange').oninput = (e) => {
         document.documentElement.style.setProperty('--grid-cols', e.target.value);
         document.getElementById('gridScaleVal').textContent = e.target.value + '×';
       };
       document.getElementById('sortSelect').onchange = (e) => { state.sortBy = e.target.value; renderAll(); };
 
-      // Hero tlačidlá
       document.getElementById('heroPlayBtn').onclick = () => openVideo(state.heroVideoId);
       document.getElementById('heroLaterBtn').onclick = () => toggleWatchLater(state.heroVideoId);
       document.getElementById('heroRefreshBtn').onclick = () => {
@@ -1876,15 +2350,18 @@
         if (rand) { state.heroVideoId = rand.id; renderHero(); }
       };
 
-      // Load more & Sync
       document.getElementById('syncNowBtn').onclick = () => syncYouTubeAPI();
       document.getElementById('loadMoreBtn').onclick = () => {
         if (state.apiConfig.apiKey) syncYouTubeAPI({ usePageToken: true });
         else showToast('Pre nekonečné načítavanie nových videí zadaj YouTube API kľúč.');
       };
 
-      // Watch akcie
       document.getElementById('backToBrowseBtn').onclick = showBrowseView;
+      document.getElementById('watchMusicToggleBtn').onclick = () => {
+        state.musicCardHidden = !state.musicCardHidden;
+        const v = state.videos.find(x => x.id === state.currentVideoId);
+        if (v) renderWatchMusicCard(v);
+      };
       document.getElementById('watchLikeBtn').onclick = async () => {
         const vid = state.currentVideoId;
         const v = state.videos.find(x => x.id === vid);
@@ -1925,7 +2402,6 @@
       document.getElementById('watchPlaylistBtn').onclick = () => openPlaylistModal(state.currentVideoId);
       document.getElementById('theaterBtn').onclick = () => document.getElementById('watchLayout').classList.toggle('theater');
 
-      // Mini-player presun iframe bez prerušenia
       document.getElementById('pipBtn').onclick = () => {
         const iframe = document.getElementById('ytIframe');
         document.getElementById('miniPlayerBody').appendChild(iframe);
@@ -1942,7 +2418,6 @@
         state.miniActive = false;
       };
 
-      // Časovač vypnutia
       document.getElementById('sleepTimerBtn').onclick = () => {
         const mins = prompt('Za koľko minút sa má prehrávanie zastaviť? (napr. 30, 0 pre zrušenie)', '30');
         if (mins === null) return;
@@ -1995,7 +2470,6 @@
         renderComments(state.currentVideoId);
       };
 
-      // Modály
       document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));
       document.getElementById('userProfileBtn').onclick = () => { renderSavedAccounts(); openModal('authModal'); };
       document.getElementById('apiModalBtn').onclick = () => {
@@ -2008,7 +2482,6 @@
       };
       document.getElementById('openAnalyticsNav').onclick = () => { renderAnalytics(); openModal('analyticsModal'); };
 
-      // Auth tabs & forms
       document.getElementById('tabLoginBtn').onclick = () => {
         document.getElementById('tabLoginBtn').classList.add('active');
         document.getElementById('tabRegisterBtn').classList.remove('active');
@@ -2058,7 +2531,6 @@
         showToast('Odhlásený do režimu Hosť');
       };
 
-      // API Config Save
       document.getElementById('saveApiConfigBtn').onclick = async () => {
         state.apiConfig.apiKey = document.getElementById('apiKeyInput').value.trim();
         state.apiConfig.topics = document.getElementById('syncTopicsInput').value.trim();
@@ -2071,7 +2543,6 @@
         else showToast('Nastavenia uložené');
       };
 
-      // Playlist creation
       document.getElementById('createPlaylistBtn').onclick = async () => {
         const inp = document.getElementById('newPlaylistName');
         const name = inp.value.trim();
@@ -2084,7 +2555,6 @@
         showToast(`📂 Playlist "${name}" vytvorený`);
       };
 
-      // Backup Export / Import / Clear
       document.getElementById('exportDbBtn').onclick = async () => {
         const dump = {
           videos: await dbGetAll('videos'),
@@ -2132,7 +2602,6 @@
         showToast('🔄 Preferencie algoritmu boli resetované');
       };
 
-      // Klávesové skratky
       document.addEventListener('keydown', (e) => {
         if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
           if (e.key === 'Escape') document.activeElement.blur();
@@ -2146,7 +2615,7 @@
     }
 
     /* ==========================================================================
-       9. ŠTART APLIKÁCIE
+       10. ŠTART APLIKÁCIE
        ========================================================================== */
     (async function boot() {
       const savedTheme = localStorage.getItem('bannatube_theme');
@@ -2157,7 +2626,6 @@
 
       await initDB();
 
-      // Načítať videá alebo nahrať seed videá
       let storedVideos = await dbGetAll('videos');
       if (!storedVideos.length) {
         for (const v of SEED_VIDEOS) await dbPut('videos', v);
@@ -2166,7 +2634,6 @@
       state.videos = storedVideos;
       state.comments = await dbGetAll('comments');
 
-      // Načítať API konfiguráciu
       const savedApi = await dbGet('settings', 'apiConfig');
       if (savedApi?.value) {
         state.apiConfig = { ...state.apiConfig, ...savedApi.value };
@@ -2177,7 +2644,6 @@
         }
       }
 
-      // Obnoviť prihláseného používateľa alebo hosťa
       const lastEmail = localStorage.getItem('bannatube_active_email');
       let user = lastEmail ? await dbGet('users', lastEmail) : null;
       if (!user) user = { email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H' };
