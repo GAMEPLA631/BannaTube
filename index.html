@@ -1,1591 +1,2191 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="sk" data-theme="netflix">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=0.85, maximum-scale=1.0, user-scalable=no">
-    <title>BannaTube - Unlimited Local Core PRO</title>
-    <!-- Supabase Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BANNATUBE — Modern Stream & YouTube AI Hub</title>
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-surface: #121216;
+      --bg-elevated: #1b1b22;
+      --bg-glass: rgba(18, 18, 22, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --text-main: #f5f5f7;
+      --text-muted: #a1a1aa;
+      --accent: #e50914;
+      --accent-hover: #ff1e2d;
+      --accent-glow: rgba(229, 9, 20, 0.35);
+      --yt-blue: #3ea6ff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --radius: 14px;
+      --sidebar-w: 240px;
+      --grid-cols: 4;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        :root {
-            --primary: #FFD700;
-            --primary-rgb: 255, 215, 0;
-            --primary-glow: rgba(255, 215, 0, 0.5);
-            --bg: #050507;
-            --surface: rgba(18, 18, 22, 0.85);
-            --card-bg: linear-gradient(180deg, rgba(30, 30, 35, 0.7) 0%, rgba(15, 15, 20, 0.9) 100%);
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --danger: #ff3366;
-            --success: #00e676;
-            --admin-color: #ff3366;
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --transition-speed: 0.4s;
-        }
+    [data-theme="amoled"] {
+      --bg-main: #000000;
+      --bg-surface: #070709;
+      --bg-elevated: #111115;
+      --bg-glass: rgba(0, 0, 0, 0.85);
+      --accent: #ff0033;
+    }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+    [data-theme="neon"] {
+      --bg-main: #070913;
+      --bg-surface: #0e1326;
+      --bg-elevated: #171f3b;
+      --bg-glass: rgba(14, 19, 38, 0.82);
+      --accent: #7c3aed;
+      --accent-hover: #8b5cf6;
+      --accent-glow: rgba(124, 58, 237, 0.4);
+    }
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            overflow-x: hidden;
-            line-height: 1.6;
-            font-size: 14px;
-            position: relative;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-        /* ===== PREMIUM CINEMATIC GRAIN OVERLAY ===== */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            opacity: 0.025;
-            z-index: 999999;
-            pointer-events: none;
-        }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: #2c2c35; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-        /* ===== ANIMATED MESH GRADIENT BACKGROUND ===== */
-        .bg-mesh {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-            background: radial-gradient(circle at 50% 0%, rgba(var(--primary-rgb), 0.05) 0%, transparent 70%);
-        }
-        .bg-mesh .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(140px);
-            opacity: 0.2;
-            animation: orbFloat 20s ease-in-out infinite alternate;
-        }
-        .bg-mesh .orb:nth-child(1) {
-            width: 700px; height: 700px;
-            background: var(--primary);
-            top: -10%; left: -10%;
-            animation-duration: 25s;
-        }
-        .bg-mesh .orb:nth-child(2) {
-            width: 600px; height: 600px;
-            background: var(--primary);
-            bottom: -20%; right: -10%;
-            animation-duration: 30s;
-            animation-delay: -5s;
-        }
-        .bg-mesh .orb:nth-child(3) {
-            width: 450px; height: 450px;
-            background: var(--admin-color);
-            top: 40%; left: 50%;
-            animation-duration: 22s;
-            animation-delay: -10s;
-            opacity: 0.08;
-        }
-        @keyframes orbFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(80px, -50px) scale(1.15); }
-            100% { transform: translate(-40px, 60px) scale(0.9); }
-        }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      outline: none;
+    }
+    button { cursor: pointer; border: none; background: none; }
 
-        /* ===== FLOATING PARTICLES ===== */
-        .particles-container {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .particle {
-            position: absolute;
-            width: 3px; height: 3px;
-            background: var(--primary);
-            border-radius: 50%;
-            opacity: 0;
-            box-shadow: 0 0 10px var(--primary);
-            animation: particleDrift linear infinite;
-        }
-        @keyframes particleDrift {
-            0% { opacity: 0; transform: translateY(100vh) scale(0); }
-            20% { opacity: 0.9; }
-            80% { opacity: 0.4; }
-            100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
-        }
+    /* HEADER */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 100;
+      gap: 16px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,0.05);
+      transition: var(--transition);
+      position: relative;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+    .logo {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 900; font-size: 1.25rem; letter-spacing: 0.8px;
+      cursor: pointer; user-select: none;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent), #ff512f);
+      padding: 4px 8px; border-radius: 8px;
+      font-size: 0.9rem; box-shadow: 0 0 18px var(--accent-glow);
+    }
+    .logo span b { color: var(--accent); }
 
-        /* ===== SLEEK SCROLLBARS ===== */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(var(--primary-rgb), 0.3);
-            border-radius: 10px;
-            border: 2px solid var(--bg);
-        }
-        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+    .search-wrap {
+      flex: 1; max-width: 580px;
+      display: flex; align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 6px 4px 16px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .search-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .search-wrap input {
+      flex: 1; background: transparent; border: none;
+      font-size: 0.95rem; padding: 6px 8px;
+    }
+    .search-history-dropdown {
+      position: absolute; top: 48px; left: 0; right: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px; display: none; z-index: 120;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .search-history-dropdown.open { display: block; }
+    .search-hist-item {
+      padding: 8px 12px; border-radius: 8px; font-size: 0.88rem;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer;
+    }
+    .search-hist-item:hover { background: rgba(255,255,255,0.07); }
 
-        .main-wrapper {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            width: 100%;
-            position: relative;
-            z-index: 1;
-        }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 99px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.85rem; font-weight: 600;
+      transition: var(--transition);
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.12); }
+    .pill-btn.primary {
+      background: var(--accent); border-color: transparent;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .pill-btn.primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-        .glass-card {
-            background: var(--surface);
-            backdrop-filter: blur(30px) saturate(150%);
-            -webkit-backdrop-filter: blur(30px) saturate(150%);
-            border: 1px solid var(--glass-border);
-            border-radius: 32px;
-            box-shadow: 
-                0 30px 60px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.2);
-            transition: var(--transition-speed);
-        }
+    .sync-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--warning);
+    }
+    .sync-dot.active { background: var(--success); box-shadow: 0 0 8px var(--success); }
+    .sync-dot.spinning { animation: pulse 1s infinite; background: var(--yt-blue); }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-        /* ===== BUTTONS WITH GLOW RIPPLE ===== */
-        button {
-            background: linear-gradient(135deg, var(--primary), #d4af37);
-            color: #050505; border: none; padding: 14px 28px; font-weight: 800;
-            border-radius: 18px; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            text-transform: uppercase; font-size: 12px; letter-spacing: 1.5px;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            position: relative;
-            z-index: 10;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(var(--primary-rgb), 0.3), inset 0 2px 0 rgba(255,255,255,0.3);
-        }
-        button::before {
-            content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
-            background: rgba(255,255,255,0.4); border-radius: 50%;
-            transform: translate(-50%, -50%); transition: width 0.6s ease-out, height 0.6s ease-out;
-        }
-        button:active::before { width: 400px; height: 400px; }
-        button:hover { 
-            transform: translateY(-3px); 
-            box-shadow: 0 12px 30px var(--primary-glow), 0 0 50px rgba(var(--primary-rgb), 0.2), inset 0 2px 0 rgba(255,255,255,0.4); 
-            background: linear-gradient(135deg, #fff3a1, var(--primary));
-        }
-        button:active { transform: scale(0.95); }
-        
-        button.secondary { 
-            background: rgba(255, 255, 255, 0.03); color: #fff; border: 1px solid var(--glass-border);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-        button.secondary:hover { 
-            background: rgba(255, 255, 255, 0.08); 
-            box-shadow: 0 0 25px rgba(var(--primary-rgb), 0.15);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        button.danger { background: linear-gradient(135deg, #ff3366, #cc0033); color: #fff; box-shadow: 0 8px 20px rgba(255, 51, 102, 0.3); }
-        button.danger:hover { box-shadow: 0 12px 30px rgba(255, 51, 102, 0.5), 0 0 40px rgba(255, 51, 102, 0.2); }
-        button.pro-btn { background: linear-gradient(135deg, var(--success), #00b35c); color: #000; font-size: 10px; padding: 10px 18px; border-radius: 14px; }
+    .avatar-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 4px 10px 4px 4px; border-radius: 99px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+    .avatar-circle {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      display: grid; place-items: center; font-weight: 700; font-size: 0.85rem;
+    }
 
-        /* ===== INPUTS WITH ANIMATED GLOW ===== */
-        input, select, textarea {
-            background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border);
-            color: white; padding: 16px 20px; border-radius: 18px; width: 100%; outline: none;
-            transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); font-size: 15px;
-            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
-        }
-        input:focus, select:focus { 
-            border-color: var(--primary); 
-            background: rgba(255, 255, 255, 0.06); 
-            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2), 0 0 20px var(--primary-glow), 0 0 40px rgba(var(--primary-rgb), 0.1);
-            transform: translateY(-2px);
-        }
+    /* LAYOUT */
+    .app-shell {
+      display: flex;
+      padding-top: 64px;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed; top: 64px; bottom: 0; left: 0;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      overflow-y: auto;
+      transition: transform var(--transition), width var(--transition);
+      z-index: 90;
+    }
+    .sidebar.collapsed { width: 74px; }
+    .sidebar.collapsed .nav-label,
+    .sidebar.collapsed .sidebar-section-title,
+    .sidebar.collapsed .sub-name { display: none; }
 
-        select {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ffffff'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 18px center;
-            background-size: 16px;
-            padding-right: 45px !important;
-        }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; gap: 14px;
+      padding: 10px 12px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+      transition: var(--transition); margin-bottom: 4px; text-align: left;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.06); color: var(--text-main); }
+    .nav-item.active {
+      background: linear-gradient(90deg, var(--accent-glow), transparent);
+      color: var(--text-main);
+      border-left: 3px solid var(--accent);
+    }
+    .sidebar-divider { height: 1px; background: var(--border); margin: 12px 6px; }
+    .sidebar-section-title {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-muted); padding: 6px 12px; font-weight: 700;
+    }
+    .sub-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 12px; border-radius: 8px; cursor: pointer;
+      font-size: 0.84rem; color: var(--text-muted);
+    }
+    .sub-item:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+    .sub-avatar {
+      width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+      background: var(--bg-elevated); flex-shrink: 0;
+      display: grid; place-items: center; font-size: 0.7rem; font-weight: 700;
+    }
 
-        .hidden { display: none !important; }
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 20px 28px 80px;
+      transition: margin-left var(--transition);
+      min-width: 0;
+    }
+    .sidebar.collapsed ~ .main-content { margin-left: 74px; }
 
-        /* ===== HEADER WITH ANIMATED UNDERLINE ===== */
-        header {
-            padding: 25px 0; display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            position: sticky; top: 0; background: rgba(5, 5, 7, 0.85); backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            z-index: 10000;
-        }
-        header::after {
-            content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
-            opacity: 0.5; animation: headerGlow 5s ease-in-out infinite;
-        }
-        @keyframes headerGlow {
-            0%, 100% { opacity: 0.2; transform: scaleX(0.8); }
-            50% { opacity: 0.8; transform: scaleX(1); }
-        }
+    /* HERO NETFLIX BANNER */
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex; align-items: flex-end;
+      margin-bottom: 26px;
+      border: 1px solid var(--border);
+      background: #000;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      filter: brightness(0.62) saturate(1.15);
+      transition: transform 6s ease;
+    }
+    .hero:hover .hero-bg { transform: scale(1.03); }
+    .hero-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(9,9,11,0.96) 0%, rgba(9,9,11,0.7) 48%, rgba(9,9,11,0.15) 100%),
+                  linear-gradient(0deg, var(--bg-main) 0%, transparent 50%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 36px; max-width: 660px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(229,9,20,0.2); border: 1px solid var(--accent);
+      color: #ff6b74; padding: 4px 12px; border-radius: 99px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.7px;
+      margin-bottom: 12px; text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+      font-weight: 800; line-height: 1.15; margin-bottom: 12px;
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;
+    }
+    .hero-desc {
+      font-size: 0.92rem; color: #d4d4d8; line-height: 1.5;
+      margin-bottom: 22px;
+      display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-        .logo { 
-            font-size: 28px; font-weight: 900; color: #fff; letter-spacing: -1.5px; 
-            cursor: pointer; transition: all 0.3s; display: flex; align-items: center;
-        }
-        .logo span { color: var(--primary); text-shadow: 0 0 20px var(--primary-glow); }
-        .logo:hover { transform: scale(1.02); text-shadow: 0 0 30px rgba(255,255,255,0.4); }
+    /* CHIPS & SCALABILITY TOOLBAR */
+    .chips-bar {
+      display: flex; align-items: center; gap: 10px;
+      overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .chips-bar::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 8px 16px; border-radius: 99px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+      transition: var(--transition);
+    }
+    .chip:hover { background: rgba(255,255,255,0.12); }
+    .chip.active { background: var(--text-main); color: #000; border-color: transparent; }
 
-        .auth-card { padding: 50px; max-width: 580px; margin: 80px auto; text-align: center; position: relative; z-index: 100; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 22px;
+      background: var(--bg-surface);
+      padding: 12px 16px; border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toolbar label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .toolbar select, .toolbar input[type="range"] {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.84rem;
+    }
 
-        /* ===== FACE DETECTOR ===== */
-        .face-scanner-wrap {
-            position: relative; width: 300px; height: 300px; margin: 30px auto;
-            border-radius: 50%; padding: 10px; border: 2px dashed var(--primary);
-            animation: scannerPulse 3s ease-in-out infinite;
-        }
-        @keyframes scannerPulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.2), inset 0 0 20px rgba(var(--primary-rgb), 0.1); }
-            50% { box-shadow: 0 0 50px rgba(var(--primary-rgb), 0.5), inset 0 0 40px rgba(var(--primary-rgb), 0.2); }
-        }
-        .face-video-container {
-            width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-            background: #000; border: 6px solid var(--primary); position: relative;
-        }
-        #face-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-        
-        .scanning-line {
-            position: absolute; left: 0; right: 0; height: 4px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
-            box-shadow: 0 0 30px var(--primary), 0 0 50px rgba(var(--primary-rgb), 0.4);
-            animation: face-scan 2.5s infinite ease-in-out;
-            z-index: 5;
-        }
-        @keyframes face-scan {
-            0% { top: -10%; opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { top: 110%; opacity: 0; }
-        }
+    /* NETFLIX CAROUSEL ROWS */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 24px 0 14px;
+    }
+    .section-title {
+      font-size: 1.18rem; font-weight: 700;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .badge-ai {
+      font-size: 0.72rem; padding: 3px 8px; border-radius: 6px;
+      background: rgba(62, 166, 255, 0.16); color: var(--yt-blue);
+      border: 1px solid rgba(62, 166, 255, 0.35);
+    }
 
-        .motion-bar-container {
-            width: 100%; height: 10px; background: rgba(255,255,255,0.05); border-radius: 20px;
-            margin-top: 25px; overflow: hidden; border: 1px solid var(--glass-border);
-        }
-        #motion-bar-fill { 
-            height: 100%; width: 0%; 
-            background: linear-gradient(90deg, var(--success), #00ff88); 
-            transition: width 0.1s linear; 
-            box-shadow: 0 0 15px var(--success);
-        }
+    .carousel-row {
+      display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px;
+      scroll-snap-type: x mandatory;
+    }
+    .carousel-row .video-card {
+      flex: 0 0 280px; scroll-snap-align: start;
+    }
 
-        /* ===== GRID & CARDS WITH 3D HOVER ===== */
-        .video-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); 
-            gap: 30px; 
-            padding: 40px 0; 
-        }
-        .video-card { 
-            background: var(--card-bg); 
-            border-radius: 28px; overflow: hidden; cursor: pointer;
-            border: 1px solid var(--glass-border); 
-            transition: all 0.4s cubic-bezier(0.25, 1.2, 0.25, 1);
-            position: relative;
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-        .video-card::before {
-            content: ""; position: absolute; inset: 0; border-radius: 28px;
-            padding: 2px; background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent, var(--primary));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude;
-            opacity: 0; transition: opacity 0.4s; pointer-events: none; z-index: 2;
-        }
-        .video-card:hover { 
-            transform: translateY(-12px) scale(1.03); 
-            box-shadow: 0 25px 50px rgba(0,0,0,0.7), 0 0 35px var(--primary-glow);
-        }
-        .video-card:hover::before { opacity: 1; }
-        
-        .video-thumb { 
-            width: 100%; aspect-ratio: 16/9; background: #0c0c0e; 
-            display: flex; align-items: center; justify-content: center; font-size: 45px; 
-            position: relative; overflow: hidden; transition: 0.4s;
-        }
-        .video-card:hover .video-thumb img { transform: scale(1.08); }
-        .video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-        
-        .video-thumb::after {
-            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
-            background: linear-gradient(transparent, rgba(15,15,20,1)); pointer-events: none;
-        }
-        .video-info { 
-            padding: 22px; position: relative; z-index: 3; 
-        }
-        .video-info b { display: block; line-height: 1.5; font-size: 15px; color: #fff; }
+    /* SHORTS SHELF */
+    .shorts-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; }
+    .short-card {
+      flex: 0 0 175px; border-radius: 14px; overflow: hidden;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      cursor: pointer; transition: var(--transition); position: relative;
+    }
+    .short-card:hover { transform: translateY(-4px) scale(1.02); border-color: var(--accent); }
+    .short-thumb {
+      width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block;
+      background: #111;
+    }
+    .short-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 12px;
+    }
+    .short-title { font-size: 0.82rem; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+    .short-meta { font-size: 0.72rem; color: var(--text-muted); }
 
-        /* ===== WATCH LATER BADGE ON CARD ===== */
-        .watch-later-badge {
-            position: absolute; top: 15px; right: 15px; z-index: 20;
-            background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            color: var(--primary); border: 1px solid rgba(var(--primary-rgb), 0.5);
-            width: 42px; height: 42px; border-radius: 14px;
-            display: flex; align-items: center; justify-content: center; font-size: 18px;
-            cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            pointer-events: auto !important; box-shadow: 0 5px 15px rgba(0,0,0,0.4);
-        }
-        .watch-later-badge:hover {
-            transform: scale(1.15) rotate(5deg); background: var(--primary); color: #000; box-shadow: 0 0 25px var(--primary-glow);
-        }
-        .watch-later-badge.is-saved { background: var(--primary); color: #000; box-shadow: 0 0 20px var(--primary-glow); }
+    /* SCALABLE VIDEO GRID */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      gap: 20px;
+    }
+    .video-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .video-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      border-color: rgba(255,255,255,0.22);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.55);
+      z-index: 2;
+    }
+    .thumb-wrap {
+      position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
+    }
+    .video-card:hover .thumb-wrap img { transform: scale(1.06); }
+    .duration-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(0,0,0,0.84); padding: 2px 7px; border-radius: 6px;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .algo-score-badge {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(229,9,20,0.9); padding: 2px 8px; border-radius: 99px;
+      font-size: 0.7rem; font-weight: 700;
+    }
+    .card-quick-actions {
+      position: absolute; top: 8px; right: 8px;
+      display: flex; gap: 6px; opacity: 0; transition: opacity 0.2s;
+    }
+    .video-card:hover .card-quick-actions { opacity: 1; }
+    .quick-mini-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(0,0,0,0.8); display: grid; place-items: center;
+      font-size: 0.8rem;
+    }
+    .quick-mini-btn:hover { background: var(--accent); }
 
-        /* ===== USER PROFILE CARD IN SEARCH ===== */
-        .user-card {
-            background: linear-gradient(145deg, rgba(var(--primary-rgb), 0.08), rgba(18, 18, 22, 0.95));
-            border: 1px solid rgba(var(--primary-rgb), 0.3); border-radius: 32px; padding: 25px;
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-            transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); cursor: pointer;
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-        }
-        .user-card:hover { 
-            transform: translateY(-8px) scale(1.04); 
-            border-color: var(--primary);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 40px rgba(var(--primary-rgb), 0.2); 
-        }
-        .user-card-avatar { 
-            width: 90px; height: 90px; border-radius: 28px; border: 3px solid var(--primary); 
-            margin-bottom: 18px; position: relative; overflow: hidden; box-shadow: 0 0 20px rgba(var(--primary-rgb),0.3);
-        }
+    .progress-bar-bg {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.2);
+    }
+    .progress-bar-fill { height: 100%; background: var(--accent); }
 
-        /* ===== ONLINE STATUS DOT ===== */
-        .online-dot {
-            width: 16px; height: 16px; background: var(--success); border-radius: 50%;
-            position: absolute; bottom: -4px; right: -4px; border: 3px solid var(--bg);
-            box-shadow: 0 0 12px var(--success); animation: onlinePulse 2.5s ease-in-out infinite;
-        }
-        @keyframes onlinePulse {
-            0%, 100% { box-shadow: 0 0 10px var(--success); transform: scale(1); }
-            50% { box-shadow: 0 0 25px var(--success), 0 0 40px rgba(0, 230, 118, 0.4); transform: scale(1.1); }
-        }
+    .card-body { padding: 12px 14px; display: flex; gap: 12px; flex: 1; }
+    .channel-avatar {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #27272a, #3f3f46);
+      display: grid; place-items: center; font-weight: 700; font-size: 0.85rem;
+      overflow: hidden;
+    }
+    .channel-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .card-info { min-width: 0; flex: 1; }
+    .card-title {
+      font-size: 0.92rem; font-weight: 600; line-height: 1.35;
+      margin-bottom: 5px;
+      display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-channel { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2px; }
+    .card-stats { font-size: 0.76rem; color: var(--text-muted); }
 
-        /* ===== ACTION CENTER ===== */
-        .action-center { 
-            position: fixed; bottom: 35px; right: 35px; 
-            display: flex; flex-direction: column; gap: 18px; z-index: 110000;
-        }
-        .action-fab {
-            width: 65px; height: 65px; border-radius: 24px; background: linear-gradient(135deg, rgba(30,30,35,0.9), rgba(15,15,20,0.9));
-            border: 1px solid var(--glass-border); color: var(--primary); display: flex;
-            align-items: center; justify-content: center; cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.7); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
-            pointer-events: auto !important; font-size: 24px; position: relative;
-        }
-        .action-fab::before {
-            content: ""; position: absolute; inset: 0; border-radius: 24px; padding: 2px;
-            background: linear-gradient(135deg, var(--primary), transparent);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: 0.3s;
-        }
-        .action-fab:hover { 
-            transform: scale(1.15) translateY(-5px); box-shadow: 0 20px 45px rgba(0,0,0,0.8), 0 0 35px var(--primary-glow); 
-        }
-        .action-fab:hover::before { opacity: 1; }
+    /* WATCH VIEW */
+    #watchView { display: none; }
+    .watch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      gap: 24px;
+    }
+    .watch-layout.theater { grid-template-columns: 1fr; }
+    .player-box {
+      position: relative; width: 100%; aspect-ratio: 16/9;
+      background: #000; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+    .watch-layout.theater .player-box { max-height: 76vh; }
+    .player-box iframe { width: 100%; height: 100%; border: 0; }
 
-        .status-badge { 
-            font-size: 10px; font-weight: 800; background: linear-gradient(135deg, var(--primary), #d4af37); color: #000; 
-            padding: 4px 10px; border-radius: 8px; text-transform: uppercase; 
-            box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.3); letter-spacing: 0.5px;
-        }
+    .watch-title { font-size: 1.35rem; font-weight: 700; margin: 16px 0 12px; line-height: 1.3; }
+    .watch-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .channel-block { display: flex; align-items: center; gap: 12px; }
+    .watch-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn.liked { background: rgba(34, 197, 94, 0.2); border-color: var(--success); color: var(--success); }
+    .pill-btn.disliked { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #ef4444; }
+    .pill-btn.subscribed { background: rgba(255,255,255,0.16); color: var(--text-main); }
 
-        .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
-        .reg-full-wide { grid-column: span 1; }
-        @media (min-width: 641px) { .reg-full-wide { grid-column: span 2; } }
-        .reg-label { font-size: 11px; text-transform: uppercase; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; display: block; letter-spacing: 1px; }
-        
-        /* ===== PLAYER OVERLAY WITH VIGNETTE ===== */
-        .player-overlay { 
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0,0,0,0.95); backdrop-filter: blur(35px); -webkit-backdrop-filter: blur(35px);
-            z-index: 120000; display: flex; align-items: center; justify-content: center; 
-        }
-        .player-wrapper { 
-            width: 95%; max-width: 1200px; aspect-ratio: 16/9; position: relative; 
-            border-radius: 36px; overflow: hidden; background: #000; 
-            border: 1px solid rgba(var(--primary-rgb),0.2);
-            box-shadow: 0 0 80px rgba(var(--primary-rgb), 0.2), 0 30px 80px rgba(0,0,0,0.8);
-        }
-        
-        .close-player-btn { 
-            position: absolute; top: 25px; right: 25px; z-index: 130000; 
-            background: rgba(255,255,255,0.1); color: #fff; width: 45px; height: 45px; 
-            border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); font-size: 20px; font-weight: 900; 
-            cursor: pointer; display: flex; align-items: center; justify-content: center; 
-            backdrop-filter: blur(10px); box-shadow: 0 8px 20px rgba(0,0,0,0.5); 
-            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .close-player-btn:hover { transform: scale(1.15) rotate(90deg); background: var(--primary); color: #000; border-color: var(--primary); box-shadow: 0 0 30px var(--primary-glow); }
+    .desc-box {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px; margin: 16px 0;
+      font-size: 0.88rem; line-height: 1.55;
+    }
+    .desc-text { white-space: pre-wrap; color: #d4d4d8; margin-top: 8px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag-pill {
+      font-size: 0.75rem; padding: 3px 10px; border-radius: 99px;
+      background: var(--bg-elevated); color: var(--yt-blue);
+    }
 
-        /* ===== ACCENT DOT PICKER ===== */
-        .accent-dot {
-            width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
-            border: 3px solid rgba(255,255,255,0.1); transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .accent-dot:hover { transform: scale(1.3); border-color: #fff; box-shadow: 0 0 25px currentColor; }
+    .notes-box, .comments-box {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-top: 16px;
+    }
+    .comment-form { display: flex; gap: 10px; margin: 12px 0 18px; }
+    .input-field {
+      width: 100%; background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .input-field:focus { border-color: var(--accent); }
+    .comment-item {
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      display: flex; gap: 12px;
+    }
+    .comment-item:last-child { border-bottom: none; }
 
-        /* ===== MODALS WITH ENHANCED ANIMATIONS ===== */
-        .modal-container {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(5,5,7,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            display: flex; align-items: center; justify-content: center; z-index: 130000;
-            transition: opacity 0.4s ease; animation: overlayFadeIn 0.4s ease;
-        }
-        @keyframes overlayFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .upnext-card {
+      display: flex; gap: 10px; padding: 8px; border-radius: 10px;
+      cursor: pointer; transition: var(--transition); margin-bottom: 8px;
+    }
+    .upnext-card:hover { background: var(--bg-elevated); }
+    .upnext-thumb {
+      width: 150px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden;
+      position: relative; flex-shrink: 0; background: #000;
+    }
+    .upnext-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-        .modal {
-            animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
-        }
-        @keyframes modalPop {
-            from { transform: translateY(40px) scale(0.9); opacity: 0; }
-            to { transform: translateY(0) scale(1); opacity: 1; }
-        }
+    /* MINI PLAYER */
+    .mini-player {
+      position: fixed; bottom: 20px; right: 20px;
+      width: 340px; background: var(--bg-elevated);
+      border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      z-index: 200; display: none; overflow: hidden;
+    }
+    .mini-player.open { display: block; }
+    .mini-player-header {
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-surface); font-size: 0.8rem; font-weight: 600;
+    }
+    .mini-player-body { aspect-ratio: 16/9; background: #000; }
+    .mini-player-body iframe { width: 100%; height: 100%; border: 0; }
 
-        /* ===== LOG ITEMS ===== */
-        .log-item { 
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 14px 18px; background: rgba(255,255,255,0.02); border-radius: 16px; 
-            margin-bottom: 10px; font-size: 14px; 
-            border: 1px solid var(--glass-border); text-align: left;
-            transition: all 0.3s;
-        }
-        .log-item:hover {
-            background: rgba(255,255,255,0.05); transform: translateX(5px);
-            border-color: rgba(var(--primary-rgb), 0.3); box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        .log-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; background: rgba(var(--primary-rgb),0.15); color: var(--primary); border: 1px solid rgba(var(--primary-rgb),0.3); }
-        .log-tag.danger { background: rgba(255,51,102,0.15); color: var(--danger); border-color: rgba(255,51,102,0.3); }
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px); display: none;
+      place-items: center; z-index: 300; padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.85);
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; background: var(--bg-elevated); padding: 4px; border-radius: 10px; }
+    .tab-btn {
+      flex: 1; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.86rem; color: var(--text-muted);
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
 
-        /* ===== VAULT SECTION HEADERS ===== */
-        .vault-section-header {
-            font-weight: 900; font-size: 22px; margin: 40px 0 15px; 
-            text-transform: uppercase; color: #fff; display: flex; align-items: center; gap: 12px; letter-spacing: -0.5px;
-        }
-        .vault-section-header .count-badge {
-            font-size: 12px; background: linear-gradient(135deg, var(--primary), #d4af37);
-            color: #000; padding: 4px 10px; border-radius: 10px; font-weight: 800; box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.3);
-        }
+    .stat-bar-row { margin-bottom: 10px; }
+    .stat-bar-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+    .stat-bar-track { height: 8px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; }
+    .stat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--yt-blue)); }
 
-        /* ===== SEARCH BAR GLOW ===== */
-        .search-bar-container { position: relative; }
-        .search-bar-container::before {
-            content: ''; position: absolute; inset: -2px; border-radius: 34px;
-            background: linear-gradient(135deg, var(--primary), transparent, var(--primary));
-            z-index: -1; opacity: 0; transition: 0.4s; filter: blur(8px);
-        }
-        .search-bar-container:focus-within::before { opacity: 0.6; }
-        .search-bar-container:focus-within { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+    /* TOASTS */
+    .toast-container {
+      position: fixed; bottom: 20px; left: 20px; z-index: 400;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 10px 16px; border-radius: 10px; font-size: 0.86rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-        /* ===== STATS DASHBOARD ENHANCED ===== */
-        .stat-card {
-            padding: 16px; text-align: center; background: rgba(255,255,255,0.02); 
-            border-radius: 20px; border: 1px solid var(--glass-border);
-            transition: all 0.3s;
-        }
-        .stat-card:hover {
-            border-color: var(--primary); background: rgba(255,255,255,0.04);
-            box-shadow: 0 10px 25px rgba(var(--primary-rgb), 0.15); transform: translateY(-5px);
-        }
+    .empty-state {
+      text-align: center; padding: 50px 20px; color: var(--text-muted);
+      background: var(--bg-surface); border-radius: var(--radius); border: 1px dashed var(--border);
+    }
 
-        /* ===== REMOVE BUTTON IN LISTS ===== */
-        .remove-btn {
-            position: absolute; top: 10px; left: 10px; z-index: 20;
-            background: rgba(0,0,0,0.75); color: var(--danger); border: 1px solid rgba(255, 51, 102, 0.3);
-            width: 32px; height: 32px; border-radius: 10px; font-size: 14px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-        }
-        .remove-btn:hover { background: var(--danger); color: white; border-color: var(--danger); transform: scale(1.15); box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4); }
-
-        /* ===== STEP DOTS ENHANCED ===== */
-        .step-dot { transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); }
-        .step-dot.completed {
-            background: var(--success) !important; border-color: var(--success) !important;
-            box-shadow: 0 0 20px var(--success), 0 0 40px rgba(0, 230, 118, 0.4); transform: scale(1.2);
-        }
-
-        /* ===== RESPONSIVE TWEAKS ===== */
-        @media (max-width: 640px) {
-            .action-center { bottom: 20px; right: 20px; }
-            .action-fab { width: 55px; height: 55px; font-size: 20px; }
-            .video-grid { grid-template-columns: 1fr; gap: 20px; }
-            h1 { font-size: 40px !important; }
-        }
-    </style>
+    @media (max-width: 1024px) {
+      .watch-layout { grid-template-columns: 1fr; }
+      :root { --grid-cols: 3; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .main-content { margin-left: 0 !important; padding: 14px 14px 80px; }
+      :root { --grid-cols: 1; }
+      .hero { min-height: 280px; }
+      .hero-content { padding: 20px; }
+      .hide-sm { display: none; }
+    }
+  </style>
 </head>
-<body onload="app.init()">
+<body>
 
-    <!-- ===== ANIMATED BACKGROUND ===== -->
-    <div class="bg-mesh">
-        <div class="orb"></div>
-        <div class="orb"></div>
-        <div class="orb"></div>
-    </div>
-    <div class="particles-container" id="particles"></div>
-
-    <div id="msg-box" style="position: fixed; top: 30px; left: 50%; transform: translateX(-50%); padding: 18px 36px; border-radius: 24px; background: rgba(15,15,20,0.95); border: 1px solid var(--primary); color: white; z-index: 200000; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 40px var(--primary-glow); display: none; font-weight: 800; text-align: center; width: 90%; max-width: 450px; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); letter-spacing: 0.5px;"></div>
-
-    <div class="main-wrapper">
-        <header>
-            <div class="logo" onclick="app.showAppSection('main')">BANNA<span>TUBE</span></div>
-            <div id="user-nav" class="hidden" style="display:flex; align-items:center; gap:20px;">
-                <button id="header-upload-btn" onclick="document.getElementById('local-video-input').click()" class="pro-btn hidden">
-                    NAHRAŤ MP4 📤
-                </button>
-                <button onclick="app.showAppSection('vault')" class="secondary" style="font-size: 11px;">MOJE ARCHÍVY 📂</button>
-                
-                <div style="background:rgba(var(--primary-rgb),0.1); padding:12px 24px; border-radius:18px; font-weight:900; color:var(--primary); font-size: 15px; border:1px solid rgba(var(--primary-rgb),0.25); box-shadow: inset 0 2px 10px rgba(0,0,0,0.2), 0 4px 15px rgba(0,0,0,0.3);">
-                    🪙 <span id="header-credits">0</span>
-                </div>
-                <div id="profile-trigger" class="profile-pic-container" onclick="app.toggleProfileModal()" style="width:52px; height:52px; border-radius:18px; border:2px solid var(--primary); overflow:hidden; cursor:pointer; position: relative; z-index: 1050; pointer-events: auto !important; box-shadow: 0 5px 20px rgba(var(--primary-rgb), 0.25); transition: 0.3s;">
-                    <img id="user-avatar" src="" style="width:100%; height:100%; object-fit:cover; pointer-events: none;">
-                    <div class="online-dot"></div>
-                </div>
-                <button onclick="app.logout()" class="secondary" style="padding:0; width:45px; height:45px; border-radius: 16px; position: relative; z-index: 1051; font-size:16px;">✕</button>
-            </div>
-        </header>
-
-        <!-- AUTH VIEWS -->
-        <div id="login-view">
-            <div class="auth-card glass-card">
-                <div style="font-size:55px; margin-bottom:20px; filter: drop-shadow(0 10px 20px rgba(var(--primary-rgb), 0.4));">🔒</div>
-                <h2 style="font-size:34px; font-weight:900; margin-bottom:12px; color:#fff; letter-spacing:-1px;">BANNATUBE LOGIN</h2>
-                <p style="color:var(--text-muted); margin-bottom:40px; font-size: 15px;">Cloud prístup pre akékoľvek zariadenie.</p>
-                <input type="email" id="login-email" placeholder="Emailová adresa" style="margin-bottom:20px;">
-                <input type="password" id="login-pass" placeholder="Prístupový kód">
-                <button onclick="app.handleLogin()" style="width:100%; margin-top:40px; height:70px; font-size: 14px;">AUTORIZOVAŤ V CLOUDE</button>
-                <p style="margin-top:30px; font-size:15px; color:var(--text-muted);">Nová licencia? <span onclick="app.showView('register-view')" style="color:var(--primary); cursor:pointer; font-weight:800; text-decoration:underline; text-underline-offset: 4px;">Registrovať</span></p>
-            </div>
-        </div>
-
-        <div id="face-auth-view" class="hidden">
-            <div class="auth-card glass-card">
-                <h2 style="color:#fff; font-weight:900; font-size: 28px; letter-spacing:-0.5px;">VERIFIKÁCIA ŽIVOTA</h2>
-                <p id="face-instruction" style="font-size:18px; font-weight:800; color:var(--success); margin:20px 0; text-shadow: 0 0 15px rgba(0,230,118,0.4);">INICIALIZÁCIA BIOMETRIE...</p>
-                
-                <div class="face-scanner-wrap">
-                    <div class="face-video-container">
-                        <div class="scanning-line"></div>
-                        <video id="face-video" autoplay playsinline muted></video>
-                        <canvas id="face-canvas" style="display:none;"></canvas>
-                    </div>
-                </div>
-
-                <div class="motion-bar-container">
-                    <div id="motion-bar-fill"></div>
-                </div>
-
-                <div id="verify-steps" style="display:flex; justify-content:center; gap:15px; margin-top:30px;">
-                    <div class="step-dot" style="width:16px; height:16px; border-radius:50%; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.2);"></div>
-                    <div class="step-dot" style="width:16px; height:16px; border-radius:50%; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.2);"></div>
-                    <div class="step-dot" style="width:16px; height:16px; border-radius:50%; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.2);"></div>
-                    <div class="step-dot" style="width:16px; height:16px; border-radius:50%; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.2);"></div>
-                    <div class="step-dot" style="width:16px; height:16px; border-radius:50%; background:rgba(255,255,255,0.05); border:2px solid rgba(255,255,255,0.2);"></div>
-                </div>
-                
-                <p id="scan-timer" style="font-family:'JetBrains Mono'; margin-top:25px; font-size:15px; color:var(--danger); font-weight: 800; letter-spacing: 1px;">TIMEOUT: 5.0s</p>
-                <button onclick="app.cancelVerification()" class="secondary" style="margin-top:30px; width:100%; height: 55px;">ZRUŠIŤ SKEN</button>
-            </div>
-        </div>
-
-        <div id="register-view" class="hidden">
-            <div class="auth-card glass-card" style="max-width:720px;">
-                <h2 style="font-weight:900; margin-bottom:30px; font-size: 30px; letter-spacing:-1px;">BANNATUBE LICENCIA</h2>
-                <div class="reg-grid">
-                    <div><label class="reg-label">Meno</label><input type="text" id="reg-name" placeholder="Meno"></div>
-                    <div><label class="reg-label">Priezvisko</label><input type="text" id="reg-surname" placeholder="Priezvisko"></div>
-                    <div class="reg-full-wide"><label class="reg-label">Email</label><input type="email" id="reg-email" placeholder="Email"></div>
-                    <div><label class="reg-label">Prezývka</label><input type="text" id="reg-nick" placeholder="GamerX"></div>
-                    <div><label class="reg-label">Krajina</label><select id="reg-country"><option>Slovensko</option><option>Česko</option><option>Iné</option></select></div>
-                    <div class="reg-full-wide">
-                        <label class="reg-label">Citizen Level</label>
-                        <select id="reg-level">
-                            <option value="Standard">Standard Citizen (Basic)</option>
-                            <option value="Pro">Pro Access (Unlimited MP4 Upload)</option>
-                            <option value="Admin">Prime Administrator</option>
-                        </select>
-                    </div>
-                    <div class="reg-full-wide"><label class="reg-label">Tajná otázka</label><select id="reg-question"><option>Meno miláčika?</option><option>Obľúbená farba?</option></select></div>
-                    <div class="reg-full-wide"><label class="reg-label">Odpoveď</label><input type="text" id="reg-answer" placeholder="Tvoja tajná odpoveď"></div>
-                    
-                    <div class="reg-full-wide" style="display:flex; gap:12px; align-items:center; font-size:13px; color:var(--text-muted); margin-top:10px;">
-                        <input type="checkbox" id="reg-terms" style="width:20px; height:20px; accent-color:var(--primary);"> 8. Súhlas s BannaTube TOS (Lokal Storage).
-                    </div>
-                    <input type="password" id="reg-pass" placeholder="Prístupový kód" class="reg-full-wide" style="margin-top:10px;">
-                </div>
-                <button onclick="app.handleRegister()" style="width:100%; margin-top:40px; height:70px; font-size: 14px;">AKTIVOVAŤ LICENCIU</button>
-            </div>
-        </div>
-
-        <div id="app-view" class="hidden">
-            <div id="section-main">
-                <div class="search-area" style="text-align:center; padding:70px 0 50px;">
-                    <h1 style="font-size:clamp(45px, 10vw, 80px); font-weight:900; letter-spacing:-4px; color:#fff; margin-bottom: 20px;">BANNA<span style="color:var(--primary); text-shadow: 0 0 50px var(--primary-glow);">TUBE</span></h1>
-                    <div class="search-bar-container glass-card" style="max-width:900px; margin:0 auto; padding:12px 30px; display:flex; gap:15px; align-items:center; border-radius: 36px;">
-                        <input type="text" id="query" placeholder="Skenovať YouTube alebo BannaTube profil..." onkeypress="if(event.key==='Enter')app.search()" style="background:transparent; border:none; box-shadow:none; padding:15px 10px; font-size:18px; color:#fff;">
-                        <button onclick="app.search()" style="min-width:140px; height: 50px; font-size: 14px;">SCAN</button>
-                    </div>
-                </div>
-                <div id="results" class="video-grid"></div>
-            </div>
-
-            <div id="section-vault" class="hidden">
-                <div class="search-area" style="padding:60px 0 40px; text-align: center;">
-                    <h1 style="font-size:40px; font-weight:900; letter-spacing:-1.5px;">LOKÁLNY <span style="color:var(--primary); text-shadow: 0 0 30px var(--primary-glow);">TREZOR</span></h1>
-                    <p style="color:var(--text-muted); font-size: 16px; margin-top: 10px;">Dáta sú uložené lokálne bez limitu veľkosti.</p>
-                </div>
-                <div id="vault-upload-block" class="glass-card" style="padding:60px; text-align:center; margin-bottom:50px; border: 2px dashed rgba(var(--primary-rgb), 0.5); background: rgba(15,15,20,0.4);">
-                    <div id="pro-required-ui" class="hidden">
-                        <div style="font-size: 60px; margin-bottom: 25px; filter: drop-shadow(0 10px 20px rgba(255, 51, 102, 0.4));">🔒</div>
-                        <h2 style="margin-bottom:15px; font-size: 28px; font-weight: 900; color: var(--danger); letter-spacing:-0.5px;">FUNKCIA PRO ZAMKNUTÁ</h2>
-                        <p style="color:var(--text-muted); margin-bottom: 30px; font-size: 15px;">Nahrávanie MP4 videí je dostupné len pre úrovne <b style="color:#fff;">Pro Access</b> alebo <b style="color:#fff;">Admin</b>.</p>
-                        <button onclick="app.showMsg('Zmeňte licenciu pri registrácii.')" class="secondary" style="height: 55px; padding: 0 40px;">UPGRADE POTREBNÝ</button>
-                    </div>
-                    <div id="pro-granted-ui">
-                        <h2 style="margin-bottom:30px; font-size: 26px; font-weight: 900; letter-spacing:-0.5px;">📤 ARCHIVOVAŤ NOVÉ VIDEO</h2>
-                        <input type="file" id="local-video-input" accept="video/mp4" class="hidden" onchange="app.uploadLocalVideo()">
-                        <button onclick="document.getElementById('local-video-input').click()" style="height:70px; padding:0 60px; font-size: 15px;">
-                            VYBRAŤ MP4 SÚBOR
-                        </button>
-                        <p style="font-size: 12px; color:var(--text-muted); margin-top: 25px; font-family: 'JetBrains Mono'; letter-spacing: 1px;">STAV: LICENCIA PRO AKTÍVNA | LIMIT: UNLIMITED</p>
-                    </div>
-                </div>
-
-                <!-- TREZOR FILTROVANIE A SEKCIE -->
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 20px;">
-                    <h3 style="font-weight: 900; font-size: 22px; text-transform: uppercase; margin: 0; letter-spacing:-0.5px;">Môj filmový archív 📼</h3>
-                    <input type="text" id="vault-filter-input" placeholder="Rýchle hľadanie v trezore..." oninput="app.filterVault()" style="max-width: 320px; padding: 14px 20px; font-size: 14px; border-radius: 16px; margin: 0;">
-                </div>
-
-                <div id="local-videos-results" class="video-grid" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px;"></div>
-
-                <!-- POZORIČKA NESKÔR -->
-                <div class="vault-section-header">
-                    ⏰ Pozričká neskôr
-                    <span class="count-badge" id="watch-later-count">0</span>
-                </div>
-                <div id="watch-later-results" class="video-grid" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px;"></div>
-
-                <!-- OBĽÚBENÉ VIDEÁ -->
-                <div class="vault-section-header">
-                    ⭐ Obľúbené videá
-                    <span class="count-badge" id="favorites-count">0</span>
-                </div>
-                <div id="favorite-videos-results" class="video-grid" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px;"></div>
-            </div>
-        </div>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand-group">
+      <button class="icon-btn" id="sidebarToggleBtn" title="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="logo" id="logoHomeBtn">
+        <span class="logo-badge">▶</span>
+        <span>BANNA<b>TUBE</b></span>
+      </div>
     </div>
 
-    <!-- ACTION CENTER -->
-    <div id="action-center" class="action-center hidden">
-        <div class="action-fab" onclick="app.toggleAdminModal()" title="Admin Oversight">🛡️</div>
-        <div class="action-fab" onclick="app.toggleHistoryModal()" title="Centrum Aktivít">📊</div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Hľadať YouTuberov, témy, videá (klávesa /)..." autocomplete="off" />
+      <button class="icon-btn" id="clearSearchBtn" title="Vymazať" style="display:none; width:30px; height:30px;">✕</button>
+      <button class="icon-btn" id="voiceSearchBtn" title="Hlasové vyhľadávanie" style="width:32px; height:32px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      </button>
+      <button class="icon-btn" id="searchSubmitBtn" title="Hľadať" style="width:34px; height:34px; background:var(--accent);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <div class="search-history-dropdown" id="searchHistoryDropdown"></div>
     </div>
 
-    <!-- MODALS -->
-    <div id="modal-overlay" class="modal-container hidden">
-        <!-- MOJ PROFIL MODAL -->
-        <div id="profile-modal" class="modal hidden" style="width:95%; max-width:440px; padding:45px; background:rgba(18,18,22,0.95); border:1px solid var(--glass-border); border-radius:36px; text-align:center;">
-            <div style="display:flex; flex-direction:column; align-items:center; gap:20px;">
-                <div style="position:relative; width:130px; height:130px; border-radius:32px; border:4px solid var(--primary); overflow:hidden; box-shadow: 0 10px 30px rgba(var(--primary-rgb),0.3);">
-                    <img id="modal-avatar" src="" style="width:100%; height:100%; object-fit:cover;">
-                    <div class="online-dot" style="width: 22px; height: 22px; bottom:-6px; right:-6px; border-width:4px;"></div>
-                </div>
-                <h2 id="profile-name-title" style="font-size: 28px; font-weight: 900; letter-spacing:-1px;">Identita</h2>
-                <div style="display:flex; gap:12px; align-items: center;">
-                    <span class="status-badge" id="stat-level-display">Standard</span>
-                    <span id="stat-subs-count" style="font-size:11px; color:var(--text-muted); font-weight:800; letter-spacing: 0.5px;">ODBERY: 0</span>
-                </div>
-            </div>
-            
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin:30px 0;">
-                <div class="glass-card" style="padding:22px; border-radius: 24px;"><label style="font-size:11px; color:var(--text-muted); font-weight:800; display:block; margin-bottom:5px;">KREDITY</label><b id="stat-credits" style="color:var(--primary); font-size:22px; font-family:'JetBrains Mono';">0</b></div>
-                <div class="glass-card" style="padding:22px; border-radius: 24px;"><label style="font-size:11px; color:var(--text-muted); font-weight:800; display:block; margin-bottom:5px;">LAJKY</label><b id="stat-likes" style="font-size: 22px; font-family:'JetBrains Mono';">0</b></div>
-            </div>
-
-            <!-- CUSTOM ACCENT PICKER -->
-            <div style="margin-bottom: 25px; text-align: left; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 24px; border: 1px solid var(--glass-border);">
-                <label style="font-size: 10px; text-transform: uppercase; font-weight: 800; color:var(--text-muted); margin-bottom: 15px; display: block; letter-spacing:0.5px;">PRISPÔSOBIŤ AKCENT FARBU</label>
-                <div style="display:flex; gap:12px; justify-content: space-around; align-items: center;">
-                    <span onclick="app.changeAccent('#FFD700', '255, 215, 0')" style="background:#FFD700;" class="accent-dot" title="Gamer Gold"></span>
-                    <span onclick="app.changeAccent('#00e676', '0, 230, 118')" style="background:#00e676;" class="accent-dot" title="Emerald Glow"></span>
-                    <span onclick="app.changeAccent('#ff3366', '255, 51, 102')" style="background:#ff3366;" class="accent-dot" title="Crimson Red"></span>
-                    <span onclick="app.changeAccent('#a855f7', '168, 85, 247')" style="background:#a855f7;" class="accent-dot" title="Cyber Violet"></span>
-                    <span onclick="app.changeAccent('#3b82f6', '59, 130, 246')" style="background:#3b82f6;" class="accent-dot" title="Pro Blue"></span>
-                </div>
-            </div>
-
-            <div style="margin-bottom: 30px; text-align: left; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 24px; border: 1px solid var(--glass-border);">
-                <label style="font-size: 10px; text-transform: uppercase; font-weight: 800; color:var(--text-muted); margin-bottom: 12px; display: block; letter-spacing:0.5px;">YouTube Data API V3</label>
-                <input type="password" id="api-key-input-modal" placeholder="Vložte API kľúč..." style="font-size: 14px; margin-bottom: 15px; padding: 12px 18px;">
-                <button onclick="app.saveApiKeyFromModal()" style="width: 100%; height: 45px; font-size: 11px;">PRIPOJIŤ DATABÁZU</button>
-            </div>
-
-            <button onclick="app.claimCredits()" style="width:100%; margin-bottom:15px; height: 55px;">ZÍSKAŤ +500 KREDITOV</button>
-            <button onclick="app.handleLocalBan()" class="danger" style="width:100%; margin-bottom:15px; height: 55px;">BANNIŤ VLASTNÝ ÚČET ⛔</button>
-            <button onclick="app.closeAllModals()" class="secondary" style="width:100%; height: 55px;">ZAVRIEŤ</button>
-        </div>
-
-        <!-- VEREJNY PROFIL MODAL -->
-        <div id="public-profile-modal" class="modal hidden" style="width:95%; max-width:580px; padding:45px; background:rgba(18,18,22,0.95); border:2px solid var(--primary); border-radius:36px; text-align:center;">
-            <div style="display:flex; flex-direction:column; align-items:center; gap:20px;">
-                <div style="position:relative; width:120px; height:120px; border-radius:28px; border:4px solid var(--primary); overflow:hidden; box-shadow: 0 10px 30px rgba(var(--primary-rgb),0.3);">
-                    <img id="pub-avatar" src="" style="width:100%; height:100%; object-fit:cover;">
-                    <div class="online-dot" style="width: 20px; height: 20px; bottom:-5px; right:-5px; border-width: 4px;"></div>
-                </div>
-                <h2 id="pub-name" style="font-size: 30px; font-weight: 900; letter-spacing:-1px;">Meno</h2>
-                <div style="display:flex; gap:15px; margin-bottom:15px; flex-wrap: wrap; justify-content: center;">
-                    <button id="btn-subscribe" onclick="app.addInteraction('sub')" style="padding:12px 24px; font-size:11px;">ODOBERAŤ</button>
-                    <button id="btn-like" onclick="app.addInteraction('like')" class="secondary" style="padding:12px 24px; font-size:11px;">👍 PÁČI SA MI</button>
-                </div>
-            </div>
-            
-            <div style="text-align:left; margin-top:25px;">
-                <h3 style="font-size:12px; color:var(--text-muted); text-transform:uppercase; margin-bottom:15px; font-weight:800; letter-spacing:0.5px;">Naposledy sledované videá:</h3>
-                <div id="pub-history-list" style="max-height:220px; overflow-y:auto; background:rgba(0,0,0,0.2); border-radius:20px; padding:15px; border: 1px solid var(--glass-border);">
-                    <!-- Tu sa vygeneruje história -->
-                </div>
-            </div>
-            <button onclick="app.closeAllModals()" class="secondary" style="width:100%; margin-top:30px; height: 55px;">ZAVRIEŤ</button>
-        </div>
-
-        <div id="admin-modal" class="modal hidden" style="width:95%; max-width:600px; padding:40px; background:rgba(18,18,22,0.95); border:1px solid var(--glass-border); border-radius:36px;">
-            <h3 style="color:var(--admin-color); font-weight:900; font-size: 24px; margin-bottom:25px; text-align:center; letter-spacing:-0.5px;">🛡️ BANNATUBE ADMIN JADRO</h3>
-            <div id="admin-user-list" style="max-height:380px; overflow-y:auto; padding-right: 10px;"></div>
-            <button onclick="app.closeAllModals()" class="secondary" style="width:100%; margin-top:30px; height: 55px;">ODPOJIŤ</button>
-        </div>
-
-        <div id="history-modal" class="modal hidden" style="width:95%; max-width:600px; padding:40px; background:rgba(18,18,22,0.95); border:1px solid var(--glass-border); border-radius:36px;">
-            <h3 style="color:#fff; font-weight:900; font-size:24px; margin-bottom:25px; text-align:center; letter-spacing:-0.5px;">📊 LOGY AKTIVITY</h3>
-            
-            <!-- STATS DASHBOARD -->
-            <div id="stats-dashboard" style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:15px; margin-bottom: 30px;">
-                <div class="stat-card">
-                    <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; font-weight:800; margin-bottom:5px;">Prehratia</div>
-                    <strong id="dash-total-plays" style="color:var(--primary); font-size:22px; font-family:'JetBrains Mono';">0</strong>
-                </div>
-                <div class="stat-card">
-                    <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; font-weight:800; margin-bottom:5px;">YT Videá</div>
-                    <strong id="dash-yt-plays" style="font-size:22px; font-family:'JetBrains Mono';">0</strong>
-                </div>
-                <div class="stat-card">
-                    <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; font-weight:800; margin-bottom:5px;">Lokálne</div>
-                    <strong id="dash-mp4-plays" style="font-size:22px; font-family:'JetBrains Mono';">0</strong>
-                </div>
-            </div>
-
-            <div id="history-content" style="max-height:300px; overflow-y:auto; padding-right:10px;"></div>
-            <button onclick="app.closeAllModals()" class="secondary" style="width:100%; margin-top:30px; height: 55px;">ZAVRIEŤ</button>
-        </div>
-
-        <!-- BAN NOTIFICATION -->
-        <div id="ban-notification-modal" class="modal hidden" style="width:95%; max-width:440px; padding:45px; background:rgba(18,18,22,0.95); border:2px solid var(--danger); border-radius:36px; text-align:center; box-shadow: 0 20px 60px rgba(255, 51, 102, 0.25);">
-            <div style="font-size: 70px; margin-bottom: 25px; filter: drop-shadow(0 10px 20px rgba(255, 51, 102, 0.4));">🚫</div>
-            <h2 style="color:var(--danger); font-weight:900; font-size: 28px; margin-bottom: 10px; letter-spacing:-0.5px;">PRÍSTUP ZAMIETNUTÝ</h2>
-            <p id="ban-user-name" style="font-weight: 800; font-size:16px; margin-bottom: 10px; color:#fff;">--</p>
-            <div style="background: rgba(255,51,102,0.1); padding: 20px; border-radius: 20px; border: 1px solid rgba(255,51,102,0.3); margin-top: 25px; text-align: left;">
-                <label style="font-size: 10px; text-transform: uppercase; font-weight: 800; color: var(--danger); display: block; margin-bottom: 8px; letter-spacing:0.5px;">Dôvod:</label>
-                <p id="ban-reason-text" style="font-size: 15px; font-weight: 700; color: #fff;">--</p>
-            </div>
-            <button onclick="app.closeAllModals()" class="secondary" style="width:100%; margin-top: 30px; height: 55px;">POTVRDIŤ</button>
-        </div>
+    <div class="top-actions">
+      <button class="pill-btn" id="syncNowBtn" title="Synchronizovať nový obsah cez YouTube API">
+        <span class="sync-dot" id="syncStatusDot"></span>
+        <span class="hide-sm" id="syncBtnLabel">Sync AI</span>
+      </button>
+      <button class="pill-btn" id="apiModalBtn" title="YouTube API v3 & Databáza">
+        <span>🔑</span><span class="hide-sm">API & DB</span>
+      </button>
+      <button class="icon-btn" id="themeToggleBtn" title="Prepnúť tému (Netflix / AMOLED / Neon)">🎨</button>
+      <button class="avatar-btn" id="userProfileBtn">
+        <div class="avatar-circle" id="headerAvatar">H</div>
+        <span class="hide-sm" id="headerUserName" style="font-size:0.84rem; font-weight:600;">Hosť</span>
+      </button>
     </div>
+  </header>
 
-    <!-- PLAYER VIEW + FLOATING BUTTONS -->
-    <div id="player-view" class="player-overlay hidden">
-        <div class="player-wrapper">
-            <button class="close-player-btn" onclick="app.closePlayer()">✕</button>
-            <div id="video-mount" style="width:100%; height:100%;"></div>
-            
-            <!-- Plávajúce tlačidlá -->
-            <button id="player-fav-btn" onclick="app.toggleCurrentFavorite()" style="position: absolute; bottom: 25px; right: 25px; z-index: 130000; background: rgba(0,0,0,0.7); color: var(--primary); border: 2px solid rgba(var(--primary-rgb),0.5); border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);" title="Pridať do obľúbených">⭐</button>
-            <button id="player-wl-btn" onclick="app.toggleCurrentWatchLater()" style="position: absolute; bottom: 25px; right: 100px; z-index: 130000; background: rgba(0,0,0,0.7); color: var(--primary); border: 2px solid rgba(var(--primary-rgb),0.5); border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.6); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);" title="Pozrieť neskôr">⏰</button>
+  <div class="app-shell">
+    <!-- YOUTUBE + NETFLIX HYBRID SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <button class="nav-item active" data-view="home"><span>🏠</span><span class="nav-label">Domov</span></button>
+      <button class="nav-item" data-view="foryou"><span>✨</span><span class="nav-label">Algoritmus Pre teba</span></button>
+      <button class="nav-item" data-view="trending"><span>🔥</span><span class="nav-label">Trendy YouTuberi</span></button>
+      <button class="nav-item" data-view="shorts"><span>⚡</span><span class="nav-label">Shorts</span></button>
+      <button class="nav-item" data-view="subscriptions"><span>📺</span><span class="nav-label">Odbery</span></button>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">Knižnica</div>
+      <button class="nav-item" data-view="history"><span>🕒</span><span class="nav-label">História</span></button>
+      <button class="nav-item" data-view="watchlater"><span>🔖</span><span class="nav-label">Pozrieť neskôr</span></button>
+      <button class="nav-item" data-view="liked"><span>👍</span><span class="nav-label">Páči sa mi</span></button>
+      <button class="nav-item" data-view="playlists"><span>📂</span><span class="nav-label">Moje Playlisty</span></button>
+      <button class="nav-item" id="openAnalyticsNav"><span>📊</span><span class="nav-label">AI Štatistiky</span></button>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">Odoberaní YouTuberi</div>
+      <div id="sidebarSubs"></div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      <!-- BROWSE VIEW -->
+      <section id="browseView">
+        <!-- NETFLIX HERO -->
+        <div class="hero" id="heroBanner">
+          <div class="hero-bg" id="heroBg"></div>
+          <div class="hero-gradient"></div>
+          <div class="hero-content">
+            <div class="hero-tag" id="heroTag">✨ Odporúčané algoritmom</div>
+            <h1 class="hero-title" id="heroTitle">Načítavam BANNATUBE...</h1>
+            <div class="hero-meta" id="heroMeta"></div>
+            <p class="hero-desc" id="heroDesc"></p>
+            <div class="hero-actions">
+              <button class="pill-btn primary" id="heroPlayBtn">▶ Prehrať teraz</button>
+              <button class="pill-btn" id="heroLaterBtn">+ Pozrieť neskôr</button>
+              <button class="pill-btn" id="heroRefreshBtn">🎲 Ďalší tip</button>
+            </div>
+          </div>
         </div>
+
+        <!-- CATEGORIES -->
+        <div class="chips-bar" id="categoryChips"></div>
+
+        <!-- SCALABILITY & FILTER TOOLBAR -->
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <h2 id="viewHeading" style="font-size:1.1rem; font-weight:700;">Domov</h2>
+            <span id="videoCountBadge" style="font-size:0.78rem; color:var(--text-muted); background:var(--bg-elevated); padding:3px 10px; border-radius:99px;">0 videí</span>
+          </div>
+          <div class="toolbar-group">
+            <label for="sortSelect">Zoradiť:</label>
+            <select id="sortSelect">
+              <option value="algorithm">🧠 AI Algoritmus (Pre teba)</option>
+              <option value="newest">🆕 Najnovšie</option>
+              <option value="views">👁️ Najviac zhliadnutí</option>
+              <option value="title">🔤 Abecedne</option>
+            </select>
+            <label for="gridScaleRange">Škálovanie mriežky:</label>
+            <input type="range" id="gridScaleRange" min="2" max="6" value="4" title="Počet stĺpcov (2 až 6)" />
+            <span id="gridScaleVal" style="font-size:0.8rem; font-weight:700;">4×</span>
+          </div>
+        </div>
+
+        <!-- CONTINUE WATCHING CAROUSEL -->
+        <div id="continueSection" style="display:none;">
+          <div class="section-header">
+            <div class="section-title">⏯️ Pokračovať v pozeraní</div>
+          </div>
+          <div class="carousel-row" id="continueCarousel"></div>
+        </div>
+
+        <!-- NETFLIX AI RECOMMENDATIONS CAROUSEL -->
+        <div id="forYouSection">
+          <div class="section-header">
+            <div class="section-title">🎬 Špeciálne pre teba <span class="badge-ai">AI Skóre</span></div>
+          </div>
+          <div class="carousel-row" id="forYouCarousel"></div>
+        </div>
+
+        <!-- SHORTS SHELF -->
+        <div id="shortsShelfSection">
+          <div class="section-header">
+            <div class="section-title">⚡ Krátke videá & Shorts</div>
+          </div>
+          <div class="shorts-row" id="shortsShelf"></div>
+        </div>
+
+        <!-- MAIN SCALABLE VIDEO GRID -->
+        <div class="section-header">
+          <div class="section-title" id="gridSectionTitle">📺 Katalóg YouTuberov</div>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+        <div style="text-align:center; margin-top:28px;">
+          <button class="pill-btn primary" id="loadMoreBtn">⬇️ Načítať viac videí (API / DB)</button>
+        </div>
+      </section>
+
+      <!-- WATCH / PLAYER VIEW -->
+      <section id="watchView">
+        <div style="margin-bottom:14px;">
+          <button class="pill-btn" id="backToBrowseBtn">← Späť do katalógu</button>
+        </div>
+        <div class="watch-layout" id="watchLayout">
+          <div>
+            <div class="player-box" id="playerBox">
+              <iframe id="ytIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+
+            <h1 class="watch-title" id="watchTitle">Názov videa</h1>
+
+            <div class="watch-bar">
+              <div class="channel-block">
+                <div class="channel-avatar" id="watchChannelAvatar">Y</div>
+                <div>
+                  <div id="watchChannelName" style="font-weight:700;">YouTuber</div>
+                  <div id="watchMetaStats" style="font-size:0.78rem; color:var(--text-muted);"></div>
+                </div>
+                <button class="pill-btn primary" id="watchSubBtn">Odoberať</button>
+              </div>
+
+              <div class="watch-actions">
+                <button class="pill-btn" id="watchLikeBtn">👍 <span id="watchLikeCount">0</span></button>
+                <button class="pill-btn" id="watchDislikeBtn">👎</button>
+                <button class="pill-btn" id="watchLaterBtn">🔖 Neskôr</button>
+                <button class="pill-btn" id="watchPlaylistBtn">➕ Playlist</button>
+                <button class="pill-btn" id="theaterBtn" title="Kino režim (T)">🖥️ Kino</button>
+                <button class="pill-btn" id="pipBtn" title="Mini-prehrávač (M)">🗔 Mini</button>
+                <button class="pill-btn" id="sleepTimerBtn">⏱️ Časovač</button>
+                <button class="pill-btn" id="shareBtn">🔗 Zdieľať</button>
+                <a class="pill-btn" id="externalLinkBtn" target="_blank" rel="noopener">↗ YouTube</a>
+              </div>
+            </div>
+
+            <div class="desc-box">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>Popis videa & AI Tagy</strong>
+                <button class="pill-btn" id="toggleDescBtn" style="padding:4px 10px; font-size:0.75rem;">Rozbaliť</button>
+              </div>
+              <div class="desc-text" id="watchDesc"></div>
+              <div class="tag-list" id="watchTags"></div>
+            </div>
+
+            <!-- PERSONAL VIDEO NOTES -->
+            <div class="notes-box">
+              <div style="font-weight:700; margin-bottom:8px;">📝 Osobné poznámky k videu (Lokálna DB)</div>
+              <div style="display:flex; gap:10px;">
+                <input type="text" id="videoNoteInput" class="input-field" placeholder="Napíš si poznámku alebo časovú značku..." />
+                <button class="pill-btn primary" id="saveNoteBtn">Uložiť</button>
+              </div>
+            </div>
+
+            <!-- LOCAL COMMENTS -->
+            <div class="comments-box">
+              <div style="font-weight:700;">💬 Komentáre (<span id="commentCount">0</span>)</div>
+              <div class="comment-form">
+                <input type="text" id="commentInput" class="input-field" placeholder="Pridaj verejný lokálny komentár..." />
+                <button class="pill-btn primary" id="postCommentBtn">Odoslať</button>
+              </div>
+              <div id="commentsList"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: AI UP NEXT -->
+          <div>
+            <div style="font-weight:700; font-size:1rem; margin-bottom:12px;">🧠 Ďalšie odporúčané pre teba</div>
+            <div id="upNextList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING MINI PLAYER -->
+  <div class="mini-player" id="miniPlayer">
+    <div class="mini-player-header">
+      <span id="miniPlayerTitle" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:220px;">Prehráva sa</span>
+      <div style="display:flex; gap:6px;">
+        <button id="miniExpandBtn" title="Rozbaliť">⤢</button>
+        <button id="miniCloseBtn" title="Zavrieť">✕</button>
+      </div>
     </div>
+    <div class="mini-player-body" id="miniPlayerBody"></div>
+  </div>
 
-    <script>
-        // ===== PARTICLE GENERATOR =====
-        (function() {
-            const container = document.getElementById('particles');
-            if (!container) return;
-            for (let i = 0; i < 40; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle';
-                p.style.left = Math.random() * 100 + '%';
-                p.style.animationDuration = (8 + Math.random() * 15) + 's';
-                p.style.animationDelay = (Math.random() * 10) + 's';
-                p.style.width = (1 + Math.random() * 2.5) + 'px';
-                p.style.height = p.style.width;
-                container.appendChild(p);
-            }
-        })();
+  <!-- AUTH / PROFILE MODAL -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>👤 Účet BANNATUBE</h2>
+        <button class="icon-btn" data-close="authModal">✕</button>
+      </div>
+      <div id="authLoggedOutView">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabLoginBtn">Prihlásenie</button>
+          <button class="tab-btn" id="tabRegisterBtn">Registrácia</button>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label>E-mail alebo používateľské meno</label>
+            <input type="text" class="input-field" id="loginIdentity" required placeholder="napr. adam@bannatube.sk" />
+          </div>
+          <div class="form-group">
+            <label>Heslo</label>
+            <input type="password" class="input-field" id="loginPassword" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="pill-btn primary" style="width:100%; justify-content:center;">Prihlásiť sa</button>
+        </form>
 
-        // --- KONFIGURÁCIA SUPABASE ---
-        const supabaseUrl = ""; 
-        const supabaseKey = ""; 
-        
-        let sb = null;
+        <form id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label>Meno / Prezývka</label>
+            <input type="text" class="input-field" id="regName" required placeholder="Tvoje meno" />
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" class="input-field" id="regEmail" required placeholder="meno@email.sk" />
+          </div>
+          <div class="form-group">
+            <label>Heslo</label>
+            <input type="password" class="input-field" id="regPassword" required minlength="4" placeholder="Minimálne 4 znaky" />
+          </div>
+          <div class="form-group">
+            <label>Voliteľný PIN zámok profilu (4 číslice)</label>
+            <input type="password" class="input-field" id="regPin" maxlength="4" placeholder="Nechaj prázdne bez zámku" />
+          </div>
+          <button type="submit" class="pill-btn primary" style="width:100%; justify-content:center;">Vytvoriť účet v DB</button>
+        </form>
 
-        window.app = {
-            state: {
-                sessionKey: 'bannatube_unlimited_session_v1',
-                localDb: null, profile: null, stream: null, lastFrame: null, currentTab: 'h',
-                apiKey: localStorage.getItem('bt_key_v3') || '',
-                viewingUser: null,
-                currentPlaying: null
-            },
+        <div style="margin-top:18px; border-top:1px solid var(--border); padding-top:14px;">
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Rýchle prepnutie existujúceho lokálneho účtu:</div>
+          <div id="savedAccountsList" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+      </div>
 
-            async init() {
-                try {
-                    const savedAccent = localStorage.getItem('bt_accent_v3');
-                    const savedAccentRgb = localStorage.getItem('bt_accent_rgb_v3');
-                    if (savedAccent && savedAccentRgb) {
-                        document.documentElement.style.setProperty('--primary', savedAccent);
-                        document.documentElement.style.setProperty('--primary-rgb', savedAccentRgb);
-                        document.documentElement.style.setProperty('--glass-border', `rgba(${savedAccentRgb}, 0.25)`);
-                        document.documentElement.style.setProperty('--primary-glow', `rgba(${savedAccentRgb}, 0.5)`);
-                    }
+      <div id="authLoggedInView" style="display:none;">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+          <div class="avatar-circle" id="profileModalAvatar" style="width:54px; height:54px; font-size:1.3rem;">U</div>
+          <div>
+            <div id="profileModalName" style="font-size:1.1rem; font-weight:700;"></div>
+            <div id="profileModalEmail" style="font-size:0.84rem; color:var(--text-muted);"></div>
+          </div>
+        </div>
+        <button class="pill-btn" id="logoutBtn" style="width:100%; justify-content:center; border-color:#ef4444; color:#ef4444;">Odhlásiť sa</button>
+      </div>
+    </div>
+  </div>
 
-                    if (supabaseUrl && supabaseKey && typeof supabase !== 'undefined') {
-                        sb = supabase.createClient(supabaseUrl, supabaseKey);
-                    }
-                    await this.initLocalDB();
-                    const session = localStorage.getItem(this.state.sessionKey);
-                    if (session) {
-                        const user = await this.getUserByEmail(session);
-                        if (user && !user.banned) { 
-                            this.state.profile = user; 
-                            this.checkAnnualReset(user);
-                            this.onLogin(user); 
-                        } else {
-                            if(user && user.banned) this.showBanNotice(user);
-                            this.logout();
-                        }
-                    }
-                    this.syncVideosUI();
-                } catch(e) { console.error("Init Error", e); }
-            },
+  <!-- API V3 & LOCAL DATABASE MODAL -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🔑 YouTube Data API v3 & Lokálna DB</h2>
+        <button class="icon-btn" data-close="apiModal">✕</button>
+      </div>
 
-            async initLocalDB() {
-                return new Promise((resolve) => {
-                    const req = indexedDB.open('BannaTube_Elite_Local_V600', 1);
-                    req.onupgradeneeded = (e) => {
-                        const d = e.target.result;
-                        if(!d.objectStoreNames.contains('users')) d.createObjectStore('users', { keyPath: 'email' });
-                        if(!d.objectStoreNames.contains('videos')) d.createObjectStore('videos', { keyPath: 'id' });
-                        if(!d.objectStoreNames.contains('interactions')) d.createObjectStore('interactions', { keyPath: 'id' });
-                    };
-                    req.onsuccess = (e) => { 
-                        this.state.localDb = e.target.result; 
-                        resolve(); 
-                    };
-                });
-            },
+      <div class="form-group">
+        <label>YouTube Data API v3 Key</label>
+        <input type="password" class="input-field" id="apiKeyInput" placeholder="AIzaSy..." />
+        <small style="color:var(--text-muted); display:block; margin-top:4px;">Kľúč sa ukladá iba lokálne v tvojom prehliadači (IndexedDB / LocalStorage).</small>
+      </div>
 
-            async getUserByEmail(email) {
-                if (!email) return null;
-                const formattedEmail = email.toLowerCase().trim();
-                if (sb) {
-                    try {
-                        const { data, error } = await sb.from('users').select('*').eq('email', formattedEmail).maybeSingle();
-                        if (!error && data) {
-                            await this.syncToLocal(data); 
-                            return data;
-                        }
-                    } catch (e) { console.error("Cloud fetch failed."); }
-                }
-                if (this.state.localDb) {
-                    return new Promise((resolve) => {
-                        const tx = this.state.localDb.transaction('users', 'readonly');
-                        const req = tx.objectStore('users').get(formattedEmail);
-                        req.onsuccess = () => {
-                            if (req.result) {
-                                resolve(req.result);
-                            } else {
-                                resolve(null);
-                            }
-                        };
-                        req.onerror = () => resolve(null);
-                    });
-                }
-                return null;
-            },
+      <div class="form-group">
+        <label>Témy / YouTuberi pre nepretržitú synchronizáciu (oddelené čiarkou)</label>
+        <input type="text" class="input-field" id="syncTopicsInput" placeholder="mrbeast, mkbhd, gaming cz sk, vlogs, tech, music" />
+      </div>
 
-            async syncToLocal(user) {
-                if (!this.state.localDb) return;
-                return new Promise((resolve) => {
-                    const tx = this.state.localDb.transaction('users', 'readwrite');
-                    tx.objectStore('users').put(user);
-                    tx.oncomplete = () => resolve();
-                });
-            },
+      <div class="form-group" style="display:flex; gap:12px; align-items:center;">
+        <div style="flex:1;">
+          <label>Auto-Sync interval</label>
+          <select class="input-field" id="syncIntervalSelect">
+            <option value="0">Vypnuté (len manuálne)</option>
+            <option value="60000">Každú 1 minútu</option>
+            <option value="300000">Každých 5 minút</option>
+            <option value="900000">Každých 15 minút</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <label>Región obsahu</label>
+          <select class="input-field" id="regionSelect">
+            <option value="SK">Slovensko (SK)</option>
+            <option value="CZ">Česko (CZ)</option>
+            <option value="US">Globálne / USA</option>
+          </select>
+        </div>
+      </div>
 
-            async saveUserDB(user) {
-                const formattedEmail = user.email.toLowerCase().trim();
-                user.email = formattedEmail;
-                if (sb) {
-                    try {
-                        const { error } = await sb.from('users').upsert(user);
-                        if (error) throw error;
-                    } catch (e) { 
-                        this.showMsg("BannaTube: Cloud Sync Error - Ukladám len lokálne.");
-                    }
-                }
-                if(!this.state.localDb) await this.initLocalDB();
-                return new Promise((resolve) => {
-                    const tx = this.state.localDb.transaction('users', 'readwrite');
-                    tx.objectStore('users').put(user);
-                    tx.oncomplete = () => resolve();
-                });
-            },
+      <div style="display:flex; gap:10px; margin:16px 0;">
+        <button class="pill-btn primary" id="saveApiConfigBtn" style="flex:1; justify-content:center;">Uložiť & Synchronizovať</button>
+      </div>
 
-            async addInteraction(type) {
-                const target = this.state.viewingUser;
-                if(!target || !this.state.profile) return;
-                
-                const id = crypto.randomUUID();
-                const tx = this.state.localDb.transaction('interactions', 'readwrite');
-                const store = tx.objectStore('interactions');
-                
-                store.put({ 
-                    id, 
-                    type, 
-                    target: target.email, 
-                    from: this.state.profile.email, 
-                    date: Date.now() 
-                });
-                
-                this.showMsg(`${type === 'sub' ? 'Odber pridaný' : 'Lajk pridaný'}`);
-                tx.oncomplete = () => this.openPublicProfile(target.email); 
-            },
+      <div style="border-top:1px solid var(--border); padding-top:14px; margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:10px;">
+          <span>Videá v lokálnej DB: <strong id="dbVideoCountStat">0</strong></span>
+          <span>API volania dnes: <strong id="apiQuotaStat">0</strong></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="pill-btn" id="exportDbBtn">💾 Exportovať DB (JSON)</button>
+          <label class="pill-btn" style="cursor:pointer;">
+            📂 Importovať DB
+            <input type="file" id="importDbInput" accept=".json" style="display:none;" />
+          </label>
+          <button class="pill-btn" id="clearCacheBtn" style="color:#ef4444;">🗑️ Vymazať DB cache</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            async getInteractionCount(email, type) {
-                if(!this.state.localDb) return 0;
-                return new Promise(r => {
-                    const tx = this.state.localDb.transaction('interactions', 'readonly');
-                    const store = tx.objectStore('interactions');
-                    const req = store.getAll();
-                    req.onsuccess = () => {
-                        const count = req.result.filter(i => i.target === email && i.type === type).length;
-                        r(count);
-                    };
-                });
-            },
+  <!-- PLAYLISTS MODAL -->
+  <div class="modal-backdrop" id="playlistModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>📂 Správa Playlistov</h2>
+        <button class="icon-btn" data-close="playlistModal">✕</button>
+      </div>
+      <div class="form-group" style="display:flex; gap:8px;">
+        <input type="text" class="input-field" id="newPlaylistName" placeholder="Názov nového playlistu..." />
+        <button class="pill-btn primary" id="createPlaylistBtn">Vytvoriť</button>
+      </div>
+      <div id="playlistModalList"></div>
+    </div>
+  </div>
 
-            async openPublicProfile(email) {
-                if(this.state.profile && email === this.state.profile.email) return this.toggleProfileModal();
-                
-                const user = await this.getUserByEmail(email);
-                if(!user) return this.showMsg("Profil nenájdený.");
-                
-                this.state.viewingUser = user;
-                document.getElementById('modal-overlay').classList.remove('hidden');
-                document.getElementById('public-profile-modal').classList.remove('hidden');
-                
-                document.getElementById('pub-avatar').src = user.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.nick}`;
-                document.getElementById('pub-name').innerText = user.nick;
-                
-                const historyHtml = (user.history || []).slice(0, 5).map(h => `
-                    <div style="padding:10px; border-bottom:1px solid rgba(255,255,255,0.05); font-size:13px;">
-                        <b>${h.t}</b> <br> <small style="color:var(--text-muted); font-size:11px;">${h.type} • ${new Date(h.d).toLocaleDateString()}</small>
-                    </div>
-                `).join('') || '<p style="opacity:0.4; font-size:13px; text-align:center; padding: 15px;">Žiadna verejná aktivita.</p>';
-                document.getElementById('pub-history-list').innerHTML = historyHtml;
+  <!-- ANALYTICS & ALGORITHM DASHBOARD MODAL -->
+  <div class="modal-backdrop" id="analyticsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>🧠 AI Algoritmus & Štatistiky</h2>
+        <button class="icon-btn" data-close="analyticsModal">✕</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">
+        Algoritmus BANNATUBE vyhodnocuje každé kliknutie, lajk, odber a tému, ktorú sleduješ, a na základe toho prispôsobuje poradie videí a budúce YouTube API synchronizácie.
+      </p>
+      <div id="analyticsStatsGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;"></div>
+      <h3 style="font-size:0.95rem; margin-bottom:10px;">Tvoje najsilnejšie záujmy (Váhy algoritmu)</h3>
+      <div id="affinityBars"></div>
+      <button class="pill-btn" id="resetAlgoBtn" style="margin-top:16px; color:#f59e0b;">🔄 Resetovať preferencie algoritmu</button>
+    </div>
+  </div>
 
-                const subs = await this.getInteractionCount(email, 'sub');
-                const likes = await this.getInteractionCount(email, 'like');
-                
-                document.getElementById('btn-subscribe').innerText = `ODOBERAŤ (${subs})`;
-                document.getElementById('btn-like').innerText = `👍 PÁČI SA MI (${likes})`;
-            },
+  <div class="toast-container" id="toastContainer"></div>
 
-            checkAnnualReset(user) {
-                const now = new Date();
-                const currentYear = now.getFullYear();
-                if (!user.lastResetYear || user.lastResetYear < currentYear) {
-                    user.credits = 10000;
-                    user.lastResetYear = currentYear;
-                    this.saveUserDB(user);
-                }
-            },
+  <script>
+    /* ==========================================================================
+       1. SEED DATA & KONFIGURÁCIA (Funguje okamžite + škáluje sa cez YouTube API v3)
+       ========================================================================== */
+    const CATEGORIES = [
+      'Všetko', 'Pre teba', 'Gaming', 'Tech & AI', 'Hudba', 'Vlogy', 'Veda', 'Podcasty', 'Filmy & Šport'
+    ];
 
-            async startBiometricVerification(user) {
-                this.state.tempUser = user;
-                this.showView('face-auth-view');
-                try {
-                    this.state.lastFrame = null;
-                    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 320, facingMode: 'user' } });
-                    this.state.stream = stream;
-                    const video = document.getElementById('face-video');
-                    video.srcObject = stream;
-                    video.onloadedmetadata = () => { video.play(); this.runDetection(); };
-                } catch (e) { 
-                    this.showMsg("BannaTube: Biometria nie je detegovaná."); 
-                    this.finalizeLogin(); 
-                }
-            },
+    const SEED_VIDEOS = [
+      {
+        id: 'M7FIvfx5J10', title: 'MKBHD: Budúcnosť technológií a smartfónov',
+        channel: 'Marques Brownlee', channelId: 'UCBJycsmduvYEL83R_U4JriQ',
+        category: 'Tech & AI', duration: '14:22', durationSec: 862, views: 3420000, likes: 185000,
+        publishedAt: '2026-11-28T16:00:00Z', tags: ['tech', 'ai', 'smartfony', 'recenzia', 'mkbhd'],
+        description: 'Detailný pohľad na najnovšie technologické trendy, AI čipy a budúcnosť mobilných zariadení.',
+        thumbnail: 'https://i.ytimg.com/vi/M7FIvfx5J10/hqdefault.jpg'
+      },
+      {
+        id: 'aircAruvnKk', title: 'Ako fungujú neurónové siete a hlboké učenie?',
+        channel: '3Blue1Brown', channelId: 'UCYO_jab_esuFRV4b17AJtAw',
+        category: 'Veda', duration: '19:13', durationSec: 1153, views: 19400000, likes: 590000,
+        publishedAt: '2026-10-15T12:00:00Z', tags: ['ai', 'matematika', 'veda', 'programovanie'],
+        description: 'Vizuálne vysvetlenie neurónových sietí a algoritmov strojového učenia.',
+        thumbnail: 'https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg'
+      },
+      {
+        id: '0e3GPea1Tyg', title: 'Prežil som 50 hodín v extrémnych podmienkach!',
+        channel: 'MrBeast', channelId: 'UCX6OQ3DkcsbYNE6H8uQQuVA',
+        category: 'Vlogy', duration: '16:40', durationSec: 1000, views: 145000000, likes: 4800000,
+        publishedAt: '2026-12-01T18:00:00Z', tags: ['mrbeast', 'challenge', 'vlog', 'zabava'],
+        description: 'Najväčšia výzva roka s obrovskou produkciou a nečakaným finále.',
+        thumbnail: 'https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg'
+      },
+      {
+        id: 'jfKfPfyJRdk', title: 'Lofi Hip Hop Radio — Hudba na sústredenie a coding',
+        channel: 'Lofi Girl', channelId: 'UCSJ4gkVC6NrvII8umztf0Ow',
+        category: 'Hudba', duration: 'LIVE', durationSec: 3600, views: 89000000, likes: 2100000,
+        publishedAt: '2026-12-05T08:00:00Z', tags: ['hudba', 'lofi', 'chill', 'coding'],
+        description: 'Nepretržitý mix relaxačných beatov pre prácu, štúdium aj oddych.',
+        thumbnail: 'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg'
+      },
+      {
+        id: 'dQw4w9WgXcQ', title: 'Klasika internetu v 4K remastrovanej verzii',
+        channel: 'Official Music Vault', channelId: 'UCuAXFkgsw1L7xaCfnd5JJOw',
+        category: 'Hudba', duration: '03:33', durationSec: 213, views: 1600000000, likes: 18000000,
+        publishedAt: '2026-09-10T10:00:00Z', tags: ['hudba', 'retro', 'pop', '4k'],
+        description: 'Legendárny hudobný videoklip v najvyššej obrazovej kvalite.',
+        thumbnail: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg'
+      },
+      {
+        id: 'LXb3EKWsInQ', title: 'Kostarika v 4K HDR — Príroda ako na Netflixe',
+        channel: 'Jacob + Katie Schwarz', channelId: 'UC3gNmTGu-TTbFPpfSs5kNkg',
+        category: 'Filmy & Šport', duration: '05:14', durationSec: 314, views: 74000000, likes: 920000,
+        publishedAt: '2026-11-11T14:00:00Z', tags: ['4k', 'hdr', 'priroda', 'film'],
+        description: 'Ukážka filmovej 4K 60fps kamery z divokej prírody Kostariky.',
+        thumbnail: 'https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg'
+      },
+      {
+        id: 'bNpx7gpSqbY', title: 'Kurzgesagt: Čo sa stane, ak sa zrazia dve čierne diery?',
+        channel: 'Kurzgesagt – In a Nutshell', channelId: 'UCsXVk37bltHxD1rDPwtNM8Q',
+        category: 'Veda', duration: '11:08', durationSec: 668, views: 21500000, likes: 890000,
+        publishedAt: '2026-11-22T15:00:00Z', tags: ['vesmir', 'veda', 'animacia', 'kurzgesagt'],
+        description: 'Vedecky presná animácia najextrémnejších udalostí vo vesmíre.',
+        thumbnail: 'https://i.ytimg.com/vi/bNpx7gpSqbY/hqdefault.jpg'
+      },
+      {
+        id: 'aqz-KE-bpKQ', title: 'Big Buck Bunny — Krátky 3D animovaný film (60fps)',
+        channel: 'Blender Foundation', channelId: 'UCSMOQeBJ2RAnuFungnQOxLg',
+        category: 'Gaming', duration: '00:55', durationSec: 55, views: 12000000, likes: 340000,
+        publishedAt: '2026-12-03T11:00:00Z', tags: ['3d', 'animacia', 'shorts', 'blender'],
+        description: 'Rýchla ukážka open-source 3D animácie v 60 snímkach za sekundu.',
+        thumbnail: 'https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg'
+      }
+    ];
 
-            async runDetection() {
-                const steps = [{m:"DOPRAVA ⮕", d:"right"}, {m:"DOĽAVA ⬅", d:"left"}, {m:"HORE ⬆", d:"up"}, {m:"DOLE ⬇", d:"down"}, {m:"POHYB 🔄", d:"any"}];
-                const dots = document.querySelectorAll('.step-dot');
-                const bar = document.getElementById('motion-bar-fill');
-                const instr = document.getElementById('face-instruction');
-                for (let i = 0; i < steps.length; i++) {
-                    instr.innerText = steps[i].m;
-                    let progress = 0; let timeout = 5.0;
-                    while (progress < 100 && timeout > 0) {
-                        timeout -= 0.1;
-                        document.getElementById('scan-timer').innerText = `TIMEOUT: ${timeout.toFixed(1)}s`;
-                        const motion = await this.detectMotion(steps[i].d);
-                        if (motion > 10) progress += 25; else progress -= 3;
-                        if (progress < 0) progress = 0;
-                        bar.style.width = Math.min(progress, 100) + "%";
-                        await new Promise(r => setTimeout(r, 100));
-                    }
-                    if (progress < 100) return this.cancelVerification();
-                    dots[i].style.background = "var(--success)";
-                    dots[i].style.borderColor = "var(--success)";
-                    dots[i].classList.add('completed');
-                    bar.style.width = "0%";
-                    await new Promise(r => setTimeout(r, 300));
-                }
-                this.finalizeLogin();
-            },
+    /* ==========================================================================
+       2. LOKÁLNA DATABÁZA (IndexedDB Engine)
+       ========================================================================== */
+    const DB_NAME = 'BannaTubeLocalDB';
+    const DB_VERSION = 1;
+    let db = null;
 
-            async detectMotion(dir) {
-                const video = document.getElementById('face-video');
-                const canvas = document.getElementById('face-canvas');
-                if (!video || !canvas) return 0;
-                const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                canvas.width = 64; canvas.height = 64;
-                ctx.drawImage(video, 0, 0, 64, 64);
-                try {
-                    const current = ctx.getImageData(0, 0, 64, 64).data;
-                    let score = 0;
-                    if (this.state.lastFrame) {
-                        for (let i = 0; i < current.length; i += 4) {
-                            if (Math.abs(current[i] - this.state.lastFrame[i]) > 35) {
-                                const x = (i/4)%64; const y = Math.floor((i/4)/64);
-                                if (dir === "right" && x > 40) score++;
-                                else if (dir === "left" && x < 24) score++;
-                                else if (dir === "up" && y < 24) score++;
-                                else if (dir === "down" && y > 40) score++;
-                                else if (dir === "any") score++;
-                            }
-                        }
-                    }
-                    this.state.lastFrame = current; return score/1.5;
-                } catch(e) { return 0; }
-            },
-
-            finalizeLogin() {
-                const u = this.state.tempUser;
-                this.state.profile = u;
-                localStorage.setItem(this.state.sessionKey, u.email);
-                this.saveUserDB(u); 
-                if (this.state.stream) this.state.stream.getTracks().forEach(t => t.stop());
-                this.onLogin(u);
-            },
-
-            cancelVerification() {
-                if (this.state.stream) this.state.stream.getTracks().forEach(t => t.stop());
-                this.showView('login-view');
-            },
-
-            async handleLogin() {
-                const email = document.getElementById('login-email').value.trim().toLowerCase();
-                const pass = document.getElementById('login-pass').value.trim();
-                if (!email || !pass) return this.showMsg("BannaTube: Zadajte údaje.");
-                const user = await this.getUserByEmail(email);
-                if (user && user.banned) return this.showBanNotice(user);
-                if (!user || user.pass !== pass) return this.showMsg("BannaTube: Nesprávne poverenia.");
-                this.startBiometricVerification(user);
-            },
-
-            async handleRegister() {
-                const email = document.getElementById('reg-email').value.trim().toLowerCase();
-                const pass = document.getElementById('reg-pass').value.trim();
-                const name = document.getElementById('reg-name').value.trim();
-                const nick = document.getElementById('reg-nick').value.trim();
-                const level = document.getElementById('reg-level').value;
-                if (!email || !pass || !name || !nick || !document.getElementById('reg-terms').checked) return this.showMsg("BannaTube: Doplňte údaje.");
-                const newUser = { 
-                    email, pass, name, fullName: name + " " + document.getElementById('reg-surname').value, nick,
-                    credits: 10000, createdAt: Date.now(), unlocked: false,
-                    country: document.getElementById('reg-country').value, level: level,
-                    history: [], favorites: [], watchLater: [], strikes: [], searchHistory: [], lastResetYear: new Date().getFullYear(),
-                    banned: false, banReason: ""
-                };
-                await this.saveUserDB(newUser);
-                this.startBiometricVerification(newUser);
-            },
-
-            async adminToggleBan(email) {
-                const u = await this.getUserByEmail(email);
-                if(u) {
-                    const willBan = !u.banned;
-                    let reason = "";
-                    if(willBan) {
-                        reason = prompt("Dôvod verejného banu:", "Porušenie pravidiel");
-                        if(reason === null) return;
-                    }
-                    u.banned = willBan;
-                    u.banReason = reason;
-                    await this.saveUserDB(u); 
-                    this.showMsg(`Status identity aktualizovaný.`);
-                    this.toggleAdminModal();
-                }
-            },
-
-            async handleLocalBan() {
-                const reason = prompt("Dôvod:");
-                if (reason === null) return;
-                this.state.profile.banned = true;
-                this.state.profile.banReason = reason || "Deaktivácia.";
-                await this.saveUserDB(this.state.profile);
-                this.logout();
-            },
-
-            showBanNotice(user) {
-                document.getElementById('modal-overlay').classList.remove('hidden');
-                document.getElementById('ban-notification-modal').classList.remove('hidden');
-                document.getElementById('ban-user-name').innerText = user.fullName;
-                document.getElementById('ban-reason-text').innerText = user.banReason || "Nie je špecifikovaný.";
-            },
-
-            onLogin(user) {
-                this.showView('app-view');
-                document.getElementById('user-nav').classList.remove('hidden');
-                document.getElementById('action-center').classList.remove('hidden');
-                this.updateUI(user);
-                this.syncFavoritesUI(); 
-                this.syncWatchLaterUI(); 
-            },
-
-            async updateUI(user) {
-                document.getElementById('header-credits').innerText = (user.credits || 0).toLocaleString();
-                document.getElementById('profile-name-title').innerText = user.nick;
-                document.getElementById('stat-level-display').innerText = user.level || "Standard";
-                document.getElementById('stat-credits').innerText = (user.credits || 0).toLocaleString();
-                document.getElementById('user-avatar').src = user.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.nick}`;
-                document.getElementById('modal-avatar').src = user.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.nick}`;
-                
-                const subs = await this.getInteractionCount(user.email, 'sub');
-                const likes = await this.getInteractionCount(user.email, 'like');
-                document.getElementById('stat-subs-count').innerText = `ODBERY: ${subs}`;
-                document.getElementById('stat-likes').innerText = likes;
-
-                const isPro = (user.level === 'Pro' || user.level === 'Admin');
-                document.getElementById('pro-granted-ui').classList.toggle('hidden', !isPro);
-                document.getElementById('pro-required-ui').classList.toggle('hidden', isPro);
-                const headerUpload = document.getElementById('header-upload-btn');
-                if(headerUpload) headerUpload.classList.toggle('hidden', !isPro);
-            },
-
-            async uploadLocalVideo() {
-                const fileInput = document.getElementById('local-video-input');
-                const file = fileInput.files[0];
-                if (!file) return;
-                const videoId = crypto.randomUUID();
-                const tx = this.state.localDb.transaction('videos', 'readwrite');
-                tx.objectStore('videos').put({ id: videoId, name: file.name, data: file, uploader: this.state.profile.nick, timestamp: Date.now() });
-                tx.oncomplete = () => { this.showMsg("MP4 uložené!"); this.syncVideosUI(); fileInput.value = ""; };
-            },
-
-            async syncVideosUI() {
-                if(!this.state.localDb) return;
-                const tx = this.state.localDb.transaction('videos', 'readonly');
-                const req = tx.objectStore('videos').getAll();
-                req.onsuccess = () => {
-                    const videos = req.result;
-                    const p = this.state.profile;
-                    document.getElementById('local-videos-results').innerHTML = videos.map(v => {
-                        const isWL = p && p.watchLater && p.watchLater.some(w => w.id === v.id);
-                        return `
-                        <div class="video-card" onclick="app.playVideo('${v.id}')">
-                            <div class="watch-later-badge ${isWL ? 'is-saved' : ''}" onclick="event.stopPropagation(); app.toggleWatchLater('${v.id}', '${v.name.replace(/'/g, "\\'")}', 'MP4')">⏰</div>
-                            <div class="video-thumb"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='rgba(255,255,255,0.1)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1' d='M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z'/%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1' d='M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/%3E%3C/svg%3E"></div>
-                            <div class="video-info"><b>${v.name}</b></div>
-                        </div>`;
-                    }).join('') || '<p style="grid-column:1/-1; color:var(--text-muted); font-size:16px; text-align:center; padding: 40px;">Trezor prázdny.</p>';
-                };
-            },
-
-            async search() {
-                const q = document.getElementById('query').value.trim();
-                if(!q) return;
-                const grid = document.getElementById('results');
-                grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; font-size:16px; color:var(--text-muted);">Skenujem databázy...</p>';
-                
-                let userHtml = "";
-                if(sb) {
-                    try {
-                        const { data } = await sb.from('users').select('*').ilike('nick', `%${q}%`).limit(3);
-                        if(data) {
-                            userHtml = data.map(u => `
-                                <div class="user-card" onclick="app.openPublicProfile('${u.email}')">
-                                    <div class="user-card-avatar">
-                                        <img src="${u.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${u.nick}`}" style="width:100%; height:100%; object-fit:cover;">
-                                        <div class="online-dot" style="bottom:-3px; right:-3px; border-width: 3px;"></div>
-                                    </div>
-                                    <b style="color:#fff; font-size:18px; font-weight:900;">${u.nick}</b>
-                                    <small style="color:var(--primary); font-size:11px; font-weight:700; margin-top:5px; text-transform:uppercase; letter-spacing:0.5px;">BannaTube Citizen</small>
-                                </div>
-                            `).join('');
-                        }
-                    } catch(e) {}
-                }
-
-                try {
-                    const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=8&q=${encodeURIComponent(q)}&type=video&key=${this.state.apiKey}`);
-                    const data = await res.json();
-                    const p = this.state.profile;
-                    const ytHtml = (data.items || []).map(i => {
-                        const videoId = i.id.videoId;
-                        const title = i.snippet.title.replace(/'/g, "").replace(/"/g, "");
-                        const isWL = p && p.watchLater && p.watchLater.some(w => w.id === videoId);
-                        return `
-                        <div class="video-card" onclick="app.playYT('${videoId}', '${title}')">
-                            <div class="watch-later-badge ${isWL ? 'is-saved' : ''}" onclick="event.stopPropagation(); app.toggleWatchLater('${videoId}', '${title}', 'YT')">⏰</div>
-                            <div class="video-thumb"><img src="${i.snippet.thumbnails.high.url}"></div>
-                            <div class="video-info"><b>${i.snippet.title}</b></div>
-                        </div>`;
-                    }).join('');
-                    grid.innerHTML = userHtml + ytHtml;
-                } catch(e) { grid.innerHTML = userHtml || "<p style='grid-column:1/-1; text-align:center; color:var(--danger);'>Chyba API kľúča (YouTube).</p>"; }
-            },
-
-            async playYT(id, title) {
-                if(!this.state.profile.history) this.state.profile.history = [];
-                this.state.profile.history.unshift({ t: title, type: 'YT', d: Date.now() });
-                this.state.profile.credits -= 10;
-                await this.saveUserDB(this.state.profile);
-                this.updateUI(this.state.profile);
-                
-                this.state.currentPlaying = { id: id, title: title, type: 'YT' };
-                this.updateFavoriteButtonUI();
-                this.updateWatchLaterButtonUI();
-
-                document.getElementById('player-view').classList.remove('hidden');
-                document.getElementById('video-mount').innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${id}?autoplay=1" frameborder="0" allowfullscreen></iframe>`;
-            },
-
-            async playVideo(id) {
-                const tx = this.state.localDb.transaction('videos', 'readonly');
-                const req = tx.objectStore('videos').get(id);
-                req.onsuccess = () => {
-                    if (req.result) {
-                        const url = URL.createObjectURL(req.result.data);
-                        this.state.profile.history.unshift({ t: req.result.name, type: 'MP4', d: Date.now() });
-                        this.saveUserDB(this.state.profile);
-                        
-                        this.state.currentPlaying = { id: id, title: req.result.name, type: 'MP4' };
-                        this.updateFavoriteButtonUI();
-                        this.updateWatchLaterButtonUI();
-
-                        document.getElementById('player-view').classList.remove('hidden');
-                        document.getElementById('video-mount').innerHTML = `<video controls autoplay style="width:100%; height:100%; border-radius:36px;"><source src="${url}" type="video/mp4"></video>`;
-                    }
-                };
-            },
-
-            async toggleAdminModal() {
-                const overlay = document.getElementById('modal-overlay');
-                overlay.classList.remove('hidden');
-                document.getElementById('admin-modal').classList.remove('hidden');
-                const listEl = document.getElementById('admin-user-list');
-                listEl.innerHTML = '<p style="text-align:center; opacity:0.5;">Načítavam identity...</p>';
-                let users = [];
-                if(sb) {
-                    try {
-                        const { data, error } = await sb.from('users').select('*');
-                        if(!error && data) users = data;
-                    } catch(e) { console.error("Admin hub fail"); }
-                }
-                if (users.length === 0 && this.state.localDb) {
-                    const tx = this.state.localDb.transaction('users', 'readonly');
-                    const req = tx.objectStore('users').getAll();
-                    req.onsuccess = () => this.renderAdminUsers(req.result);
-                } else {
-                    this.renderAdminUsers(users);
-                }
-            },
-
-            renderAdminUsers(users) {
-                const listEl = document.getElementById('admin-user-list');
-                if (!users || users.length === 0) {
-                    listEl.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding: 30px;">Databáza je prázdna.</p>';
-                    return;
-                }
-                listEl.innerHTML = users.map(u => `
-                    <div class="log-item">
-                        <div><b style="color:#fff; font-size:15px;">${u.fullName || u.email}</b><br><small style="color:var(--text-muted);">${u.email} [${u.level || 'Standard'}] ${u.banned ? '🔴 BAN' : '🟢 OK'}</small></div>
-                        <div style="display:flex; gap: 8px;">
-                            <button class="danger" style="padding:8px 12px; font-size: 10px;" onclick="app.adminToggleBan('${u.email}')">${u.banned ? 'UNBAN' : 'BAN'}</button>
-                            <button class="secondary" style="padding:8px 12px; font-size: 10px;" onclick="app.adminStrike('${u.email}')">STRIKE</button>
-                        </div>
-                    </div>
-                `).join('');
-            },
-
-            async adminStrike(email) {
-                const u = await this.getUserByEmail(email);
-                if(u) { if(!u.strikes) u.strikes = []; u.strikes.push({ r: "Admin", d: Date.now() }); await this.saveUserDB(u); this.showMsg("Strike udelený."); this.toggleAdminModal(); }
-            },
-
-            async toggleHistoryModal() { 
-                document.getElementById('modal-overlay').classList.remove('hidden'); 
-                document.getElementById('history-modal').classList.remove('hidden'); 
-                const p = this.state.profile;
-                const history = p.history || [];
-                document.getElementById('history-content').innerHTML = history.map(h => `<div class="log-item"><span style="color:#fff; font-weight:600;">${h.t}</span><span class="log-tag">${h.type}</span></div>`).join('');
-                
-                const ytPlays = history.filter(h => h.type === 'YT').length;
-                const mp4Plays = history.filter(h => h.type === 'MP4').length;
-                document.getElementById('dash-total-plays').innerText = history.length;
-                document.getElementById('dash-yt-plays').innerText = ytPlays;
-                document.getElementById('dash-mp4-plays').innerText = mp4Plays;
-            },
-
-            toggleProfileModal() { this.updateUI(this.state.profile); document.getElementById('modal-overlay').classList.remove('hidden'); document.getElementById('profile-modal').classList.remove('hidden'); },
-            closeAllModals() { document.querySelectorAll('.modal, #modal-overlay').forEach(m => m.classList.add('hidden')); },
-            showView(id) { document.querySelectorAll('#login-view, #register-view, #app-view, #face-auth-view').forEach(v => v.classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); },
-            showAppSection(s) { document.getElementById('section-main').classList.toggle('hidden', s !== 'main'); document.getElementById('section-vault').classList.toggle('hidden', s !== 'vault'); },
-            showMsg(t) { const b = document.getElementById('msg-box'); b.innerText = t; b.style.display = 'block'; setTimeout(() => b.style.display = 'none', 3000); },
-            showBanNotice(user) { document.getElementById('modal-overlay').classList.remove('hidden'); document.getElementById('ban-notification-modal').classList.remove('hidden'); document.getElementById('ban-user-name').innerText = user.fullName; document.getElementById('ban-reason-text').innerText = user.banReason; },
-            logout() { localStorage.removeItem(this.state.sessionKey); location.reload(); },
-            closePlayer() { document.getElementById('video-mount').innerHTML = ''; document.getElementById('player-view').classList.add('hidden'); },
-            saveApiKeyFromModal() { const key = document.getElementById('api-key-input-modal').value; this.state.apiKey = key; localStorage.setItem('bt_key_v3', key); this.showMsg("API Key uložený."); },
-            async claimCredits() { this.state.profile.credits += 500; await this.saveUserDB(this.state.profile); this.updateUI(this.state.profile); },
-
-            changeAccent(colorHex, colorRgb) {
-                document.documentElement.style.setProperty('--primary', colorHex);
-                document.documentElement.style.setProperty('--primary-rgb', colorRgb);
-                document.documentElement.style.setProperty('--glass-border', `rgba(${colorRgb}, 0.25)`);
-                document.documentElement.style.setProperty('--primary-glow', `rgba(${colorRgb}, 0.5)`);
-                localStorage.setItem('bt_accent_v3', colorHex);
-                localStorage.setItem('bt_accent_rgb_v3', colorRgb);
-                this.showMsg("Accent téma úspešne zmenená!");
-            },
-
-            async toggleCurrentFavorite() {
-                const p = this.state.profile;
-                if(!p) return;
-                if(!p.favorites) p.favorites = [];
-                const curr = this.state.currentPlaying;
-                if(!curr) return;
-                
-                const idx = p.favorites.findIndex(f => f.id === curr.id);
-                if(idx > -1) {
-                    p.favorites.splice(idx, 1);
-                    this.showMsg("Odstránené z obľúbených");
-                } else {
-                    p.favorites.push({ id: curr.id, title: curr.title, type: curr.type, d: Date.now() });
-                    this.showMsg("Pridané do obľúbených ⭐");
-                }
-                await this.saveUserDB(p);
-                this.updateFavoriteButtonUI();
-                this.syncFavoritesUI();
-            },
-
-            updateFavoriteButtonUI() {
-                const btn = document.getElementById('player-fav-btn');
-                if(!btn) return;
-                const p = this.state.profile;
-                const curr = this.state.currentPlaying;
-                if(!p || !curr) return;
-                if(!p.favorites) p.favorites = [];
-                const isFav = p.favorites.some(f => f.id === curr.id);
-                btn.style.background = isFav ? "var(--primary)" : "rgba(0,0,0,0.7)";
-                btn.style.color = isFav ? "#000000" : "var(--primary)";
-            },
-
-            syncFavoritesUI() {
-                const p = this.state.profile;
-                const container = document.getElementById('favorite-videos-results');
-                const countBadge = document.getElementById('favorites-count');
-                if(!container) return;
-                if(!p || !p.favorites || p.favorites.length === 0) {
-                    container.innerHTML = '<p style="grid-column:1/-1; color:var(--text-muted); font-size:16px; text-align:center; padding: 40px;">Žiadne obľúbené videá.</p>';
-                    if(countBadge) countBadge.innerText = '0';
-                    return;
-                }
-                if(countBadge) countBadge.innerText = p.favorites.length;
-                container.innerHTML = p.favorites.map(f => {
-                    if(f.type === 'YT') {
-                        return `
-                            <div class="video-card" onclick="app.playYT('${f.id}', '${f.title.replace(/'/g, "").replace(/"/g, "")}')">
-                                <div class="remove-btn" onclick="event.stopPropagation(); app.removeFavorite('${f.id}')">✕</div>
-                                <div class="video-thumb"><img src="https://img.youtube.com/vi/${f.id}/hqdefault.jpg" style="width:100%; height:100%; object-fit:cover;"></div>
-                                <div class="video-info"><b>${f.title}</b></div>
-                            </div>
-                        `;
-                    } else {
-                        return `
-                            <div class="video-card" onclick="app.playVideo('${f.id}')">
-                                <div class="remove-btn" onclick="event.stopPropagation(); app.removeFavorite('${f.id}')">✕</div>
-                                <div class="video-thumb"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='rgba(255,255,255,0.1)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1' d='M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z'/%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1' d='M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/%3E%3C/svg%3E"></div>
-                                <div class="video-info"><b>${f.title}</b></div>
-                            </div>
-                        `;
-                    }
-                }).join('');
-            },
-
-            async removeFavorite(id) {
-                const p = this.state.profile;
-                if(!p || !p.favorites) return;
-                const idx = p.favorites.findIndex(f => f.id === id);
-                if(idx > -1) {
-                    p.favorites.splice(idx, 1);
-                    await this.saveUserDB(p);
-                    this.updateFavoriteButtonUI();
-                    this.syncFavoritesUI();
-                    this.showMsg("Odstránené z obľúbených");
-                }
-            },
-
-            async toggleWatchLater(id, title, type) {
-                const p = this.state.profile;
-                if(!p) return;
-                if(!p.watchLater) p.watchLater = [];
-
-                const idx = p.watchLater.findIndex(w => w.id === id);
-                if(idx > -1) {
-                    p.watchLater.splice(idx, 1);
-                    this.showMsg("Odstránené z pozríčok neskôr");
-                } else {
-                    p.watchLater.push({ id, title, type, d: Date.now() });
-                    this.showMsg("Pridané do pozríčok neskôr ⏰");
-                }
-                await this.saveUserDB(p);
-                this.updateWatchLaterButtonUI();
-                this.syncWatchLaterUI();
-                this.syncVideosUI();
-            },
-
-            async toggleCurrentWatchLater() {
-                const curr = this.state.currentPlaying;
-                if(!curr) return;
-                await this.toggleWatchLater(curr.id, curr.title, curr.type);
-            },
-
-            updateWatchLaterButtonUI() {
-                const btn = document.getElementById('player-wl-btn');
-                if(!btn) return;
-                const p = this.state.profile;
-                const curr = this.state.currentPlaying;
-                if(!p || !curr) return;
-                if(!p.watchLater) p.watchLater = [];
-                const isWL = p.watchLater.some(w => w.id === curr.id);
-                btn.style.background = isWL ? "var(--primary)" : "rgba(0,0,0,0.7)";
-                btn.style.color = isWL ? "#000000" : "var(--primary)";
-            },
-
-            syncWatchLaterUI() {
-                const p = this.state.profile;
-                const container = document.getElementById('watch-later-results');
-                const countBadge = document.getElementById('watch-later-count');
-                if(!container) return;
-                if(!p || !p.watchLater || p.watchLater.length === 0) {
-                    container.innerHTML = '<p style="grid-column:1/-1; color:var(--text-muted); font-size:16px; text-align:center; padding: 40px;">Žiadne pozričká neskôr.</p>';
-                    if(countBadge) countBadge.innerText = '0';
-                    return;
-                }
-                if(countBadge) countBadge.innerText = p.watchLater.length;
-                container.innerHTML = p.watchLater.map(w => {
-                    if(w.type === 'YT') {
-                        return `
-                            <div class="video-card" onclick="app.playYT('${w.id}', '${w.title.replace(/'/g, "").replace(/"/g, "")}')">
-                                <div class="remove-btn" onclick="event.stopPropagation(); app.removeWatchLater('${w.id}')">✕</div>
-                                <div class="video-thumb"><img src="https://img.youtube.com/vi/${w.id}/hqdefault.jpg" style="width:100%; height:100%; object-fit:cover;"></div>
-                                <div class="video-info"><b>${w.title}</b></div>
-                            </div>
-                        `;
-                    } else {
-                        return `
-                            <div class="video-card" onclick="app.playVideo('${w.id}')">
-                                <div class="remove-btn" onclick="event.stopPropagation(); app.removeWatchLater('${w.id}')">✕</div>
-                                <div class="video-thumb"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='rgba(255,255,255,0.1)'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1' d='M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z'/%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='1' d='M21 12a9 9 0 11-18 0 9 9 0 0118 0z'/%3E%3C/svg%3E"></div>
-                                <div class="video-info"><b>${w.title}</b></div>
-                            </div>
-                        `;
-                    }
-                }).join('');
-            },
-
-            async removeWatchLater(id) {
-                const p = this.state.profile;
-                if(!p || !p.watchLater) return;
-                const idx = p.watchLater.findIndex(w => w.id === id);
-                if(idx > -1) {
-                    p.watchLater.splice(idx, 1);
-                    await this.saveUserDB(p);
-                    this.updateWatchLaterButtonUI();
-                    this.syncWatchLaterUI();
-                    this.syncVideosUI();
-                    this.showMsg("Odstránené z pozríčok neskôr");
-                }
-            },
-
-            filterVault() {
-                const query = document.getElementById('vault-filter-input').value.toLowerCase();
-                const localCards = document.querySelectorAll('#local-videos-results .video-card');
-                localCards.forEach(card => {
-                    const title = card.querySelector('.video-info b').innerText.toLowerCase();
-                    card.style.display = title.includes(query) ? '' : 'none';
-                });
-                const favCards = document.querySelectorAll('#favorite-videos-results .video-card');
-                favCards.forEach(card => {
-                    const title = card.querySelector('.video-info b').innerText.toLowerCase();
-                    card.style.display = title.includes(query) ? '' : 'none';
-                });
-                const wlCards = document.querySelectorAll('#watch-later-results .video-card');
-                wlCards.forEach(card => {
-                    const title = card.querySelector('.video-info b').innerText.toLowerCase();
-                    card.style.display = title.includes(query) ? '' : 'none';
-                });
-            }
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('videos')) d.createObjectStore('videos', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('users')) d.createObjectStore('users', { keyPath: 'email' });
+          if (!d.objectStoreNames.contains('profiles')) d.createObjectStore('profiles', { keyPath: 'userId' });
+          if (!d.objectStoreNames.contains('comments')) d.createObjectStore('comments', { keyPath: 'id' });
+          if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
         };
-    </script>
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
 
-<!-- TRACKER PRE WEBSITE BLOCKER -->
-<script>
-fetch('https://api.ipify.org?format=json')
-  .then(response => response.json())
-  .then(data => {
-    let ip = data.ip;
-    let ua = navigator.userAgent;
-    
-    // Tvoja aktuálna sieťová IP adresa:
-    // (Zmeň na Ngrok adresu, ak to chceš pre celý internet)
-    let apiUrl = 'http://192.168.43.99:8080/api';
-    
-    fetch(apiUrl + '?ip=' + encodeURIComponent(ip) + '&ua=' + encodeURIComponent(ua))
-      .then(r => r.json())
-      .then(res => {
-         if(res.banned) {
-             document.body.innerHTML = '<div style="text-align:center; margin-top:20%; font-family:sans-serif;">' +
-             '<h1 style="color:red;">🚫 Prístup zamietnutý</h1>' +
-             '<h2>Boli ste zabanovaný administrátorom.</h2>' +
-             '<p>Dôvod: <b>' + res.reason + '</b></p></div>';
-         }
-      }).catch(e => console.log('Tracker API offline.'));
-  });
-</script>
+    function dbPut(storeName, value) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(value);
+        tx.oncomplete = () => resolve(value);
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbGet(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbClear(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    /* ==========================================================================
+       3. STAV APLIKÁCIE & POMOCNÉ FUNKCIE
+       ========================================================================== */
+    const state = {
+      currentUser: { email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H', pin: '' },
+      profile: null,
+      videos: [],
+      comments: [],
+      apiConfig: {
+        apiKey: '',
+        topics: 'mrbeast, mkbhd, gaming, tech ai, hudba, vlogs',
+        intervalMs: 0,
+        region: 'SK',
+        quotaToday: 0,
+        quotaDate: new Date().toISOString().slice(0, 10)
+      },
+      activeView: 'home',
+      activeCategory: 'Všetko',
+      searchQuery: '',
+      sortBy: 'algorithm',
+      currentVideoId: null,
+      heroVideoId: null,
+      nextPageToken: null,
+      syncTimer: null,
+      sleepTimer: null,
+      theme: 'netflix',
+      miniActive: false
+    };
+
+    function createDefaultProfile(userId) {
+      return {
+        userId,
+        likedIds: [],
+        dislikedIds: [],
+        watchLaterIds: [],
+        subscriptions: [], // { channelId, channel }
+        history: [], // { videoId, watchedAt, progress }
+        playlists: [{ id: 'fav', name: 'Obľúbené klipy', videoIds: [] }],
+        notes: {}, // videoId: string
+        searchHistory: [],
+        affinities: { tags: {}, categories: {}, channels: {} }
+      };
+    }
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function formatViews(num = 0) {
+      if (num >= 1e9) return (num / 1e9).toFixed(1).replace('.', ',') + ' mld. zhliadnutí';
+      if (num >= 1e6) return (num / 1e6).toFixed(1).replace('.', ',') + ' mil. zhliadnutí';
+      if (num >= 1e3) return Math.round(num / 1e3) + ' tis. zhliadnutí';
+      return num + ' zhliadnutí';
+    }
+
+    function formatDate(iso) {
+      if (!iso) return 'Nedávno';
+      const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+      if (diff < 3600) return 'Pred chvíľou';
+      if (diff < 86400) return `Pred ${Math.floor(diff/3600)} hod.`;
+      if (diff < 2592000) return `Pred ${Math.floor(diff/86400)} dňami`;
+      return new Date(iso).toLocaleDateString('sk-SK');
+    }
+
+    function parseIsoDuration(iso = '') {
+      const match = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+      if (!match) return { text: '05:00', sec: 300 };
+      const h = parseInt(match[1] || 0, 10);
+      const m = parseInt(match[2] || 0, 10);
+      const s = parseInt(match[3] || 0, 10);
+      const sec = h * 3600 + m * 60 + s;
+      const pad = n => String(n).padStart(2, '0');
+      const text = h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+      return { text, sec };
+    }
+
+    async function hashPassword(pw) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Fallback pre file:// bez crypto.subtle
+      let h = 2166136261;
+      for (let i = 0; i < pw.length; i++) {
+        h ^= pw.charCodeAt(i);
+        h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    /* ==========================================================================
+       4. ODPORÚČACÍ ALGORITMUS & AUTO-SYNC ENGINE (YouTube API v3)
+       ========================================================================== */
+    function computeAlgoScore(video) {
+      if (!state.profile) return 50;
+      const aff = state.profile.affinities;
+      let score = 20;
+
+      // Váha za kategóriu
+      score += (aff.categories[video.category] || 0) * 6;
+      // Váha za kanál
+      score += (aff.channels[video.channelId] || 0) * 8;
+      // Váha za odber kanála
+      if (state.profile.subscriptions.some(s => s.channelId === video.channelId)) score += 25;
+      // Váha za tagy
+      (video.tags || []).forEach(t => {
+        score += (aff.tags[t.toLowerCase()] || 0) * 4;
+      });
+      // Penalizácia ak dal user Dislike
+      if (state.profile.dislikedIds.includes(video.id)) score -= 80;
+      // Bonus za like a čerstvosť
+      if (state.profile.likedIds.includes(video.id)) score += 15;
+      const daysOld = Math.max(0, (Date.now() - new Date(video.publishedAt || Date.now()).getTime()) / 86400000);
+      score += Math.max(0, 20 - daysOld * 0.5);
+
+      return Math.min(99, Math.max(1, Math.round(score)));
+    }
+
+    async function recordInteraction(video, weight = 2) {
+      if (!video || !state.profile) return;
+      const aff = state.profile.affinities;
+      if (video.category) aff.categories[video.category] = Math.max(0, (aff.categories[video.category] || 0) + weight);
+      if (video.channelId) aff.channels[video.channelId] = Math.max(0, (aff.channels[video.channelId] || 0) + weight);
+      (video.tags || []).slice(0, 6).forEach(tag => {
+        const t = tag.toLowerCase();
+        aff.tags[t] = Math.max(0, (aff.tags[t] || 0) + weight);
+      });
+      await saveProfile();
+    }
+
+    function buildSmartQuery() {
+      const aff = state.profile?.affinities;
+      const topTags = aff ? Object.entries(aff.tags).sort((a,b) => b[1]-a[1]).slice(0, 2).map(x => x[0]) : [];
+      const userTopics = (state.apiConfig.topics || '').split(',').map(s => s.trim()).filter(Boolean);
+      const pool = [...topTags, ...userTopics];
+      if (!pool.length) return 'youtube trending creators';
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    async function syncYouTubeAPI({ query = null, usePageToken = false } = {}) {
+      const apiKey = state.apiConfig.apiKey.trim();
+      if (!apiKey) {
+        showToast('Zadaj YouTube Data API v3 kľúč v sekcii "API & DB" pre živú synchronizáciu.');
+        return;
+      }
+
+      const dot = document.getElementById('syncStatusDot');
+      dot.className = 'sync-dot spinning';
+      const searchQ = query || buildSmartQuery();
+
+      try {
+        let searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&q=${encodeURIComponent(searchQ)}&regionCode=${state.apiConfig.region || 'SK'}&order=relevance&key=${encodeURIComponent(apiKey)}`;
+        if (usePageToken && state.nextPageToken) searchUrl += `&pageToken=${encodeURIComponent(state.nextPageToken)}`;
+
+        const res = await fetch(searchUrl);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || 'Chyba YouTube API');
+
+        state.nextPageToken = data.nextPageToken || null;
+        const ids = (data.items || []).map(i => i.id?.videoId).filter(Boolean);
+        if (!ids.length) {
+          showToast('Žiadne nové videá pre dopyt: ' + searchQ);
+          return;
+        }
+
+        // Doplnenie detailov (dĺžka, zhliadnutia, tagy)
+        const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${ids.join(',')}&key=${encodeURIComponent(apiKey)}`;
+        const detRes = await fetch(detailsUrl);
+        const detData = await detRes.json();
+
+        let added = 0;
+        for (const item of (detData.items || [])) {
+          const dur = parseIsoDuration(item.contentDetails?.duration);
+          const tags = (item.snippet?.tags || [searchQ]).slice(0, 8);
+          const inferredCat = inferCategory(item.snippet?.title + ' ' + tags.join(' '));
+          const videoObj = {
+            id: item.id,
+            title: item.snippet?.title || 'Bez názvu',
+            channel: item.snippet?.channelTitle || 'YouTuber',
+            channelId: item.snippet?.channelId || '',
+            category: inferredCat,
+            duration: dur.text,
+            durationSec: dur.sec,
+            views: parseInt(item.statistics?.viewCount || 0, 10),
+            likes: parseInt(item.statistics?.likeCount || 0, 10),
+            publishedAt: item.snippet?.publishedAt || new Date().toISOString(),
+            tags,
+            description: item.snippet?.description || '',
+            thumbnail: item.snippet?.thumbnails?.high?.url || item.snippet?.thumbnails?.medium?.url || `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`
+          };
+          await dbPut('videos', videoObj);
+          const idx = state.videos.findIndex(v => v.id === videoObj.id);
+          if (idx >= 0) state.videos[idx] = videoObj;
+          else { state.videos.unshift(videoObj); added++; }
+        }
+
+        state.apiConfig.quotaToday += 101;
+        await dbPut('settings', { key: 'apiConfig', value: state.apiConfig });
+        updateSyncIndicator();
+        renderAll();
+        showToast(`✅ Zosynchronizované (${added} nových videí pre "${searchQ}")`);
+      } catch (err) {
+        console.error(err);
+        showToast('❌ API Chyba: ' + err.message);
+      } finally {
+        updateSyncIndicator();
+      }
+    }
+
+    function inferCategory(text = '') {
+      const t = text.toLowerCase();
+      if (/game|gaming|minecraft|fortnite|cs2|gta|ps5/.test(t)) return 'Gaming';
+      if (/ai|tech|iphone|coding|pc|hardware|review|recenzia/.test(t)) return 'Tech & AI';
+      if (/music|hudba|song|mix|remix|lofi|rap/.test(t)) return 'Hudba';
+      if (/science|veda|space|vesmir|physics|math/.test(t)) return 'Veda';
+      if (/podcast|rozhovor|talk/.test(t)) return 'Podcasty';
+      if (/sport|film|movie|trailer|4k/.test(t)) return 'Filmy & Šport';
+      return 'Vlogy';
+    }
+
+    function setupAutoSyncTimer() {
+      if (state.syncTimer) clearInterval(state.syncTimer);
+      const ms = Number(state.apiConfig.intervalMs || 0);
+      if (ms > 0 && state.apiConfig.apiKey) {
+        state.syncTimer = setInterval(() => syncYouTubeAPI(), ms);
+      }
+      updateSyncIndicator();
+    }
+
+    function updateSyncIndicator() {
+      const dot = document.getElementById('syncStatusDot');
+      dot.className = 'sync-dot' + (state.apiConfig.apiKey ? ' active' : '');
+      document.getElementById('dbVideoCountStat').textContent = state.videos.length;
+      document.getElementById('apiQuotaStat').textContent = state.apiConfig.quotaToday;
+    }
+
+    /* ==========================================================================
+       5. PROFILY, PRIHLASOVANIE & REGISTRÁCIA
+       ========================================================================== */
+    async function saveProfile() {
+      if (state.profile) await dbPut('profiles', state.profile);
+    }
+
+    async function loadUserSession(user) {
+      state.currentUser = user;
+      localStorage.setItem('bannatube_active_email', user.email);
+      let prof = await dbGet('profiles', user.email);
+      if (!prof) {
+        prof = createDefaultProfile(user.email);
+        await dbPut('profiles', prof);
+      }
+      state.profile = prof;
+      updateUserUI();
+      renderAll();
+    }
+
+    function updateUserUI() {
+      const u = state.currentUser;
+      document.getElementById('headerAvatar').textContent = (u.name || 'H')[0].toUpperCase();
+      document.getElementById('headerUserName').textContent = u.name || 'Hosť';
+      const isGuest = u.email === 'guest@bannatube.local';
+      document.getElementById('authLoggedOutView').style.display = isGuest ? 'block' : 'none';
+      document.getElementById('authLoggedInView').style.display = isGuest ? 'none' : 'block';
+      document.getElementById('profileModalAvatar').textContent = (u.name || 'U')[0].toUpperCase();
+      document.getElementById('profileModalName').textContent = u.name;
+      document.getElementById('profileModalEmail').textContent = u.email;
+      renderSidebarSubs();
+      renderSavedAccounts();
+    }
+
+    async function renderSavedAccounts() {
+      const users = await dbGetAll('users');
+      const box = document.getElementById('savedAccountsList');
+      box.innerHTML = users.length
+        ? users.map(u => `<button class="chip" onclick="quickSwitchUser('${escapeHtml(u.email)}')">👤 ${escapeHtml(u.name)}</button>`).join('')
+        : '<span style="font-size:0.8rem; color:var(--text-muted);">Zatiaľ žiadne uložené účty.</span>';
+    }
+
+    window.quickSwitchUser = async (email) => {
+      const user = await dbGet('users', email);
+      if (!user) return;
+      if (user.pin) {
+        const entered = prompt(`Zadaj 4-miestny PIN pre profil ${user.name}:`);
+        if (entered !== user.pin) return showToast('❌ Nesprávny PIN!');
+      }
+      await loadUserSession(user);
+      closeModal('authModal');
+      showToast(`Vitaj späť, ${user.name}!`);
+    };
+
+    /* ==========================================================================
+       6. RENDEROVANIE UI (Netflix Hero, Karusely, Shorts, Škálovateľná Mriežka)
+       ========================================================================== */
+    function getFilteredVideos() {
+      let list = [...state.videos];
+
+      if (state.activeView === 'foryou') {
+        list.sort((a, b) => computeAlgoScore(b) - computeAlgoScore(a));
+      } else if (state.activeView === 'trending') {
+        list.sort((a, b) => b.views - a.views);
+      } else if (state.activeView === 'shorts') {
+        list = list.filter(v => v.durationSec > 0 && v.durationSec <= 65);
+      } else if (state.activeView === 'subscriptions') {
+        const subIds = new Set(state.profile.subscriptions.map(s => s.channelId));
+        list = list.filter(v => subIds.has(v.channelId));
+      } else if (state.activeView === 'history') {
+        const map = new Map(list.map(v => [v.id, v]));
+        list = state.profile.history.map(h => map.get(h.videoId)).filter(Boolean);
+      } else if (state.activeView === 'watchlater') {
+        const set = new Set(state.profile.watchLaterIds);
+        list = list.filter(v => set.has(v.id));
+      } else if (state.activeView === 'liked') {
+        const set = new Set(state.profile.likedIds);
+        list = list.filter(v => set.has(v.id));
+      } else if (state.activeView === 'playlists') {
+        const ids = new Set(state.profile.playlists.flatMap(p => p.videoIds));
+        list = list.filter(v => ids.has(v.id));
+      }
+
+      if (state.activeCategory !== 'Všetko' && state.activeCategory !== 'Pre teba') {
+        list = list.filter(v => v.category === state.activeCategory);
+      }
+
+      if (state.searchQuery.trim()) {
+        const q = state.searchQuery.toLowerCase();
+        list = list.filter(v =>
+          v.title.toLowerCase().includes(q) ||
+          v.channel.toLowerCase().includes(q) ||
+          (v.tags || []).some(t => t.toLowerCase().includes(q))
+        );
+      }
+
+      if (state.activeView !== 'history') {
+        if (state.sortBy === 'algorithm') list.sort((a,b) => computeAlgoScore(b) - computeAlgoScore(a));
+        else if (state.sortBy === 'newest') list.sort((a,b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+        else if (state.sortBy === 'views') list.sort((a,b) => b.views - a.views);
+        else if (state.sortBy === 'title') list.sort((a,b) => a.title.localeCompare(b.title));
+      }
+      return list;
+    }
+
+    function createVideoCardHTML(v) {
+      const score = computeAlgoScore(v);
+      const hist = state.profile?.history.find(h => h.videoId === v.id);
+      const prog = hist ? hist.progress || 35 : 0;
+      return `
+        <article class="video-card" data-vid="${escapeHtml(v.id)}">
+          <div class="thumb-wrap">
+            <img src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+            <span class="algo-score-badge">${score}% zhoda</span>
+            <span class="duration-badge">${escapeHtml(v.duration)}</span>
+            <div class="card-quick-actions">
+              <button class="quick-mini-btn" onclick="event.stopPropagation(); toggleWatchLater('${escapeHtml(v.id)}')" title="Pozrieť neskôr">🔖</button>
+              <button class="quick-mini-btn" onclick="event.stopPropagation(); openPlaylistModal('${escapeHtml(v.id)}')" title="Pridať do playlistu">➕</button>
+            </div>
+            ${prog ? `<div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${prog}%"></div></div>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="channel-avatar">${escapeHtml((v.channel || 'Y')[0].toUpperCase())}</div>
+            <div class="card-info">
+              <div class="card-title">${escapeHtml(v.title)}</div>
+              <div class="card-channel">${escapeHtml(v.channel)}</div>
+              <div class="card-stats">${formatViews(v.views)} • ${formatDate(v.publishedAt)}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHero() {
+      const sorted = [...state.videos].sort((a,b) => computeAlgoScore(b) - computeAlgoScore(a));
+      const hero = sorted.find(v => v.id === state.heroVideoId) || sorted[0];
+      if (!hero) return;
+      state.heroVideoId = hero.id;
+      document.getElementById('heroBg').style.backgroundImage = `url('${hero.thumbnail}')`;
+      document.getElementById('heroTitle').textContent = hero.title;
+      document.getElementById('heroMeta').innerHTML = `
+        <span>📺 ${escapeHtml(hero.channel)}</span>
+        <span>•</span>
+        <span>${formatViews(hero.views)}</span>
+        <span>•</span>
+        <span style="color:#4ade80; font-weight:700;">${computeAlgoScore(hero)}% Zhoda s tvojím vkusom</span>
+      `;
+      document.getElementById('heroDesc').textContent = hero.description || 'Exkluzívny obsah od top YouTuberov synchronizovaný do BANNATUBE.';
+    }
+
+    function renderCategories() {
+      const box = document.getElementById('categoryChips');
+      box.innerHTML = CATEGORIES.map(cat => `
+        <button class="chip ${state.activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${escapeHtml(cat)}')">${escapeHtml(cat)}</button>
+      `).join('');
+    }
+
+    window.selectCategory = (cat) => {
+      state.activeCategory = cat;
+      if (cat === 'Pre teba') state.sortBy = 'algorithm';
+      renderAll();
+    };
+
+    function renderSidebarSubs() {
+      const box = document.getElementById('sidebarSubs');
+      const subs = state.profile?.subscriptions || [];
+      box.innerHTML = subs.length
+        ? subs.map(s => `
+            <div class="sub-item" onclick="searchByChannel('${escapeHtml(s.channel)}')">
+              <div class="sub-avatar">${escapeHtml(s.channel[0].toUpperCase())}</div>
+              <span class="sub-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(s.channel)}</span>
+            </div>`).join('')
+        : '<div class="nav-label" style="padding:6px 12px; font-size:0.78rem; color:var(--text-muted);">Zatiaľ nikoho neodoberáš</div>';
+    }
+
+    window.searchByChannel = (ch) => {
+      state.searchQuery = ch;
+      document.getElementById('searchInput').value = ch;
+      showBrowseView();
+      renderAll();
+    };
+
+    function renderAll() {
+      renderCategories();
+      renderHero();
+
+      const showShelves = state.activeView === 'home' && !state.searchQuery;
+      document.getElementById('heroBanner').style.display = showShelves ? 'flex' : 'none';
+      document.getElementById('forYouSection').style.display = showShelves ? 'block' : 'none';
+      document.getElementById('shortsShelfSection').style.display = showShelves ? 'block' : 'none';
+
+      // Continue watching
+      const histIds = (state.profile?.history || []).slice(0, 8).map(h => h.videoId);
+      const contVideos = histIds.map(id => state.videos.find(v => v.id === id)).filter(Boolean);
+      const contSec = document.getElementById('continueSection');
+      if (showShelves && contVideos.length) {
+        contSec.style.display = 'block';
+        document.getElementById('continueCarousel').innerHTML = contVideos.map(createVideoCardHTML).join('');
+      } else {
+        contSec.style.display = 'none';
+      }
+
+      // For you carousel
+      const forYou = [...state.videos].sort((a,b) => computeAlgoScore(b) - computeAlgoScore(a)).slice(0, 10);
+      document.getElementById('forYouCarousel').innerHTML = forYou.map(createVideoCardHTML).join('');
+
+      // Shorts shelf
+      const shorts = state.videos.filter(v => v.durationSec > 0 && v.durationSec <= 75);
+      document.getElementById('shortsShelf').innerHTML = (shorts.length ? shorts : state.videos.slice(0, 5)).map(v => `
+        <div class="short-card" onclick="openVideo('${escapeHtml(v.id)}')">
+          <img class="short-thumb" src="${escapeHtml(v.thumbnail)}" alt="${escapeHtml(v.title)}" />
+          <div class="short-overlay">
+            <div class="short-title">${escapeHtml(v.title)}</div>
+            <div class="short-meta">${escapeHtml(v.channel)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Main Grid
+      const filtered = getFilteredVideos();
+      document.getElementById('videoCountBadge').textContent = `${filtered.length} videí`;
+      const grid = document.getElementById('videoGrid');
+      grid.innerHTML = filtered.length
+        ? filtered.map(createVideoCardHTML).join('')
+        : `<div class="empty-state" style="grid-column:1/-1;"><h3>Žiadne videá v tejto sekcii</h3><p style="margin-top:8px;">Skús zmeniť filter alebo synchronizovať nový obsah cez YouTube API.</p></div>`;
+    }
+
+    /* ==========================================================================
+       7. PREHRÁVAČ VIDEA, KINO REŽIM, MINI-PLAYER, KOMENTÁRE & POZNÁMKY
+       ========================================================================== */
+    function showBrowseView() {
+      document.getElementById('watchView').style.display = 'none';
+      document.getElementById('browseView').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.openVideo = async (videoId) => {
+      const video = state.videos.find(v => v.id === videoId);
+      if (!video) return;
+      state.currentVideoId = videoId;
+
+      // Vrátiť iframe z mini-playera späť do hlavného boxu
+      const iframe = document.getElementById('ytIframe');
+      const playerBox = document.getElementById('playerBox');
+      if (iframe.parentElement !== playerBox) {
+        playerBox.appendChild(iframe);
+        document.getElementById('miniPlayer').classList.remove('open');
+        state.miniActive = false;
+      }
+
+      document.getElementById('browseView').style.display = 'none';
+      document.getElementById('watchView').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
+
+      document.getElementById('watchTitle').textContent = video.title;
+      document.getElementById('watchChannelAvatar').textContent = (video.channel || 'Y')[0].toUpperCase();
+      document.getElementById('watchChannelName').textContent = video.channel;
+      document.getElementById('watchMetaStats').textContent = `${formatViews(video.views)} • ${formatDate(video.publishedAt)}`;
+      document.getElementById('externalLinkBtn').href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+
+      const descEl = document.getElementById('watchDesc');
+      descEl.textContent = video.description || 'Bez popisu.';
+      descEl.style.maxHeight = '64px';
+      descEl.style.overflow = 'hidden';
+
+      document.getElementById('watchTags').innerHTML = (video.tags || []).map(t => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+      document.getElementById('videoNoteInput').value = state.profile.notes[videoId] || '';
+
+      // Uložiť do histórie a započítať AI váhu
+      state.profile.history = state.profile.history.filter(h => h.videoId !== videoId);
+      state.profile.history.unshift({ videoId, watchedAt: new Date().toISOString(), progress: Math.floor(Math.random() * 60) + 25 });
+      if (state.profile.history.length > 100) state.profile.history.pop();
+      await recordInteraction(video, 3);
+
+      updateWatchActionButtons();
+      renderComments(videoId);
+      renderUpNext(videoId);
+    };
+
+    function updateWatchActionButtons() {
+      const vid = state.currentVideoId;
+      const video = state.videos.find(v => v.id === vid);
+      if (!video || !state.profile) return;
+
+      const isLiked = state.profile.likedIds.includes(vid);
+      const isDisliked = state.profile.dislikedIds.includes(vid);
+      const isSub = state.profile.subscriptions.some(s => s.channelId === video.channelId);
+      const isLater = state.profile.watchLaterIds.includes(vid);
+
+      const likeBtn = document.getElementById('watchLikeBtn');
+      likeBtn.classList.toggle('liked', isLiked);
+      document.getElementById('watchLikeCount').textContent = (video.likes + (isLiked ? 1 : 0)).toLocaleString('sk-SK');
+
+      document.getElementById('watchDislikeBtn').classList.toggle('disliked', isDisliked);
+      const subBtn = document.getElementById('watchSubBtn');
+      subBtn.textContent = isSub ? '✓ Odoberané' : 'Odoberať';
+      subBtn.classList.toggle('subscribed', isSub);
+      subBtn.classList.toggle('primary', !isSub);
+
+      document.getElementById('watchLaterBtn').textContent = isLater ? '✓ V Neskôr' : '🔖 Neskôr';
+    }
+
+    function renderUpNext(currentId) {
+      const list = state.videos
+        .filter(v => v.id !== currentId)
+        .sort((a,b) => computeAlgoScore(b) - computeAlgoScore(a))
+        .slice(0, 12);
+
+      document.getElementById('upNextList').innerHTML = list.map(v => `
+        <div class="upnext-card" onclick="openVideo('${escapeHtml(v.id)}')">
+          <div class="upnext-thumb">
+            <img src="${escapeHtml(v.thumbnail)}" alt="" />
+            <span class="duration-badge">${escapeHtml(v.duration)}</span>
+          </div>
+          <div style="min-width:0;">
+            <div style="font-size:0.84rem; font-weight:600; line-height:1.3; margin-bottom:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escapeHtml(v.title)}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(v.channel)}</div>
+            <div style="font-size:0.72rem; color:var(--yt-blue);">${computeAlgoScore(v)}% AI odporúčanie</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderComments(videoId) {
+      const list = state.comments.filter(c => c.videoId === videoId).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+      document.getElementById('commentCount').textContent = list.length;
+      document.getElementById('commentsList').innerHTML = list.length
+        ? list.map(c => `
+            <div class="comment-item">
+              <div class="channel-avatar">${escapeHtml((c.author || 'U')[0].toUpperCase())}</div>
+              <div style="flex:1;">
+                <div style="font-size:0.8rem; margin-bottom:4px;">
+                  <strong>${escapeHtml(c.author)}</strong>
+                  <span style="color:var(--text-muted); margin-left:8px;">${formatDate(c.createdAt)}</span>
+                </div>
+                <div style="font-size:0.88rem;">${escapeHtml(c.text)}</div>
+              </div>
+            </div>`).join('')
+        : '<div style="color:var(--text-muted); font-size:0.84rem;">Zatiaľ žiadne komentáre. Buď prvý!</div>';
+    }
+
+    window.toggleWatchLater = async (vid) => {
+      const idx = state.profile.watchLaterIds.indexOf(vid);
+      if (idx >= 0) {
+        state.profile.watchLaterIds.splice(idx, 1);
+        showToast('Odstránené zo zoznamu Pozrieť neskôr');
+      } else {
+        state.profile.watchLaterIds.unshift(vid);
+        showToast('🔖 Pridané do Pozrieť neskôr');
+      }
+      await saveProfile();
+      if (state.currentVideoId === vid) updateWatchActionButtons();
+      renderAll();
+    };
+
+    window.openPlaylistModal = (vid) => {
+      state.playlistTargetVid = vid || state.currentVideoId;
+      renderPlaylistModal();
+      openModal('playlistModal');
+    };
+
+    function renderPlaylistModal() {
+      const vid = state.playlistTargetVid;
+      const box = document.getElementById('playlistModalList');
+      box.innerHTML = state.profile.playlists.map(pl => {
+        const has = pl.videoIds.includes(vid);
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; background:var(--bg-elevated); border-radius:10px; margin-bottom:8px;">
+            <div>
+              <strong>${escapeHtml(pl.name)}</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${pl.videoIds.length} videí</div>
+            </div>
+            <button class="pill-btn ${has ? 'primary' : ''}" onclick="toggleVideoInPlaylist('${escapeHtml(pl.id)}')">${has ? '✓ Pridané' : '+ Pridať'}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleVideoInPlaylist = async (plId) => {
+      const pl = state.profile.playlists.find(p => p.id === plId);
+      const vid = state.playlistTargetVid;
+      if (!pl || !vid) return;
+      const idx = pl.videoIds.indexOf(vid);
+      if (idx >= 0) pl.videoIds.splice(idx, 1);
+      else pl.videoIds.push(vid);
+      await saveProfile();
+      renderPlaylistModal();
+      showToast(`Playlist "${pl.name}" aktualizovaný`);
+    };
+
+    /* ==========================================================================
+       8. MODÁLY, ŠTATISTIKY, BACKUP & EVENTY
+       ========================================================================== */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function renderAnalytics() {
+      const p = state.profile;
+      document.getElementById('analyticsStatsGrid').innerHTML = `
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:12px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">Pozreté videá</div>
+          <div style="font-size:1.3rem; font-weight:800;">${p.history.length}</div>
+        </div>
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:12px;">
+          <div style="font-size:0.76rem; color:var(--text-muted);">Páči sa mi / Odbery</div>
+          <div style="font-size:1.3rem; font-weight:800;">${p.likedIds.length} / ${p.subscriptions.length}</div>
+        </div>
+      `;
+
+      const entries = Object.entries(p.affinities.tags).sort((a,b) => b[1] - a[1]).slice(0, 7);
+      const maxVal = entries[0]?.[1] || 1;
+      document.getElementById('affinityBars').innerHTML = entries.length
+        ? entries.map(([tag, val]) => `
+            <div class="stat-bar-row">
+              <div class="stat-bar-label"><span>#${escapeHtml(tag)}</span><span>${val} bodov</span></div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${Math.round((val/maxVal)*100)}%"></div></div>
+            </div>`).join('')
+        : '<div style="font-size:0.84rem; color:var(--text-muted);">Pozri si alebo olajkuj pár videí a algoritmus začne budovať tvoj profil záujmov.</div>';
+    }
+
+    function bindEvents() {
+      // Kliknutia na karty (delegácia)
+      document.addEventListener('click', (e) => {
+        const card = e.target.closest('.video-card');
+        if (card && card.dataset.vid) openVideo(card.dataset.vid);
+      });
+
+      // Sidebar & navigácia
+      document.getElementById('sidebarToggleBtn').onclick = () => {
+        const sb = document.getElementById('sidebar');
+        if (window.innerWidth <= 768) sb.classList.toggle('mobile-open');
+        else sb.classList.toggle('collapsed');
+      };
+
+      document.getElementById('logoHomeBtn').onclick = () => {
+        state.activeView = 'home';
+        state.activeCategory = 'Všetko';
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        showBrowseView();
+        renderAll();
+      };
+
+      document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.activeView = btn.dataset.view;
+          document.getElementById('viewHeading').textContent = btn.querySelector('.nav-label').textContent;
+          showBrowseView();
+          renderAll();
+          document.getElementById('sidebar').classList.remove('mobile-open');
+        };
+      });
+
+      // Téma
+      const themes = ['netflix', 'amoled', 'neon'];
+      document.getElementById('themeToggleBtn').onclick = () => {
+        const next = themes[(themes.indexOf(state.theme) + 1) % themes.length];
+        state.theme = next;
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('bannatube_theme', next);
+        showToast(`🎨 Téma: ${next.toUpperCase()}`);
+      };
+
+      // Vyhľadávanie + história vyhľadávania
+      const searchIn = document.getElementById('searchInput');
+      const histDrop = document.getElementById('searchHistoryDropdown');
+      const runSearch = async (val) => {
+        state.searchQuery = val.trim();
+        document.getElementById('clearSearchBtn').style.display = state.searchQuery ? 'grid' : 'none';
+        if (state.searchQuery && !state.profile.searchHistory.includes(state.searchQuery)) {
+          state.profile.searchHistory.unshift(state.searchQuery);
+          state.profile.searchHistory = state.profile.searchHistory.slice(0, 8);
+          await saveProfile();
+        }
+        histDrop.classList.remove('open');
+        showBrowseView();
+        renderAll();
+      };
+
+      searchIn.oninput = () => {
+        state.searchQuery = searchIn.value;
+        document.getElementById('clearSearchBtn').style.display = searchIn.value ? 'grid' : 'none';
+        renderAll();
+      };
+      searchIn.onfocus = () => {
+        const list = state.profile?.searchHistory || [];
+        if (!list.length) return;
+        histDrop.innerHTML = list.map(q => `<div class="search-hist-item" onclick="applySearchHist('${escapeHtml(q)}')"><span>🕒 ${escapeHtml(q)}</span></div>`).join('');
+        histDrop.classList.add('open');
+      };
+      window.applySearchHist = (q) => { searchIn.value = q; runSearch(q); };
+      document.addEventListener('click', (e) => { if (!e.target.closest('.search-wrap')) histDrop.classList.remove('open'); });
+      searchIn.onkeydown = (e) => {
+        if (e.key === 'Enter') {
+          runSearch(searchIn.value);
+          if (state.apiConfig.apiKey && searchIn.value.trim()) syncYouTubeAPI({ query: searchIn.value.trim() });
+        }
+      };
+      document.getElementById('searchSubmitBtn').onclick = () => {
+        runSearch(searchIn.value);
+        if (state.apiConfig.apiKey && searchIn.value.trim()) syncYouTubeAPI({ query: searchIn.value.trim() });
+      };
+      document.getElementById('clearSearchBtn').onclick = () => { searchIn.value = ''; runSearch(''); };
+
+      // Hlasové vyhľadávanie
+      document.getElementById('voiceSearchBtn').onclick = () => {
+        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Speech) return showToast('Hlasové vyhľadávanie nie je podporované v tomto prehliadači.');
+        const rec = new Speech();
+        rec.lang = 'sk-SK';
+        rec.onresult = (ev) => {
+          const text = ev.results[0][0].transcript;
+          searchIn.value = text;
+          runSearch(text);
+        };
+        rec.start();
+        showToast('🎙️ Počúvam...');
+      };
+
+      // Škálovanie mriežky & radenie
+      document.getElementById('gridScaleRange').oninput = (e) => {
+        document.documentElement.style.setProperty('--grid-cols', e.target.value);
+        document.getElementById('gridScaleVal').textContent = e.target.value + '×';
+      };
+      document.getElementById('sortSelect').onchange = (e) => { state.sortBy = e.target.value; renderAll(); };
+
+      // Hero tlačidlá
+      document.getElementById('heroPlayBtn').onclick = () => openVideo(state.heroVideoId);
+      document.getElementById('heroLaterBtn').onclick = () => toggleWatchLater(state.heroVideoId);
+      document.getElementById('heroRefreshBtn').onclick = () => {
+        const rand = state.videos[Math.floor(Math.random() * state.videos.length)];
+        if (rand) { state.heroVideoId = rand.id; renderHero(); }
+      };
+
+      // Load more & Sync
+      document.getElementById('syncNowBtn').onclick = () => syncYouTubeAPI();
+      document.getElementById('loadMoreBtn').onclick = () => {
+        if (state.apiConfig.apiKey) syncYouTubeAPI({ usePageToken: true });
+        else showToast('Pre nekonečné načítavanie nových videí zadaj YouTube API kľúč.');
+      };
+
+      // Watch akcie
+      document.getElementById('backToBrowseBtn').onclick = showBrowseView;
+      document.getElementById('watchLikeBtn').onclick = async () => {
+        const vid = state.currentVideoId;
+        const v = state.videos.find(x => x.id === vid);
+        state.profile.dislikedIds = state.profile.dislikedIds.filter(id => id !== vid);
+        const i = state.profile.likedIds.indexOf(vid);
+        if (i >= 0) state.profile.likedIds.splice(i, 1);
+        else { state.profile.likedIds.push(vid); await recordInteraction(v, 5); showToast('👍 Algoritmus si zapamätal, čo sa ti páči!'); }
+        await saveProfile();
+        updateWatchActionButtons();
+      };
+      document.getElementById('watchDislikeBtn').onclick = async () => {
+        const vid = state.currentVideoId;
+        const v = state.videos.find(x => x.id === vid);
+        state.profile.likedIds = state.profile.likedIds.filter(id => id !== vid);
+        const i = state.profile.dislikedIds.indexOf(vid);
+        if (i >= 0) state.profile.dislikedIds.splice(i, 1);
+        else { state.profile.dislikedIds.push(vid); await recordInteraction(v, -4); showToast('👎 Znižujem váhu podobného obsahu.'); }
+        await saveProfile();
+        updateWatchActionButtons();
+      };
+      document.getElementById('watchSubBtn').onclick = async () => {
+        const v = state.videos.find(x => x.id === state.currentVideoId);
+        if (!v) return;
+        const idx = state.profile.subscriptions.findIndex(s => s.channelId === v.channelId);
+        if (idx >= 0) {
+          state.profile.subscriptions.splice(idx, 1);
+          showToast(`Odber kanála ${v.channel} zrušený`);
+        } else {
+          state.profile.subscriptions.push({ channelId: v.channelId, channel: v.channel });
+          await recordInteraction(v, 6);
+          showToast(`🔔 Odoberáš kanál ${v.channel}`);
+        }
+        await saveProfile();
+        updateWatchActionButtons();
+        renderSidebarSubs();
+      };
+      document.getElementById('watchLaterBtn').onclick = () => toggleWatchLater(state.currentVideoId);
+      document.getElementById('watchPlaylistBtn').onclick = () => openPlaylistModal(state.currentVideoId);
+      document.getElementById('theaterBtn').onclick = () => document.getElementById('watchLayout').classList.toggle('theater');
+
+      // Mini-player presun iframe bez prerušenia
+      document.getElementById('pipBtn').onclick = () => {
+        const iframe = document.getElementById('ytIframe');
+        document.getElementById('miniPlayerBody').appendChild(iframe);
+        document.getElementById('miniPlayerTitle').textContent = document.getElementById('watchTitle').textContent;
+        document.getElementById('miniPlayer').classList.add('open');
+        state.miniActive = true;
+        showBrowseView();
+      };
+      document.getElementById('miniExpandBtn').onclick = () => openVideo(state.currentVideoId);
+      document.getElementById('miniCloseBtn').onclick = () => {
+        document.getElementById('ytIframe').src = '';
+        document.getElementById('playerBox').appendChild(document.getElementById('ytIframe'));
+        document.getElementById('miniPlayer').classList.remove('open');
+        state.miniActive = false;
+      };
+
+      // Časovač vypnutia
+      document.getElementById('sleepTimerBtn').onclick = () => {
+        const mins = prompt('Za koľko minút sa má prehrávanie zastaviť? (napr. 30, 0 pre zrušenie)', '30');
+        if (mins === null) return;
+        if (state.sleepTimer) clearTimeout(state.sleepTimer);
+        const m = parseInt(mins, 10);
+        if (m > 0) {
+          state.sleepTimer = setTimeout(() => {
+            document.getElementById('ytIframe').src = '';
+            showToast('⏱️ Časovač vypnutia zastavil video.');
+          }, m * 60000);
+          showToast(`⏱️ Časovač nastavený na ${m} minút`);
+        } else {
+          showToast('⏱️ Časovač zrušený');
+        }
+      };
+
+      document.getElementById('shareBtn').onclick = async () => {
+        const url = `https://www.youtube.com/watch?v=${state.currentVideoId}`;
+        try { await navigator.clipboard.writeText(url); showToast('🔗 Odkaz skopírovaný do schránky!'); }
+        catch { prompt('Skopíruj odkaz:', url); }
+      };
+
+      document.getElementById('toggleDescBtn').onclick = (e) => {
+        const d = document.getElementById('watchDesc');
+        const expanded = d.style.maxHeight === 'none';
+        d.style.maxHeight = expanded ? '64px' : 'none';
+        e.target.textContent = expanded ? 'Rozbaliť' : 'Zbaliť';
+      };
+
+      document.getElementById('saveNoteBtn').onclick = async () => {
+        state.profile.notes[state.currentVideoId] = document.getElementById('videoNoteInput').value;
+        await saveProfile();
+        showToast('📝 Poznámka uložená do lokálnej DB');
+      };
+
+      document.getElementById('postCommentBtn').onclick = async () => {
+        const inp = document.getElementById('commentInput');
+        const text = inp.value.trim();
+        if (!text) return;
+        const comment = {
+          id: 'c_' + Date.now(),
+          videoId: state.currentVideoId,
+          author: state.currentUser.name,
+          text,
+          createdAt: new Date().toISOString()
+        };
+        await dbPut('comments', comment);
+        state.comments.push(comment);
+        inp.value = '';
+        renderComments(state.currentVideoId);
+      };
+
+      // Modály
+      document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));
+      document.getElementById('userProfileBtn').onclick = () => { renderSavedAccounts(); openModal('authModal'); };
+      document.getElementById('apiModalBtn').onclick = () => {
+        document.getElementById('apiKeyInput').value = state.apiConfig.apiKey || '';
+        document.getElementById('syncTopicsInput').value = state.apiConfig.topics || '';
+        document.getElementById('syncIntervalSelect').value = String(state.apiConfig.intervalMs || 0);
+        document.getElementById('regionSelect').value = state.apiConfig.region || 'SK';
+        updateSyncIndicator();
+        openModal('apiModal');
+      };
+      document.getElementById('openAnalyticsNav').onclick = () => { renderAnalytics(); openModal('analyticsModal'); };
+
+      // Auth tabs & forms
+      document.getElementById('tabLoginBtn').onclick = () => {
+        document.getElementById('tabLoginBtn').classList.add('active');
+        document.getElementById('tabRegisterBtn').classList.remove('active');
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+      };
+      document.getElementById('tabRegisterBtn').onclick = () => {
+        document.getElementById('tabRegisterBtn').classList.add('active');
+        document.getElementById('tabLoginBtn').classList.remove('active');
+        document.getElementById('registerForm').style.display = 'block';
+        document.getElementById('loginForm').style.display = 'none';
+      };
+
+      document.getElementById('registerForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim().toLowerCase();
+        const pw = document.getElementById('regPassword').value;
+        const pin = document.getElementById('regPin').value.trim();
+
+        const existing = await dbGet('users', email);
+        if (existing) return showToast('❌ Tento e-mail je už zaregistrovaný.');
+        const user = { email, name, passwordHash: await hashPassword(pw), pin };
+        await dbPut('users', user);
+        await loadUserSession(user);
+        closeModal('authModal');
+        showToast(`🎉 Účet ${name} vytvorený v lokálnej databáze!`);
+      };
+
+      document.getElementById('loginForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('loginIdentity').value.trim().toLowerCase();
+        const pw = document.getElementById('loginPassword').value;
+        const users = await dbGetAll('users');
+        const user = users.find(u => u.email === id || u.name.toLowerCase() === id);
+        if (!user) return showToast('❌ Účet neexistuje.');
+        const hash = await hashPassword(pw);
+        if (user.passwordHash !== hash) return showToast('❌ Nesprávne heslo.');
+        await loadUserSession(user);
+        closeModal('authModal');
+        showToast(`✅ Prihlásený ako ${user.name}`);
+      };
+
+      document.getElementById('logoutBtn').onclick = async () => {
+        await loadUserSession({ email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H' });
+        closeModal('authModal');
+        showToast('Odhlásený do režimu Hosť');
+      };
+
+      // API Config Save
+      document.getElementById('saveApiConfigBtn').onclick = async () => {
+        state.apiConfig.apiKey = document.getElementById('apiKeyInput').value.trim();
+        state.apiConfig.topics = document.getElementById('syncTopicsInput').value.trim();
+        state.apiConfig.intervalMs = Number(document.getElementById('syncIntervalSelect').value);
+        state.apiConfig.region = document.getElementById('regionSelect').value;
+        await dbPut('settings', { key: 'apiConfig', value: state.apiConfig });
+        setupAutoSyncTimer();
+        closeModal('apiModal');
+        if (state.apiConfig.apiKey) await syncYouTubeAPI();
+        else showToast('Nastavenia uložené');
+      };
+
+      // Playlist creation
+      document.getElementById('createPlaylistBtn').onclick = async () => {
+        const inp = document.getElementById('newPlaylistName');
+        const name = inp.value.trim();
+        if (!name) return;
+        const newPl = { id: 'pl_' + Date.now(), name, videoIds: state.playlistTargetVid ? [state.playlistTargetVid] : [] };
+        state.profile.playlists.push(newPl);
+        await saveProfile();
+        inp.value = '';
+        renderPlaylistModal();
+        showToast(`📂 Playlist "${name}" vytvorený`);
+      };
+
+      // Backup Export / Import / Clear
+      document.getElementById('exportDbBtn').onclick = async () => {
+        const dump = {
+          videos: await dbGetAll('videos'),
+          users: await dbGetAll('users'),
+          profiles: await dbGetAll('profiles'),
+          comments: await dbGetAll('comments'),
+          settings: await dbGetAll('settings')
+        };
+        const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `bannatube-backup-${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        showToast('💾 Záloha databázy exportovaná!');
+      };
+
+      document.getElementById('importDbInput').onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const data = JSON.parse(await file.text());
+        for (const v of (data.videos || [])) await dbPut('videos', v);
+        for (const u of (data.users || [])) await dbPut('users', u);
+        for (const p of (data.profiles || [])) await dbPut('profiles', p);
+        for (const c of (data.comments || [])) await dbPut('comments', c);
+        for (const s of (data.settings || [])) await dbPut('settings', s);
+        showToast('📂 Databáza obnovená! Reštartujem...');
+        setTimeout(() => location.reload(), 800);
+      };
+
+      document.getElementById('clearCacheBtn').onclick = async () => {
+        if (!confirm('Naozaj vymazať stiahnuté videá a obnoviť predvolený katalóg?')) return;
+        await dbClear('videos');
+        for (const v of SEED_VIDEOS) await dbPut('videos', v);
+        state.videos = [...SEED_VIDEOS];
+        renderAll();
+        updateSyncIndicator();
+        showToast('🗑️ Cache videí vyčistená');
+      };
+
+      document.getElementById('resetAlgoBtn').onclick = async () => {
+        state.profile.affinities = { tags: {}, categories: {}, channels: {} };
+        await saveProfile();
+        renderAnalytics();
+        renderAll();
+        showToast('🔄 Preferencie algoritmu boli resetované');
+      };
+
+      // Klávesové skratky
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          if (e.key === 'Escape') document.activeElement.blur();
+          return;
+        }
+        if (e.key === '/') { e.preventDefault(); searchIn.focus(); }
+        if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        if (e.key.toLowerCase() === 't' && document.getElementById('watchView').style.display === 'block') document.getElementById('theaterBtn').click();
+        if (e.key.toLowerCase() === 'm' && document.getElementById('watchView').style.display === 'block') document.getElementById('pipBtn').click();
+      });
+    }
+
+    /* ==========================================================================
+       9. ŠTART APLIKÁCIE
+       ========================================================================== */
+    (async function boot() {
+      const savedTheme = localStorage.getItem('bannatube_theme');
+      if (savedTheme) {
+        state.theme = savedTheme;
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+
+      await initDB();
+
+      // Načítať videá alebo nahrať seed videá
+      let storedVideos = await dbGetAll('videos');
+      if (!storedVideos.length) {
+        for (const v of SEED_VIDEOS) await dbPut('videos', v);
+        storedVideos = [...SEED_VIDEOS];
+      }
+      state.videos = storedVideos;
+      state.comments = await dbGetAll('comments');
+
+      // Načítať API konfiguráciu
+      const savedApi = await dbGet('settings', 'apiConfig');
+      if (savedApi?.value) {
+        state.apiConfig = { ...state.apiConfig, ...savedApi.value };
+        const today = new Date().toISOString().slice(0, 10);
+        if (state.apiConfig.quotaDate !== today) {
+          state.apiConfig.quotaDate = today;
+          state.apiConfig.quotaToday = 0;
+        }
+      }
+
+      // Obnoviť prihláseného používateľa alebo hosťa
+      const lastEmail = localStorage.getItem('bannatube_active_email');
+      let user = lastEmail ? await dbGet('users', lastEmail) : null;
+      if (!user) user = { email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H' };
+
+      bindEvents();
+      await loadUserSession(user);
+      setupAutoSyncTimer();
+    })();
+  </script>
 </body>
 </html>
