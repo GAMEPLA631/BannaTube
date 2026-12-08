@@ -57,81 +57,53 @@
     ::-webkit-scrollbar-thumb { background: #2c2c35; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-      outline: none;
-    }
+    button, input, select, textarea { font-family: inherit; color: inherit; outline: none; }
     button { cursor: pointer; border: none; background: none; }
 
     /* HEADER */
     .topbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 64px;
+      position: fixed; top: 0; left: 0; right: 0; height: 64px;
       background: var(--bg-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 20px;
-      z-index: 100;
-      gap: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; z-index: 100; gap: 16px;
     }
     .brand-group { display: flex; align-items: center; gap: 14px; }
     .icon-btn {
       width: 38px; height: 38px; border-radius: 50%;
       display: grid; place-items: center;
-      background: rgba(255,255,255,0.05);
-      transition: var(--transition);
-      position: relative;
+      background: rgba(255,255,255,0.05); transition: var(--transition); position: relative;
     }
     .icon-btn:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
     .logo {
       display: flex; align-items: center; gap: 8px;
-      font-weight: 900; font-size: 1.25rem; letter-spacing: 0.8px;
-      cursor: pointer; user-select: none;
+      font-weight: 900; font-size: 1.25rem; letter-spacing: 0.8px; cursor: pointer; user-select: none;
     }
     .logo-badge {
       background: linear-gradient(135deg, var(--accent), #ff512f);
-      padding: 4px 8px; border-radius: 8px;
-      font-size: 0.9rem; box-shadow: 0 0 18px var(--accent-glow);
+      padding: 4px 8px; border-radius: 8px; font-size: 0.9rem; box-shadow: 0 0 18px var(--accent-glow);
     }
     .logo span b { color: var(--accent); }
 
     .search-wrap {
-      flex: 1; max-width: 580px;
-      display: flex; align-items: center;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 4px 6px 4px 16px;
-      transition: var(--transition);
-      position: relative;
+      flex: 1; max-width: 580px; display: flex; align-items: center;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 99px; padding: 4px 6px 4px 16px;
+      transition: var(--transition); position: relative;
     }
-    .search-wrap:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-    .search-wrap input {
-      flex: 1; background: transparent; border: none;
-      font-size: 0.95rem; padding: 6px 8px;
-    }
+    .search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .search-wrap input { flex: 1; background: transparent; border: none; font-size: 0.95rem; padding: 6px 8px; }
     .search-history-dropdown {
       position: absolute; top: 48px; left: 0; right: 0;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 8px; display: none; z-index: 120;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 8px; display: none; z-index: 120;
       box-shadow: 0 20px 40px rgba(0,0,0,0.6);
     }
     .search-history-dropdown.open { display: block; }
     .search-hist-item {
       padding: 8px 12px; border-radius: 8px; font-size: 0.88rem;
-      display: flex; justify-content: space-between; align-items: center;
-      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
     .search-hist-item:hover { background: rgba(255,255,255,0.07); }
 
@@ -139,21 +111,14 @@
     .pill-btn {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 14px; border-radius: 99px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      font-size: 0.85rem; font-weight: 600;
-      transition: var(--transition);
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      font-size: 0.85rem; font-weight: 600; transition: var(--transition);
     }
     .pill-btn:hover { background: rgba(255,255,255,0.12); }
-    .pill-btn.primary {
-      background: var(--accent); border-color: transparent;
-      box-shadow: 0 4px 16px var(--accent-glow);
-    }
+    .pill-btn.primary { background: var(--accent); border-color: transparent; box-shadow: 0 4px 16px var(--accent-glow); }
     .pill-btn.primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-    .sync-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--warning);
-    }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
     .sync-dot.active { background: var(--success); box-shadow: 0 0 8px var(--success); }
     .sync-dot.spinning { animation: pulse 1s infinite; background: var(--yt-blue); }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
@@ -170,20 +135,12 @@
     }
 
     /* LAYOUT */
-    .app-shell {
-      display: flex;
-      padding-top: 64px;
-      min-height: 100vh;
-    }
+    .app-shell { display: flex; padding-top: 64px; min-height: 100vh; }
     .sidebar {
-      width: var(--sidebar-w);
-      position: fixed; top: 64px; bottom: 0; left: 0;
-      background: var(--bg-surface);
-      border-right: 1px solid var(--border);
-      padding: 14px 10px;
-      overflow-y: auto;
-      transition: transform var(--transition), width var(--transition);
-      z-index: 90;
+      width: var(--sidebar-w); position: fixed; top: 64px; bottom: 0; left: 0;
+      background: var(--bg-surface); border-right: 1px solid var(--border);
+      padding: 14px 10px; overflow-y: auto;
+      transition: transform var(--transition), width var(--transition); z-index: 90;
     }
     .sidebar.collapsed { width: 74px; }
     .sidebar.collapsed .nav-label,
@@ -199,8 +156,7 @@
     .nav-item:hover { background: rgba(255,255,255,0.06); color: var(--text-main); }
     .nav-item.active {
       background: linear-gradient(90deg, var(--accent-glow), transparent);
-      color: var(--text-main);
-      border-left: 3px solid var(--accent);
+      color: var(--text-main); border-left: 3px solid var(--accent);
     }
     .sidebar-divider { height: 1px; background: var(--border); margin: 12px 6px; }
     .sidebar-section-title {
@@ -209,42 +165,29 @@
     }
     .sub-item {
       display: flex; align-items: center; gap: 10px;
-      padding: 7px 12px; border-radius: 8px; cursor: pointer;
-      font-size: 0.84rem; color: var(--text-muted);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; color: var(--text-muted);
     }
     .sub-item:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
     .sub-avatar {
       width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
-      background: var(--bg-elevated); flex-shrink: 0;
-      display: grid; place-items: center; font-size: 0.7rem; font-weight: 700;
+      background: var(--bg-elevated); flex-shrink: 0; display: grid; place-items: center; font-size: 0.7rem; font-weight: 700;
     }
 
     .main-content {
-      flex: 1;
-      margin-left: var(--sidebar-w);
-      padding: 20px 28px 80px;
-      transition: margin-left var(--transition);
-      min-width: 0;
+      flex: 1; margin-left: var(--sidebar-w); padding: 20px 28px 80px;
+      transition: margin-left var(--transition); min-width: 0;
     }
     .sidebar.collapsed ~ .main-content { margin-left: 74px; }
 
     /* HERO NETFLIX BANNER */
     .hero {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      min-height: 360px;
-      display: flex; align-items: flex-end;
-      margin-bottom: 26px;
-      border: 1px solid var(--border);
-      background: #000;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      position: relative; border-radius: 20px; overflow: hidden; min-height: 360px;
+      display: flex; align-items: flex-end; margin-bottom: 26px;
+      border: 1px solid var(--border); background: #000; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
     }
     .hero-bg {
-      position: absolute; inset: 0;
-      background-size: cover; background-position: center;
-      filter: brightness(0.62) saturate(1.15);
-      transition: transform 6s ease;
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      filter: brightness(0.62) saturate(1.15); transition: transform 6s ease;
     }
     .hero:hover .hero-bg { transform: scale(1.03); }
     .hero-gradient {
@@ -252,84 +195,51 @@
       background: linear-gradient(90deg, rgba(9,9,11,0.96) 0%, rgba(9,9,11,0.7) 48%, rgba(9,9,11,0.15) 100%),
                   linear-gradient(0deg, var(--bg-main) 0%, transparent 50%);
     }
-    .hero-content {
-      position: relative; z-index: 2;
-      padding: 36px; max-width: 660px;
-    }
+    .hero-content { position: relative; z-index: 2; padding: 36px; max-width: 660px; }
     .hero-tag {
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(229,9,20,0.2); border: 1px solid var(--accent);
       color: #ff6b74; padding: 4px 12px; border-radius: 99px;
-      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.7px;
-      margin-bottom: 12px; text-transform: uppercase;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.7px; margin-bottom: 12px; text-transform: uppercase;
     }
-    .hero-title {
-      font-size: clamp(1.5rem, 2.8vw, 2.5rem);
-      font-weight: 800; line-height: 1.15; margin-bottom: 12px;
-    }
-    .hero-meta {
-      display: flex; flex-wrap: wrap; gap: 14px;
-      font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;
-    }
+    .hero-title { font-size: clamp(1.5rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; }
     .hero-desc {
-      font-size: 0.92rem; color: #d4d4d8; line-height: 1.5;
-      margin-bottom: 22px;
+      font-size: 0.92rem; color: #d4d4d8; line-height: 1.5; margin-bottom: 22px;
       display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* CHIPS & SCALABILITY TOOLBAR */
-    .chips-bar {
-      display: flex; align-items: center; gap: 10px;
-      overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px;
-      scrollbar-width: none;
-    }
+    .chips-bar { display: flex; align-items: center; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; scrollbar-width: none; }
     .chips-bar::-webkit-scrollbar { display: none; }
     .chip {
-      padding: 8px 16px; border-radius: 99px;
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      font-size: 0.85rem; font-weight: 600; white-space: nowrap;
-      transition: var(--transition);
+      padding: 8px 16px; border-radius: 99px; background: var(--bg-elevated);
+      border: 1px solid var(--border); font-size: 0.85rem; font-weight: 600; white-space: nowrap; transition: var(--transition);
     }
     .chip:hover { background: rgba(255,255,255,0.12); }
     .chip.active { background: var(--text-main); color: #000; border-color: transparent; }
 
     .toolbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; margin-bottom: 22px;
-      background: var(--bg-surface);
-      padding: 12px 16px; border-radius: var(--radius);
-      border: 1px solid var(--border);
+      gap: 14px; margin-bottom: 22px; background: var(--bg-surface);
+      padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--border);
     }
     .toolbar-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .toolbar label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
     .toolbar select, .toolbar input[type="range"] {
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 8px; font-size: 0.84rem;
+      background: var(--bg-elevated); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 0.84rem;
     }
 
     /* NETFLIX CAROUSEL ROWS */
-    .section-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin: 24px 0 14px;
-    }
-    .section-title {
-      font-size: 1.18rem; font-weight: 700;
-      display: flex; align-items: center; gap: 10px;
-    }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 14px; }
+    .section-title { font-size: 1.18rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
     .badge-ai {
       font-size: 0.72rem; padding: 3px 8px; border-radius: 6px;
-      background: rgba(62, 166, 255, 0.16); color: var(--yt-blue);
-      border: 1px solid rgba(62, 166, 255, 0.35);
+      background: rgba(62, 166, 255, 0.16); color: var(--yt-blue); border: 1px solid rgba(62, 166, 255, 0.35);
     }
-
-    .carousel-row {
-      display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px;
-      scroll-snap-type: x mandatory;
-    }
-    .carousel-row .video-card {
-      flex: 0 0 280px; scroll-snap-align: start;
-    }
+    .carousel-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+    .carousel-row .video-card { flex: 0 0 280px; scroll-snap-align: start; }
 
     /* SHORTS SHELF */
     .shorts-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; }
@@ -339,85 +249,58 @@
       cursor: pointer; transition: var(--transition); position: relative;
     }
     .short-card:hover { transform: translateY(-4px) scale(1.02); border-color: var(--accent); }
-    .short-thumb {
-      width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block;
-      background: #111;
-    }
+    .short-thumb { width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block; background: #111; }
     .short-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 55%);
+      position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 55%);
       display: flex; flex-direction: column; justify-content: flex-end; padding: 12px;
     }
     .short-title { font-size: 0.82rem; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
     .short-meta { font-size: 0.72rem; color: var(--text-muted); }
 
     /* SCALABLE VIDEO GRID */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
-      gap: 20px;
-    }
+    .video-grid { display: grid; grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr)); gap: 20px; }
     .video-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; cursor: pointer;
       transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
       display: flex; flex-direction: column;
     }
     .video-card:hover {
-      transform: translateY(-5px) scale(1.015);
-      border-color: rgba(255,255,255,0.22);
-      box-shadow: 0 18px 36px rgba(0,0,0,0.55);
-      z-index: 2;
+      transform: translateY(-5px) scale(1.015); border-color: rgba(255,255,255,0.22);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.55); z-index: 2;
     }
-    .thumb-wrap {
-      position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden;
-    }
-    .thumb-wrap img {
-      width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
-    }
+    .thumb-wrap { position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
     .video-card:hover .thumb-wrap img { transform: scale(1.06); }
     .duration-badge {
       position: absolute; bottom: 8px; right: 8px;
-      background: rgba(0,0,0,0.84); padding: 2px 7px; border-radius: 6px;
-      font-size: 0.74rem; font-weight: 700;
+      background: rgba(0,0,0,0.84); padding: 2px 7px; border-radius: 6px; font-size: 0.74rem; font-weight: 700;
     }
     .algo-score-badge {
       position: absolute; top: 8px; left: 8px;
-      background: rgba(229,9,20,0.9); padding: 2px 8px; border-radius: 99px;
-      font-size: 0.7rem; font-weight: 700;
+      background: rgba(229,9,20,0.9); padding: 2px 8px; border-radius: 99px; font-size: 0.7rem; font-weight: 700;
     }
     .card-quick-actions {
-      position: absolute; top: 8px; right: 8px;
-      display: flex; gap: 6px; opacity: 0; transition: opacity 0.2s;
+      position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; opacity: 0; transition: opacity 0.2s;
     }
     .video-card:hover .card-quick-actions { opacity: 1; }
     .quick-mini-btn {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: rgba(0,0,0,0.8); display: grid; place-items: center;
-      font-size: 0.8rem;
+      width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,0.8);
+      display: grid; place-items: center; font-size: 0.8rem;
     }
     .quick-mini-btn:hover { background: var(--accent); }
-
-    .progress-bar-bg {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.2);
-    }
+    .progress-bar-bg { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.2); }
     .progress-bar-fill { height: 100%; background: var(--accent); }
-
     .card-body { padding: 12px 14px; display: flex; gap: 12px; flex: 1; }
     .channel-avatar {
       width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
       background: linear-gradient(135deg, #27272a, #3f3f46);
-      display: grid; place-items: center; font-weight: 700; font-size: 0.85rem;
-      overflow: hidden;
+      display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; overflow: hidden;
     }
     .channel-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .card-info { min-width: 0; flex: 1; }
     .card-title {
-      font-size: 0.92rem; font-weight: 600; line-height: 1.35;
-      margin-bottom: 5px;
+      font-size: 0.92rem; font-weight: 600; line-height: 1.35; margin-bottom: 5px;
       display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .card-channel { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2px; }
@@ -425,21 +308,14 @@
 
     /* WATCH VIEW */
     #watchView { display: none; }
-    .watch-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 370px;
-      gap: 24px;
-    }
+    .watch-layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 24px; }
     .watch-layout.theater { grid-template-columns: 1fr; }
     .player-box {
-      position: relative; width: 100%; aspect-ratio: 16/9;
-      background: #000; border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+      position: relative; width: 100%; aspect-ratio: 16/9; background: #000;
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,0.7);
     }
     .watch-layout.theater .player-box { max-height: 76vh; }
     .player-box iframe { width: 100%; height: 100%; border: 0; }
-
     .watch-title { font-size: 1.35rem; font-weight: 700; margin: 16px 0 12px; line-height: 1.3; }
     .watch-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -453,128 +329,63 @@
 
     .desc-box {
       background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px 16px; margin: 16px 0;
-      font-size: 0.88rem; line-height: 1.55;
+      border-radius: var(--radius); padding: 14px 16px; margin: 16px 0; font-size: 0.88rem; line-height: 1.55;
     }
     .desc-text { white-space: pre-wrap; color: #d4d4d8; margin-top: 8px; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .tag-pill {
-      font-size: 0.75rem; padding: 3px 10px; border-radius: 99px;
-      background: var(--bg-elevated); color: var(--yt-blue);
-    }
+    .tag-pill { font-size: 0.75rem; padding: 3px 10px; border-radius: 99px; background: var(--bg-elevated); color: var(--yt-blue); }
 
-    /* ======================================================================
-       HUDOBNÁ KARTA & TABUĽKA ROZPOZNÁVANIA HUDBY (Nový modul podľa požiadavky)
-       ====================================================================== */
+    /* HUDOBNÁ KARTA & TABUĽKA ROZPOZNÁVANIA HUDBY */
     .music-recognition-card {
-      position: relative;
-      background: linear-gradient(145deg, #16161d, #0d0d12);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 22px;
-      padding: 18px;
-      margin: 18px 0;
+      position: relative; background: linear-gradient(145deg, #16161d, #0d0d12);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 18px; margin: 18px 0;
       box-shadow: 0 22px 50px rgba(0,0,0,0.55);
-      display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
-      gap: 20px;
-      align-items: stretch;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; align-items: stretch;
     }
     .music-card-close {
-      position: absolute;
-      top: 12px; right: 12px;
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: #111115;
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 1rem;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
-      z-index: 5;
-      transition: var(--transition);
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+      background: #ffffff; color: #111115; display: grid; place-items: center;
+      font-weight: 800; font-size: 1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.45); z-index: 5; transition: var(--transition);
     }
     .music-card-close:hover { transform: scale(1.08); background: #f4f4f5; }
-
     .music-cover-box {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      background: #000;
+      position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1 / 1; background: #000;
       box-shadow: 0 14px 30px rgba(0,0,0,0.6);
     }
-    .music-cover-box img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .music-cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .music-cover-overlay {
       position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, transparent 38%, rgba(0,0,0,0.88) 100%);
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 14px;
     }
     .music-album-badge {
-      display: inline-flex; align-items: center; gap: 7px;
-      align-self: flex-start;
-      background: rgba(12, 12, 16, 0.68);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 5px 11px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ffffff;
+      display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+      background: rgba(12, 12, 16, 0.68); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.16); padding: 5px 11px; border-radius: 99px;
+      font-size: 0.78rem; font-weight: 700; color: #ffffff;
     }
-    .music-note-svg {
-      width: 15px; height: 15px; flex-shrink: 0;
-      filter: drop-shadow(0 0 6px var(--accent-glow));
-    }
-    .music-cover-title {
-      font-size: 1.32rem; font-weight: 800; line-height: 1.15;
-      color: #ffffff; margin-bottom: 4px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
-    }
-    .music-cover-artist {
-      font-size: 0.9rem; color: #e4e4e7; font-weight: 500;
-    }
-
-    .music-meta-panel {
-      display: flex; flex-direction: column; justify-content: space-between;
-      min-width: 0; padding-right: 26px;
-    }
-    .music-panel-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 12px;
-    }
-    .music-panel-head h3 {
-      font-size: 1.02rem; font-weight: 800;
-      display: flex; align-items: center; gap: 8px;
-    }
+    .music-note-svg { width: 15px; height: 15px; flex-shrink: 0; filter: drop-shadow(0 0 6px var(--accent-glow)); }
+    .music-cover-title { font-size: 1.32rem; font-weight: 800; line-height: 1.15; color: #ffffff; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
+    .music-cover-artist { font-size: 0.9rem; color: #e4e4e7; font-weight: 500; }
+    .music-meta-panel { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding-right: 26px; }
+    .music-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .music-panel-head h3 { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .music-status-pill {
-      font-size: 0.72rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 99px;
-      background: rgba(62, 166, 255, 0.14);
-      color: var(--yt-blue);
-      border: 1px solid rgba(62, 166, 255, 0.3);
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      background: rgba(62, 166, 255, 0.14); color: var(--yt-blue); border: 1px solid rgba(62, 166, 255, 0.3);
     }
     .music-info-table {
       width: 100%; border-collapse: collapse; font-size: 0.85rem;
-      background: rgba(255,255,255,0.025);
-      border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
+      background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
     }
     .music-info-table tr { border-bottom: 1px solid var(--border); }
     .music-info-table tr:last-child { border-bottom: none; }
     .music-info-table th {
-      width: 155px; text-align: left; padding: 9px 12px;
-      color: var(--text-muted); font-weight: 600; font-size: 0.79rem;
-      background: rgba(255,255,255,0.02); vertical-align: top;
+      width: 155px; text-align: left; padding: 9px 12px; color: var(--text-muted);
+      font-weight: 600; font-size: 0.79rem; background: rgba(255,255,255,0.02); vertical-align: top;
     }
-    .music-info-table td {
-      padding: 9px 12px; color: var(--text-main); word-break: break-word; line-height: 1.4;
-    }
-    .music-panel-footer {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-top: 12px;
-    }
+    .music-info-table td { padding: 9px 12px; color: var(--text-main); word-break: break-word; line-height: 1.4; }
+    .music-panel-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
 
     @media (max-width: 820px) {
       .music-recognition-card { grid-template-columns: 1fr; }
@@ -589,14 +400,10 @@
     .comment-form { display: flex; gap: 10px; margin: 12px 0 18px; }
     .input-field {
       width: 100%; background: var(--bg-elevated); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 14px; font-size: 0.9rem;
-      transition: var(--transition);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; transition: var(--transition);
     }
     .input-field:focus { border-color: var(--accent); }
-    .comment-item {
-      padding: 12px 0; border-bottom: 1px solid var(--border);
-      display: flex; gap: 12px;
-    }
+    .comment-item { padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; }
     .comment-item:last-child { border-bottom: none; }
 
     .upnext-card {
@@ -612,11 +419,9 @@
 
     /* MINI PLAYER */
     .mini-player {
-      position: fixed; bottom: 20px; right: 20px;
-      width: 340px; background: var(--bg-elevated);
-      border: 1px solid var(--border); border-radius: 14px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-      z-index: 200; display: none; overflow: hidden;
+      position: fixed; bottom: 20px; right: 20px; width: 340px;
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8); z-index: 200; display: none; overflow: hidden;
     }
     .mini-player.open { display: block; }
     .mini-player-header {
@@ -629,28 +434,21 @@
     /* MODALS */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      backdrop-filter: blur(8px); display: none;
-      place-items: center; z-index: 300; padding: 20px;
+      backdrop-filter: blur(8px); display: none; place-items: center; z-index: 300; padding: 20px;
     }
     .modal-backdrop.open { display: grid; }
     .modal {
       width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
       background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 24px;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.85);
+      border-radius: 18px; padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.85);
       animation: popIn 0.2s ease;
     }
     @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 18px;
-    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
     .tabs { display: flex; gap: 8px; margin-bottom: 18px; background: var(--bg-elevated); padding: 4px; border-radius: 10px; }
-    .tab-btn {
-      flex: 1; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.86rem; color: var(--text-muted);
-    }
+    .tab-btn { flex: 1; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.86rem; color: var(--text-muted); }
     .tab-btn.active { background: var(--accent); color: #fff; }
 
     .stat-bar-row { margin-bottom: 10px; }
@@ -658,16 +456,45 @@
     .stat-bar-track { height: 8px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; }
     .stat-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--yt-blue)); }
 
-    /* TOASTS */
-    .toast-container {
-      position: fixed; bottom: 20px; left: 20px; z-index: 400;
-      display: flex; flex-direction: column; gap: 8px;
+    /* GAMEPLA631 CORPORATION ADMIN PANEL & CLOUD UI */
+    .admin-only { display: none !important; }
+    .admin-only.visible { display: inline-flex !important; }
+    .nav-item.admin-only.visible { display: flex !important; }
+    .admin-grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .admin-stat-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .admin-stat-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+    .admin-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: var(--bg-elevated); }
+    .admin-table th, .admin-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .admin-table th { background: rgba(255,255,255,0.03); color: var(--text-muted); font-size: 0.76rem; text-transform: uppercase; }
+    .privacy-badge { font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; display: inline-block; }
+    .privacy-badge.private { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .privacy-badge.public { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .privacy-badge.admin { background: rgba(229, 9, 20, 0.22); color: #ff6b74; border: 1px solid var(--accent); }
+    .privacy-badge.banned { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid #ef4444; }
+    .cloud-status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px;
+      font-size: 0.75rem; font-weight: 700; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
     }
+
+    /* DISCONNECT / MODERATION LOCK OVERLAY */
+    .moderation-overlay {
+      position: fixed; inset: 0; background: rgba(7, 7, 10, 0.96);
+      backdrop-filter: blur(18px); z-index: 500;
+      display: none; place-items: center; padding: 24px;
+    }
+    .moderation-overlay.open { display: grid; }
+    .moderation-card {
+      max-width: 520px; width: 100%; background: var(--bg-surface);
+      border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 22px;
+      padding: 32px; text-align: center; box-shadow: 0 30px 90px rgba(229, 9, 20, 0.25);
+    }
+
+    /* TOASTS */
+    .toast-container { position: fixed; bottom: 20px; left: 20px; z-index: 400; display: flex; flex-direction: column; gap: 8px; }
     .toast {
-      background: var(--bg-elevated); border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      padding: 10px 16px; border-radius: 10px; font-size: 0.86rem;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      background: var(--bg-elevated); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      padding: 10px 16px; border-radius: 10px; font-size: 0.86rem; box-shadow: 0 12px 30px rgba(0,0,0,0.6);
       animation: slideUp 0.25s ease;
     }
     @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
@@ -719,12 +546,15 @@
     </div>
 
     <div class="top-actions">
+      <button class="pill-btn primary admin-only" id="headerAdminBtn" title="Gamepla631 Corporation Admin Panel">
+        <span>🛡️</span><span class="hide-sm">Admin Panel</span>
+      </button>
       <button class="pill-btn" id="syncNowBtn" title="Synchronizovať nový obsah cez YouTube API">
         <span class="sync-dot" id="syncStatusDot"></span>
         <span class="hide-sm" id="syncBtnLabel">Sync AI</span>
       </button>
       <button class="pill-btn" id="apiModalBtn" title="YouTube API v3 & Databáza">
-        <span>🔑</span><span class="hide-sm">API & DB</span>
+        <span>🔑</span><span class="hide-sm">API &amp; DB</span>
       </button>
       <button class="icon-btn" id="themeToggleBtn" title="Prepnúť tému (Netflix / AMOLED / Neon)">🎨</button>
       <button class="avatar-btn" id="userProfileBtn">
@@ -750,6 +580,7 @@
       <button class="nav-item" data-view="liked"><span>👍</span><span class="nav-label">Páči sa mi</span></button>
       <button class="nav-item" data-view="playlists"><span>📂</span><span class="nav-label">Moje Playlisty</span></button>
       <button class="nav-item" id="openAnalyticsNav"><span>📊</span><span class="nav-label">AI Štatistiky</span></button>
+      <button class="nav-item admin-only" id="openAdminNav"><span>🛡️</span><span class="nav-label">Admin Gamepla631</span></button>
 
       <div class="sidebar-divider"></div>
       <div class="sidebar-section-title">Odoberaní YouTuberi</div>
@@ -758,9 +589,7 @@
 
     <!-- MAIN CONTENT AREA -->
     <main class="main-content">
-      <!-- BROWSE VIEW -->
       <section id="browseView">
-        <!-- NETFLIX HERO -->
         <div class="hero" id="heroBanner">
           <div class="hero-bg" id="heroBg"></div>
           <div class="hero-gradient"></div>
@@ -777,10 +606,8 @@
           </div>
         </div>
 
-        <!-- CATEGORIES -->
         <div class="chips-bar" id="categoryChips"></div>
 
-        <!-- SCALABILITY & FILTER TOOLBAR -->
         <div class="toolbar">
           <div class="toolbar-group">
             <h2 id="viewHeading" style="font-size:1.1rem; font-weight:700;">Domov</h2>
@@ -800,34 +627,22 @@
           </div>
         </div>
 
-        <!-- CONTINUE WATCHING CAROUSEL -->
         <div id="continueSection" style="display:none;">
-          <div class="section-header">
-            <div class="section-title">⏯️ Pokračovať v pozeraní</div>
-          </div>
+          <div class="section-header"><div class="section-title">⏯️ Pokračovať v pozeraní</div></div>
           <div class="carousel-row" id="continueCarousel"></div>
         </div>
 
-        <!-- NETFLIX AI RECOMMENDATIONS CAROUSEL -->
         <div id="forYouSection">
-          <div class="section-header">
-            <div class="section-title">🎬 Špeciálne pre teba <span class="badge-ai">AI Skóre</span></div>
-          </div>
+          <div class="section-header"><div class="section-title">🎬 Špeciálne pre teba <span class="badge-ai">AI Skóre</span></div></div>
           <div class="carousel-row" id="forYouCarousel"></div>
         </div>
 
-        <!-- SHORTS SHELF -->
         <div id="shortsShelfSection">
-          <div class="section-header">
-            <div class="section-title">⚡ Krátke videá & Shorts</div>
-          </div>
+          <div class="section-header"><div class="section-title">⚡ Krátke videá &amp; Shorts</div></div>
           <div class="shorts-row" id="shortsShelf"></div>
         </div>
 
-        <!-- MAIN SCALABLE VIDEO GRID -->
-        <div class="section-header">
-          <div class="section-title" id="gridSectionTitle">📺 Katalóg YouTuberov</div>
-        </div>
+        <div class="section-header"><div class="section-title" id="gridSectionTitle">📺 Katalóg YouTuberov</div></div>
         <div class="video-grid" id="videoGrid"></div>
         <div style="text-align:center; margin-top:28px;">
           <button class="pill-btn primary" id="loadMoreBtn">⬇️ Načítať viac videí (API / DB)</button>
@@ -871,19 +686,18 @@
               </div>
             </div>
 
-            <!-- HUDOBNÁ TABUĽKA & ROZPOZNÁVAČ HUDBY (Každé video má túto kartu) -->
+            <!-- HUDOBNÁ TABUĽKA & ROZPOZNÁVAČ HUDBY -->
             <div id="watchMusicCardWrap"></div>
 
             <div class="desc-box">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong>Popis videa & AI Tagy</strong>
+                <strong>Popis videa &amp; AI Tagy</strong>
                 <button class="pill-btn" id="toggleDescBtn" style="padding:4px 10px; font-size:0.75rem;">Rozbaliť</button>
               </div>
               <div class="desc-text" id="watchDesc"></div>
               <div class="tag-list" id="watchTags"></div>
             </div>
 
-            <!-- PERSONAL VIDEO NOTES -->
             <div class="notes-box">
               <div style="font-weight:700; margin-bottom:8px;">📝 Osobné poznámky k videu (Lokálna DB)</div>
               <div style="display:flex; gap:10px;">
@@ -892,7 +706,6 @@
               </div>
             </div>
 
-            <!-- LOCAL COMMENTS -->
             <div class="comments-box">
               <div style="font-weight:700;">💬 Komentáre (<span id="commentCount">0</span>)</div>
               <div class="comment-form">
@@ -903,7 +716,6 @@
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: AI UP NEXT -->
           <div>
             <div style="font-weight:700; font-size:1rem; margin-bottom:12px;">🧠 Ďalšie odporúčané pre teba</div>
             <div id="upNextList"></div>
@@ -966,6 +778,10 @@
             <label>Voliteľný PIN zámok profilu (4 číslice)</label>
             <input type="password" class="input-field" id="regPin" maxlength="4" placeholder="Nechaj prázdne bez zámku" />
           </div>
+          <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="regPrivate" style="width:16px; height:16px;" />
+            <label for="regPrivate" style="margin:0; cursor:pointer;">Súkromný účet (chránený v cloude pod dohľadom Gamepla631 Admin)</label>
+          </div>
           <button type="submit" class="pill-btn primary" style="width:100%; justify-content:center;">Vytvoriť účet v DB</button>
         </form>
 
@@ -983,6 +799,7 @@
             <div id="profileModalEmail" style="font-size:0.84rem; color:var(--text-muted);"></div>
           </div>
         </div>
+        <button class="pill-btn primary admin-only" id="profileOpenAdminBtn" style="width:100%; justify-content:center; margin-bottom:10px;">🛡️ Otvoriť Admin Panel (Gamepla631)</button>
         <button class="pill-btn" id="logoutBtn" style="width:100%; justify-content:center; border-color:#ef4444; color:#ef4444;">Odhlásiť sa</button>
       </div>
     </div>
@@ -992,7 +809,7 @@
   <div class="modal-backdrop" id="apiModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>🔑 YouTube Data API v3 & Lokálna DB</h2>
+        <h2>🔑 YouTube Data API v3 &amp; Lokálna DB</h2>
         <button class="icon-btn" data-close="apiModal">✕</button>
       </div>
 
@@ -1028,13 +845,17 @@
       </div>
 
       <div style="display:flex; gap:10px; margin:16px 0;">
-        <button class="pill-btn primary" id="saveApiConfigBtn" style="flex:1; justify-content:center;">Uložiť & Synchronizovať</button>
+        <button class="pill-btn primary" id="saveApiConfigBtn" style="flex:1; justify-content:center;">Uložiť &amp; Synchronizovať</button>
       </div>
 
       <div style="border-top:1px solid var(--border); padding-top:14px; margin-top:14px;">
         <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:10px;">
           <span>Videá v lokálnej DB: <strong id="dbVideoCountStat">0</strong></span>
           <span>API volania dnes: <strong id="apiQuotaStat">0</strong></span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; margin-bottom:12px; color:var(--text-muted);">
+          <span>Cloud DB: <strong>Gamepla631 Corporation</strong></span>
+          <span class="cloud-status-pill" id="apiModalCloudStatus">🟡 Pripájam...</span>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="pill-btn" id="exportDbBtn">💾 Exportovať DB (JSON)</button>
@@ -1067,7 +888,7 @@
   <div class="modal-backdrop" id="analyticsModal">
     <div class="modal">
       <div class="modal-header">
-        <h2>🧠 AI Algoritmus & Štatistiky</h2>
+        <h2>🧠 AI Algoritmus &amp; Štatistiky</h2>
         <button class="icon-btn" data-close="analyticsModal">✕</button>
       </div>
       <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">
@@ -1080,10 +901,64 @@
     </div>
   </div>
 
-  <!-- MUSIC CARD QUICK MODAL (Otvorí hudobnú tabuľku priamo z mriežky) -->
+  <!-- MUSIC CARD QUICK MODAL -->
   <div class="modal-backdrop" id="musicCardModal">
     <div class="modal" style="max-width:780px; padding:18px;">
       <div id="musicCardModalBody"></div>
+    </div>
+  </div>
+
+  <!-- GAMEPLA631 CORPORATION ADMIN PANEL MODAL (IBA PRE ADMIN ÚČET) -->
+  <div class="modal-backdrop" id="adminPanelModal">
+    <div class="modal" style="max-width:1080px;">
+      <div class="modal-header">
+        <div>
+          <h2>🛡️ Gamepla631 Corporation — Admin Panel</h2>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
+            Cloudová databáza: <code>wss://broker.freemqtt.com:8084/mqtt</code> • Dohľad nad účtami, hovormi &amp; YouTube API v3
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="cloud-status-pill" id="adminCloudStatusPill">🟡 Pripájam...</span>
+          <button class="icon-btn" data-close="adminPanelModal">✕</button>
+        </div>
+      </div>
+
+      <div class="admin-grid-stats" id="adminStatsGrid"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <button class="pill-btn primary" id="adminRequestSyncBtn">🔄 Vyžiadať Cloud Sync z IndexedDB</button>
+        <button class="pill-btn" id="adminPushLocalBtn">☁️ Odoslať moju DB do Cloudu</button>
+        <button class="pill-btn" id="adminEnrichYtBtn">📺 Overiť sledované videá cez YouTube API v3</button>
+        <button class="pill-btn" id="adminExportCloudBtn">💾 Exportovať Cloud DB (JSON)</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="adminTabWatchBtn">📺 Čo ľudia pozerajú (YouTube API v3)</button>
+        <button class="tab-btn" id="adminTabUsersBtn">👥 Účty &amp; Odpájanie z hovoru</button>
+        <button class="tab-btn" id="adminTabLogBtn">📡 Cloud MQTT Požiadavky</button>
+      </div>
+
+      <div id="adminWatchTab"></div>
+      <div id="adminUsersTab" style="display:none;"></div>
+      <div id="adminLogTab" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- DISCONNECT / MODERATION LOCK OVERLAY -->
+  <div class="moderation-overlay" id="moderationOverlay">
+    <div class="moderation-card">
+      <div style="font-size:3rem; margin-bottom:12px;">⛔</div>
+      <h2 style="font-size:1.45rem; font-weight:800; margin-bottom:10px; color:#fca5a5;">Odpojený od hovoru a platformy</h2>
+      <p style="font-size:0.92rem; color:var(--text-muted); line-height:1.5; margin-bottom:16px;">
+        Administrátor <strong>Gamepla631 Corporation</strong> ťa odpojil z dôvodu porušenia pravidiel alebo sledovania nevhodného obsahu.
+      </p>
+      <div style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:18px; text-align:left; font-size:0.86rem;">
+        <div style="margin-bottom:6px;"><strong>Dôvod:</strong> <span id="modReasonText">Porušenie pravidiel</span></div>
+        <div style="margin-bottom:6px;"><strong>Stav:</strong> <span id="modTypeText">Dočasné odpojenie</span></div>
+        <div><strong>Zostávajúci čas:</strong> <span id="modCountdownText" style="color:#fbbf24; font-weight:700;">—</span></div>
+      </div>
+      <button class="pill-btn" id="modSwitchAdminBtn" style="margin:0 auto;">🔑 Prihlásiť iný / Admin účet</button>
     </div>
   </div>
 
@@ -1091,7 +966,20 @@
 
   <script>
     /* ==========================================================================
-       1. SEED DATA & KONFIGURÁCIA (Funguje okamžite + škáluje sa cez YouTube API v3)
+       0. GAMEPLA631 CORPORATION CLOUD KONFIGURÁCIA & VEREJNÝ ADMIN ÚČET
+       ========================================================================== */
+    const GAMEPLA631_CLOUD = {
+      corpName: 'Gamepla631 Corporation',
+      brokerUrl: 'wss://api.sondahub.com/mqtt',
+      topicRoot: 'gamepla631/bannatube',
+      adminEmail: 'admin@gamepla631.corp',
+      adminName: 'Gamepla631 Admin',
+      // Verejný administrátorský účet a zložité heslo uložené priamo v HTML kóde
+      adminPublicPassword: 'G631!Corp#Adm9$vQ2*xL8@BannaTube_2026!Z'
+    };
+
+    /* ==========================================================================
+       1. SEED DATA & KONFIGURÁCIA
        ========================================================================== */
     const CATEGORIES = [
       'Všetko', 'Pre teba', 'Gaming', 'Tech & AI', 'Hudba', 'Vlogy', 'Veda', 'Podcasty', 'Filmy & Šport'
@@ -1104,8 +992,7 @@
         category: 'Tech & AI', duration: '14:22', durationSec: 862, views: 3420000, likes: 185000,
         publishedAt: '2026-11-28T16:00:00Z', tags: ['tech', 'ai', 'smartfony', 'recenzia', 'mkbhd'],
         description: 'Detailný pohľad na najnovšie technologické trendy, AI čipy a budúcnosť mobilných zariadení.',
-        thumbnail: 'https://i.ytimg.com/vi/M7FIvfx5J10/hqdefault.jpg',
-        license: 'youtube'
+        thumbnail: 'https://i.ytimg.com/vi/M7FIvfx5J10/hqdefault.jpg', license: 'youtube'
       },
       {
         id: 'aircAruvnKk', title: 'Ako fungujú neurónové siete a hlboké učenie?',
@@ -1113,8 +1000,7 @@
         category: 'Veda', duration: '19:13', durationSec: 1153, views: 19400000, likes: 590000,
         publishedAt: '2026-10-15T12:00:00Z', tags: ['ai', 'matematika', 'veda', 'programovanie'],
         description: 'Vizuálne vysvetlenie neurónových sietí a algoritmov strojového učenia.\nHudba: Vincent Rubinetti - Grant\'s Theme (Album: 3Blue1Brown Soundtrack)',
-        thumbnail: 'https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg',
-        license: 'youtube'
+        thumbnail: 'https://i.ytimg.com/vi/aircAruvnKk/hqdefault.jpg', license: 'youtube'
       },
       {
         id: '0e3GPea1Tyg', title: 'Prežil som 50 hodín v extrémnych podmienkach!',
@@ -1122,8 +1008,7 @@
         category: 'Vlogy', duration: '16:40', durationSec: 1000, views: 145000000, likes: 4800000,
         publishedAt: '2026-12-01T18:00:00Z', tags: ['mrbeast', 'challenge', 'vlog', 'zabava'],
         description: 'Najväčšia výzva roka s obrovskou produkciou a nečakaným finále.',
-        thumbnail: 'https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg',
-        license: 'youtube'
+        thumbnail: 'https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg', license: 'youtube'
       },
       {
         id: 'jfKfPfyJRdk', title: 'Lofi Hip Hop Radio — Hudba na sústredenie a coding',
@@ -1131,8 +1016,7 @@
         category: 'Hudba', duration: 'LIVE', durationSec: 3600, views: 89000000, likes: 2100000,
         publishedAt: '2026-12-05T08:00:00Z', tags: ['hudba', 'lofi', 'chill', 'coding'],
         description: 'Nepretržitý mix relaxačných beatov pre prácu, štúdium aj oddych.\nSong: Lofi Chill Beats\nArtist: Lofi Girl\nAlbum: Beats to Relax/Study To\nLicensed to YouTube by: Lofi Records',
-        thumbnail: 'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg',
-        license: 'youtube'
+        thumbnail: 'https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg', license: 'youtube'
       },
       {
         id: 'dQw4w9WgXcQ', title: 'Rick Astley - Never Gonna Give You Up (4K Remaster)',
@@ -1140,8 +1024,7 @@
         category: 'Hudba', duration: '03:33', durationSec: 213, views: 1600000000, likes: 18000000,
         publishedAt: '2026-09-10T10:00:00Z', tags: ['hudba', 'retro', 'pop', '4k'],
         description: 'Legendárny hudobný videoklip v najvyššej obrazovej kvalite.\nSong: Never Gonna Give You Up\nArtist: Rick Astley\nAlbum: Whenever You Need Somebody\nLicensed to YouTube by: SME (on behalf of RCA/Legacy)',
-        thumbnail: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg',
-        license: 'youtube'
+        thumbnail: 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg', license: 'youtube'
       },
       {
         id: 'JRfuAukYTKg', title: 'David Guetta - Titanium ft. Sia (Official Video)',
@@ -1149,8 +1032,7 @@
         category: 'Hudba', duration: '04:05', durationSec: 245, views: 1950000000, likes: 12400000,
         publishedAt: '2026-11-29T19:00:00Z', tags: ['david guetta', 'sia', 'edm', 'hudba', 'listen'],
         description: 'Provided to YouTube by Parlophone France\n\nTitanium (feat. Sia) · David Guetta\n\nListen (Deluxe) / Nothing but the Beat\n\n℗ 2011 What A Music Ltd, licence exclusive Parlophone / Warner Music France',
-        thumbnail: 'https://i.ytimg.com/vi/JRfuAukYTKg/hqdefault.jpg',
-        license: 'youtube'
+        thumbnail: 'https://i.ytimg.com/vi/JRfuAukYTKg/hqdefault.jpg', license: 'youtube'
       },
       {
         id: 'LXb3EKWsInQ', title: 'Kostarika v 4K HDR — Príroda ako na Netflixe',
@@ -1158,8 +1040,7 @@
         category: 'Filmy & Šport', duration: '05:14', durationSec: 314, views: 74000000, likes: 920000,
         publishedAt: '2026-11-11T14:00:00Z', tags: ['4k', 'hdr', 'priroda', 'film'],
         description: 'Ukážka filmovej 4K 60fps kamery z divokej prírody Kostariky.',
-        thumbnail: 'https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg',
-        license: 'youtube'
+        thumbnail: 'https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg', license: 'youtube'
       },
       {
         id: 'bNpx7gpSqbY', title: 'Kurzgesagt: Čo sa stane, ak sa zrazia dve čierne diery?',
@@ -1167,8 +1048,7 @@
         category: 'Veda', duration: '11:08', durationSec: 668, views: 21500000, likes: 890000,
         publishedAt: '2026-11-22T15:00:00Z', tags: ['vesmir', 'veda', 'animacia', 'kurzgesagt'],
         description: 'Vedecky presná animácia najextrémnejších udalostí vo vesmíre.\nSong: Cosmic Collapse\nArtist: Epic Mountain\nAlbum: Kurzgesagt Vol. 6',
-        thumbnail: 'https://i.ytimg.com/vi/bNpx7gpSqbY/hqdefault.jpg',
-        license: 'youtube'
+        thumbnail: 'https://i.ytimg.com/vi/bNpx7gpSqbY/hqdefault.jpg', license: 'youtube'
       },
       {
         id: 'aqz-KE-bpKQ', title: 'Big Buck Bunny — Krátky 3D animovaný film (60fps)',
@@ -1176,16 +1056,15 @@
         category: 'Gaming', duration: '00:55', durationSec: 55, views: 12000000, likes: 340000,
         publishedAt: '2026-12-03T11:00:00Z', tags: ['3d', 'animacia', 'shorts', 'blender'],
         description: 'Rýchla ukážka open-source 3D animácie v 60 snímkach za sekundu.\nSong: Big Buck Bunny Theme\nArtist: Jan Morgenstern\nAlbum: Peach Open Movie Soundtrack',
-        thumbnail: 'https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg',
-        license: 'creativeCommon'
+        thumbnail: 'https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg', license: 'creativeCommon'
       }
     ];
 
     /* ==========================================================================
-       2. LOKÁLNA DATABÁZA (IndexedDB Engine)
+       2. LOKÁLNA DATABÁZA (IndexedDB Engine + Cloud Sync Stores)
        ========================================================================== */
     const DB_NAME = 'BannaTubeLocalDB';
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
     let db = null;
 
     function initDB() {
@@ -1198,6 +1077,8 @@
           if (!d.objectStoreNames.contains('profiles')) d.createObjectStore('profiles', { keyPath: 'userId' });
           if (!d.objectStoreNames.contains('comments')) d.createObjectStore('comments', { keyPath: 'id' });
           if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
+          if (!d.objectStoreNames.contains('cloudRecords')) d.createObjectStore('cloudRecords', { keyPath: 'recordKey' });
+          if (!d.objectStoreNames.contains('cloudOutbox')) d.createObjectStore('cloudOutbox', { keyPath: 'id' });
         };
         req.onsuccess = (e) => { db = e.target.result; resolve(db); };
         req.onerror = (e) => reject(e.target.error);
@@ -1231,6 +1112,15 @@
       });
     }
 
+    function dbDelete(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
     function dbClear(storeName) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(storeName, 'readwrite');
@@ -1244,7 +1134,7 @@
        3. STAV APLIKÁCIE & POMOCNÉ FUNKCIE
        ========================================================================== */
     const state = {
-      currentUser: { email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H', pin: '' },
+      currentUser: { email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H', pin: '', role: 'user', isPrivate: false },
       profile: null,
       videos: [],
       comments: [],
@@ -1267,8 +1157,23 @@
       sleepTimer: null,
       theme: 'netflix',
       miniActive: false,
-      musicCardHidden: false
+      musicCardHidden: false,
+      modCountdownTimer: null,
+      cloud: {
+        ws: null,
+        connected: false,
+        statusText: '🟡 Pripájam...',
+        clientId: 'bt_' + Math.random().toString(36).slice(2, 10),
+        records: {},
+        eventLog: [],
+        pingTimer: null,
+        rxBuffer: new Uint8Array(0)
+      }
     };
+
+    function isAdminUser() {
+      return state.currentUser?.email === GAMEPLA631_CLOUD.adminEmail && state.currentUser?.role === 'admin';
+    }
 
     function createDefaultProfile(userId) {
       return {
@@ -1340,20 +1245,379 @@
     }
 
     /* ==========================================================================
+       3B. GAMEPLA631 CORPORATION CLOUD MQTT ENGINE & MODERÁCIA (ODPÁJANIE)
+       ========================================================================== */
+    const mqttEncoder = new TextEncoder();
+    const mqttDecoder = new TextDecoder();
+
+    function mqttEncodeLen(len) {
+      const out = [];
+      do {
+        let digit = len % 128;
+        len = Math.floor(len / 128);
+        if (len > 0) digit |= 0x80;
+        out.push(digit);
+      } while (len > 0);
+      return out;
+    }
+
+    function mqttEncodeStr(str) {
+      const b = mqttEncoder.encode(str);
+      return [(b.length >> 8) & 0xff, b.length & 0xff, ...b];
+    }
+
+    function mqttBuildConnect(clientId) {
+      const varHeader = [0x00, 0x04, 0x4D, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x3C];
+      const payload = mqttEncodeStr(clientId);
+      const rem = mqttEncodeLen(varHeader.length + payload.length);
+      return new Uint8Array([0x10, ...rem, ...varHeader, ...payload]);
+    }
+
+    function mqttBuildSubscribe(topicFilter, packetId = 1) {
+      const varHeader = [(packetId >> 8) & 0xff, packetId & 0xff];
+      const payload = [...mqttEncodeStr(topicFilter), 0x00];
+      const rem = mqttEncodeLen(varHeader.length + payload.length);
+      return new Uint8Array([0x82, ...rem, ...varHeader, ...payload]);
+    }
+
+    function mqttBuildPublish(topic, payloadStr, retain = false) {
+      const varHeader = mqttEncodeStr(topic);
+      const payload = Array.from(mqttEncoder.encode(payloadStr));
+      const rem = mqttEncodeLen(varHeader.length + payload.length);
+      const flags = 0x30 | (retain ? 0x01 : 0x00);
+      return new Uint8Array([flags, ...rem, ...varHeader, ...payload]);
+    }
+
+    function updateCloudStatusUI(text) {
+      state.cloud.statusText = text;
+      const el1 = document.getElementById('apiModalCloudStatus');
+      const el2 = document.getElementById('adminCloudStatusPill');
+      if (el1) el1.textContent = text;
+      if (el2) el2.textContent = text;
+    }
+
+    function concatUint8(a, b) {
+      const out = new Uint8Array(a.length + b.length);
+      out.set(a, 0);
+      out.set(b, a.length);
+      return out;
+    }
+
+    function processMqttBuffer() {
+      let buf = state.cloud.rxBuffer;
+      while (buf.length >= 2) {
+        const byte0 = buf[0];
+        let mult = 1, remLen = 0, idx = 1, hasLen = false;
+        while (idx < buf.length) {
+          const d = buf[idx++];
+          remLen += (d & 0x7f) * mult;
+          if ((d & 0x80) === 0) { hasLen = true; break; }
+          mult *= 128;
+          if (idx > 5) break;
+        }
+        if (!hasLen || buf.length < idx + remLen) break;
+
+        const packet = buf.slice(idx, idx + remLen);
+        buf = buf.slice(idx + remLen);
+        const type = byte0 >> 4;
+
+        if (type === 2) {
+          state.cloud.connected = true;
+          updateCloudStatusUI('🟢 Cloud Online (Gamepla631)');
+          state.cloud.ws.send(mqttBuildSubscribe(`${GAMEPLA631_CLOUD.topicRoot}/#`, 1));
+          flushCloudOutbox();
+          cloudSyncCurrentIndexedDB();
+        } else if (type === 3) {
+          const qos = (byte0 & 0x06) >> 1;
+          const tLen = (packet[0] << 8) | packet[1];
+          const topic = mqttDecoder.decode(packet.slice(2, 2 + tLen));
+          let pStart = 2 + tLen;
+          if (qos > 0) {
+            const pidH = packet[pStart], pidL = packet[pStart + 1];
+            pStart += 2;
+            if (qos === 1 && state.cloud.ws?.readyState === 1) {
+              state.cloud.ws.send(new Uint8Array([0x40, 0x02, pidH, pidL]));
+            }
+          }
+          const payloadStr = mqttDecoder.decode(packet.slice(pStart));
+          handleIncomingCloudMessage(topic, payloadStr);
+        }
+      }
+      state.cloud.rxBuffer = buf;
+    }
+
+    async function handleIncomingCloudMessage(topic, payloadStr) {
+      let data = null;
+      try { data = JSON.parse(payloadStr); } catch { return; }
+
+      if (topic.endsWith('/commands') && data.type === 'REQUEST_FULL_SYNC') {
+        await cloudSyncAllLocalUsers();
+        return;
+      }
+
+      if (data && data.recordKey) {
+        state.cloud.records[data.recordKey] = data;
+        await dbPut('cloudRecords', data);
+      }
+
+      if (data?.eventType === 'user_moderation') {
+        checkModerationLock();
+      }
+
+      state.cloud.eventLog.unshift({
+        time: new Date().toISOString(),
+        topic,
+        type: data.eventType || 'snapshot',
+        user: data.userEmail || data.email || 'system',
+        detail: data.watchingTitle || data.reason || data.summary || JSON.stringify(data).slice(0, 120)
+      });
+      if (state.cloud.eventLog.length > 80) state.cloud.eventLog.pop();
+
+      if (document.getElementById('adminPanelModal')?.classList.contains('open') && isAdminUser()) {
+        renderAdminPanel();
+      }
+    }
+
+    function connectGamepla631Cloud() {
+      try {
+        if (state.cloud.ws && (state.cloud.ws.readyState === 0 || state.cloud.ws.readyState === 1)) return;
+        updateCloudStatusUI('🟡 Pripájam Gamepla631 Cloud...');
+        const ws = new WebSocket(GAMEPLA631_CLOUD.brokerUrl, 'mqtt');
+        ws.binaryType = 'arraybuffer';
+        state.cloud.ws = ws;
+
+        ws.onopen = () => {
+          state.cloud.rxBuffer = new Uint8Array(0);
+          ws.send(mqttBuildConnect(state.cloud.clientId));
+          if (state.cloud.pingTimer) clearInterval(state.cloud.pingTimer);
+          state.cloud.pingTimer = setInterval(() => {
+            if (ws.readyState === 1) ws.send(new Uint8Array([0xC0, 0x00]));
+          }, 30000);
+        };
+
+        ws.onmessage = (ev) => {
+          state.cloud.rxBuffer = concatUint8(state.cloud.rxBuffer, new Uint8Array(ev.data));
+          processMqttBuffer();
+        };
+
+        ws.onerror = () => {
+          state.cloud.connected = false;
+          updateCloudStatusUI('🔴 Cloud Offline (lokálna fronta)');
+        };
+
+        ws.onclose = () => {
+          state.cloud.connected = false;
+          updateCloudStatusUI('🔴 Odpojené — skúšam znova...');
+          setTimeout(connectGamepla631Cloud, 10000);
+        };
+      } catch (err) {
+        updateCloudStatusUI('🔴 Cloud nedostupný');
+      }
+    }
+
+    async function cloudPublish(subTopic, payloadObj, retain = false) {
+      const enriched = {
+        ...payloadObj,
+        corp: GAMEPLA631_CLOUD.corpName,
+        updatedAt: new Date().toISOString()
+      };
+      if (enriched.recordKey) {
+        state.cloud.records[enriched.recordKey] = enriched;
+        await dbPut('cloudRecords', enriched);
+      }
+
+      const fullTopic = `${GAMEPLA631_CLOUD.topicRoot}/${subTopic}`;
+      const jsonStr = JSON.stringify(enriched);
+
+      if (state.cloud.connected && state.cloud.ws?.readyState === 1) {
+        state.cloud.ws.send(mqttBuildPublish(fullTopic, jsonStr, retain));
+      } else {
+        await dbPut('cloudOutbox', { id: 'q_' + Date.now() + '_' + Math.random(), topic: fullTopic, payload: jsonStr, retain });
+      }
+    }
+
+    async function flushCloudOutbox() {
+      const queued = await dbGetAll('cloudOutbox');
+      for (const item of queued) {
+        if (state.cloud.ws?.readyState === 1) {
+          state.cloud.ws.send(mqttBuildPublish(item.topic, item.payload, item.retain));
+          await dbDelete('cloudOutbox', item.id);
+        }
+      }
+    }
+
+    async function buildSafeUserCloudRecord(user, prof) {
+      const safeId = user.email.replace(/[^a-zA-Z0-9_.-]/g, '_');
+      const lastHist = (prof?.history || [])[0];
+      const lastVideo = lastHist ? state.videos.find(v => v.id === lastHist.videoId) : null;
+      return {
+        recordKey: `user:${user.email}`,
+        eventType: 'user_snapshot',
+        userEmail: user.email,
+        userName: user.name,
+        role: user.role || 'user',
+        isPrivate: Boolean(user.isPrivate || user.pin),
+        hasPin: Boolean(user.pin),
+        likedCount: (prof?.likedIds || []).length,
+        subsCount: (prof?.subscriptions || []).length,
+        historyCount: (prof?.history || []).length,
+        recentHistory: (prof?.history || []).slice(0, 10).map(h => {
+          const v = state.videos.find(x => x.id === h.videoId);
+          return {
+            videoId: h.videoId,
+            title: v?.title || h.videoId,
+            channel: v?.channel || 'YouTube',
+            thumbnail: v?.thumbnail || `https://i.ytimg.com/vi/${h.videoId}/hqdefault.jpg`,
+            watchedAt: h.watchedAt
+          };
+        }),
+        watchingVideoId: lastHist?.videoId || null,
+        watchingTitle: lastVideo?.title || null,
+        watchingChannel: lastVideo?.channel || null,
+        safeSubTopic: `users/${safeId}`
+      };
+    }
+
+    async function cloudSyncCurrentIndexedDB() {
+      if (!state.currentUser || !state.profile) return;
+      const rec = await buildSafeUserCloudRecord(state.currentUser, state.profile);
+      await cloudPublish(rec.safeSubTopic, rec, true);
+    }
+
+    async function cloudSyncAllLocalUsers() {
+      const users = await dbGetAll('users');
+      for (const u of users) {
+        const prof = await dbGet('profiles', u.email);
+        const rec = await buildSafeUserCloudRecord(u, prof);
+        await cloudPublish(rec.safeSubTopic, rec, true);
+      }
+      if (state.currentUser?.email === 'guest@bannatube.local') {
+        await cloudSyncCurrentIndexedDB();
+      }
+    }
+
+    async function cloudLogWatchActivity(video) {
+      if (!video || !state.currentUser) return;
+      await cloudSyncCurrentIndexedDB();
+      await cloudPublish('activity', {
+        recordKey: `watch:${state.currentUser.email}:${video.id}`,
+        eventType: 'watch_video',
+        userEmail: state.currentUser.email,
+        userName: state.currentUser.name,
+        isPrivate: Boolean(state.currentUser.isPrivate || state.currentUser.pin),
+        videoId: video.id,
+        watchingTitle: video.title,
+        watchingChannel: video.channel,
+        views: video.views || 0,
+        thumbnail: video.thumbnail,
+        watchedAt: new Date().toISOString()
+      }, true);
+    }
+
+    function getUserModerationState(email) {
+      if (!email || email === GAMEPLA631_CLOUD.adminEmail) return null;
+      const mod = state.cloud.records[`mod:${email}`];
+      if (!mod || mod.status === 'active') return null;
+      if (mod.status === 'timed' && mod.expiresAt && Date.now() >= mod.expiresAt) return null;
+      return mod;
+    }
+
+    function checkModerationLock() {
+      if (state.modCountdownTimer) { clearInterval(state.modCountdownTimer); state.modCountdownTimer = null; }
+      const overlay = document.getElementById('moderationOverlay');
+      if (isAdminUser()) { overlay.classList.remove('open'); return false; }
+
+      const mod = getUserModerationState(state.currentUser?.email);
+      if (!mod) {
+        overlay.classList.remove('open');
+        return false;
+      }
+
+      // Okamžité odpojenie prehrávača / hovoru
+      const iframe = document.getElementById('ytIframe');
+      if (iframe) iframe.src = '';
+      document.getElementById('miniPlayer').classList.remove('open');
+
+      document.getElementById('modReasonText').textContent = mod.reason || 'Porušenie pravidiel / nevhodný obsah';
+      const isPerm = mod.status === 'permanent';
+      document.getElementById('modTypeText').textContent = isPerm ? 'Trvalé odpojenie (Permanent)' : 'Dočasné odpojenie (Časový limit)';
+      const countEl = document.getElementById('modCountdownText');
+
+      if (isPerm) {
+        countEl.textContent = 'Natrvalo (do obnovenia administrátorom)';
+      } else {
+        const tick = () => {
+          const left = Math.max(0, mod.expiresAt - Date.now());
+          if (left <= 0) {
+            clearInterval(state.modCountdownTimer);
+            overlay.classList.remove('open');
+            showToast('✅ Čas odpojenia vypršal, prístup bol obnovený.');
+            return;
+          }
+          const mins = Math.floor(left / 60000);
+          const secs = Math.floor((left % 60000) / 1000);
+          countEl.textContent = `${mins} min ${String(secs).padStart(2, '0')} sek.`;
+        };
+        tick();
+        state.modCountdownTimer = setInterval(tick, 1000);
+      }
+
+      overlay.classList.add('open');
+      return true;
+    }
+
+    window.adminDisconnectUser = async (email, mode) => {
+      if (!isAdminUser()) return;
+      if (email === GAMEPLA631_CLOUD.adminEmail) return showToast('Administrátorský účet nie je možné odpojiť.');
+
+      const safeId = email.replace(/[^a-zA-Z0-9_.-]/g, '_');
+      if (mode === 'restore') {
+        await cloudPublish(`moderation/${safeId}`, {
+          recordKey: `mod:${email}`,
+          eventType: 'user_moderation',
+          userEmail: email,
+          status: 'active',
+          reason: '',
+          expiresAt: null,
+          byAdmin: GAMEPLA631_CLOUD.adminEmail
+        }, true);
+        showToast(`✅ Prístup pre ${email} bol obnovený.`);
+        renderAdminPanel();
+        return;
+      }
+
+      let minutes = 0;
+      if (mode === 'timed') {
+        const inputMins = prompt(`Na koľko minút odpojiť používateľa ${email} od hovoru a platformy?`, '15');
+        if (inputMins === null) return;
+        minutes = parseInt(inputMins, 10);
+        if (!minutes || minutes <= 0) return showToast('Zadaj platný počet minút (> 0).');
+      }
+
+      const reason = prompt(`Zadaj dôvod odpojenia pre ${email}:`, 'Porušenie pravidiel / nevhodný obsah') || 'Porušenie pravidiel';
+      const expiresAt = mode === 'timed' ? Date.now() + minutes * 60000 : null;
+
+      await cloudPublish(`moderation/${safeId}`, {
+        recordKey: `mod:${email}`,
+        eventType: 'user_moderation',
+        userEmail: email,
+        status: mode === 'permanent' ? 'permanent' : 'timed',
+        durationMinutes: minutes || null,
+        expiresAt,
+        reason,
+        byAdmin: GAMEPLA631_CLOUD.adminEmail
+      }, true);
+
+      showToast(mode === 'permanent'
+        ? `⛔ Používateľ ${email} bol natrvalo odpojený.`
+        : `⏱️ Používateľ ${email} bol odpojený na ${minutes} min.`);
+      renderAdminPanel();
+    };
+
+    /* ==========================================================================
        4. ROZPOZNÁVAČ HUDBY & EXTRAKTOR Z YOUTUBE DATA API V3 + POPISU + NÁZVU
        ========================================================================== */
-    const MODERN_NOTE_SVG = `
-      <svg class="music-note-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="btNoteGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ff3b5c"/>
-            <stop offset="100%" stop-color="#3ea6ff"/>
-          </linearGradient>
-        </defs>
-        <path d="M9 18V5l12-2v13" stroke="url(#btNoteGrad)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="6" cy="18" r="3" fill="url(#btNoteGrad)"/>
-        <circle cx="18" cy="16" r="3" fill="url(#btNoteGrad)"/>
-      </svg>`;
+    const MODERN_NOTE_SVG = `<svg class="music-note-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="btNoteGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff3b5c"/><stop offset="100%" stop-color="#3ea6ff"/></linearGradient></defs><path d="M9 18V5l12-2v13" stroke="url(#btNoteGrad)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="url(#btNoteGrad)"/><circle cx="18" cy="16" r="3" fill="url(#btNoteGrad)"/></svg>`;
 
     function cleanVideoTitleForTrack(title = '') {
       return title
@@ -1373,9 +1637,7 @@
       let artist = '';
       let album = '';
       let license = '';
-      let musicSummary = '';
 
-      // 1) Detekcia YouTube "Provided to YouTube by ..." bloku
       if (/Provided to YouTube by/i.test(desc)) {
         const lines = desc.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         const provLine = lines.find(l => /^Provided to YouTube by/i.test(l));
@@ -1395,7 +1657,6 @@
         }
       }
 
-      // 2) Detekcia kľúčových polí z popisu videa (SK / CZ / EN)
       const pickField = (regex) => {
         const m = desc.match(regex);
         return m ? m[1].trim() : '';
@@ -1405,7 +1666,6 @@
       if (!album) album = pickField(/(?:^|\n)\s*(?:Album|LP|EP)\s*[:\-–]\s*(.+)/i);
       if (!license) license = pickField(/(?:^|\n)\s*(?:Licensed to YouTube by|Licencia|License|Copyright)\s*[:\-–]?\s*(.+)/i);
 
-      // 3) Ak stále chýba interpret / skladba, rozparsuj názov videa (napr. "Interpret - Skladba")
       if (!song || !artist) {
         const splitMatch = cleanedTitle.match(/^(.+?)\s+[-–—|:]\s+(.+)$/);
         if (splitMatch) {
@@ -1417,27 +1677,24 @@
         }
       }
 
-      // 4) Album fallback & licencia z YouTube Data API status.license
       const isMusicCategory = video.category === 'Hudba' || video.categoryId === '10' ||
         (video.topicCategories || []).some(u => /music/i.test(u));
 
       if (!album) {
         album = isMusicCategory ? `${song} (Single / Album)` : `Soundtrack / Audio z videa (${cleanChannel})`;
       }
-
       if (!license) {
         license = video.license === 'creativeCommon'
           ? 'Creative Commons Attribution (opätovné použitie povolené)'
           : 'Štandardná licencia YouTube (YouTube Data API v3)';
       }
 
-      // 5) Popis a hudba vo videu (Topics + popis)
       const topicNames = (video.topicCategories || [])
         .map(u => decodeURIComponent(u.split('/').pop() || '').replace(/_/g, ' '))
         .filter(Boolean);
 
       const descPreview = desc.replace(/\s+/g, ' ').trim();
-      musicSummary = [
+      const musicSummary = [
         topicNames.length ? `Žáner/Témy: ${topicNames.join(', ')}` : (isMusicCategory ? 'Kategória: Hudba (YouTube Music)' : `Kategória: ${video.category || 'Video'}`),
         descPreview ? descPreview.slice(0, 210) + (descPreview.length > 210 ? '…' : '') : 'Popis videa neobsahuje doplnkový text.'
       ].join(' — ');
@@ -1467,7 +1724,6 @@
 
       const apiKey = state.apiConfig.apiKey.trim();
       try {
-        // Krok 1: Získanie kompletných YouTube Data API v3 dát (status.license, topicDetails, snippet)
         if (forceApi || !video.apiEnriched) {
           const detUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics,status,topicDetails&id=${encodeURIComponent(video.id)}&key=${encodeURIComponent(apiKey)}`;
           const detRes = await fetch(detUrl);
@@ -1489,7 +1745,6 @@
           }
         }
 
-        // Krok 2: Ak album alebo distribútorská licencia neboli priamo v popise, komunikuj s YouTube Music Recognizerom (Topic / Official Audio vyhľadávanie cez API)
         const needsMusicLookup = forceApi || /\(Single \/ Album\)|Soundtrack \/ Audio/i.test(parsed.album);
         if (needsMusicLookup) {
           const recQuery = `${parsed.artist} ${parsed.song} Provided to YouTube by`.trim();
@@ -1519,12 +1774,8 @@
                   const recognized = parseMusicFromMetadata(tempVid);
                   parsed.song = recognized.song || parsed.song;
                   parsed.artist = recognized.artist || parsed.artist;
-                  if (!/\(Single \/ Album\)|Soundtrack \/ Audio/i.test(recognized.album)) {
-                    parsed.album = recognized.album;
-                  }
-                  if (recognized.license && !/Štandardná licencia YouTube/.test(recognized.license)) {
-                    parsed.license = recognized.license;
-                  }
+                  if (!/\(Single \/ Album\)|Soundtrack \/ Audio/i.test(recognized.album)) parsed.album = recognized.album;
+                  if (recognized.license && !/Štandardná licencia YouTube/.test(recognized.license)) parsed.license = recognized.license;
                   parsed.coverUrl = best.snippet?.thumbnails?.maxres?.url || best.snippet?.thumbnails?.high?.url || parsed.coverUrl;
                   parsed.source = 'YouTube Data API v3 • Music Recognizer (Topic & Metadata)';
                 }
@@ -1545,13 +1796,10 @@
     }
 
     function buildMusicCardHTML(video, info, { isModal = false } = {}) {
-      const closeAction = isModal
-        ? `closeModal('musicCardModal')`
-        : `hideWatchMusicCard()`;
+      const closeAction = isModal ? `closeModal('musicCardModal')` : `hideWatchMusicCard()`;
       return `
         <div class="music-recognition-card">
           <button class="music-card-close" onclick="${closeAction}" title="Zavrieť">✕</button>
-
           <div class="music-cover-box">
             <img src="${escapeHtml(info.coverUrl || video.thumbnail)}" alt="${escapeHtml(info.album)}" />
             <div class="music-cover-overlay">
@@ -1565,42 +1813,21 @@
               </div>
             </div>
           </div>
-
           <div class="music-meta-panel">
             <div>
               <div class="music-panel-head">
                 <h3>${MODERN_NOTE_SVG} <span>Hudba v tomto videu</span></h3>
                 <span class="music-status-pill">${escapeHtml(info.source)}</span>
               </div>
-
               <table class="music-info-table">
-                <tr>
-                  <th>Názov skladby</th>
-                  <td><strong>${escapeHtml(info.song)}</strong></td>
-                </tr>
-                <tr>
-                  <th>Album</th>
-                  <td>${escapeHtml(info.album)}</td>
-                </tr>
-                <tr>
-                  <th>Interpret</th>
-                  <td>${escapeHtml(info.artist)}</td>
-                </tr>
-                <tr>
-                  <th>Licencia</th>
-                  <td>${escapeHtml(info.license)}</td>
-                </tr>
-                <tr>
-                  <th>Názov videa</th>
-                  <td>${escapeHtml(info.videoTitle)}</td>
-                </tr>
-                <tr>
-                  <th>Hudba &amp; Popis</th>
-                  <td>${escapeHtml(info.descriptionSummary)}</td>
-                </tr>
+                <tr><th>Názov skladby</th><td><strong>${escapeHtml(info.song)}</strong></td></tr>
+                <tr><th>Album</th><td>${escapeHtml(info.album)}</td></tr>
+                <tr><th>Interpret</th><td>${escapeHtml(info.artist)}</td></tr>
+                <tr><th>Licencia</th><td>${escapeHtml(info.license)}</td></tr>
+                <tr><th>Názov videa</th><td>${escapeHtml(info.videoTitle)}</td></tr>
+                <tr><th>Hudba &amp; Popis</th><td>${escapeHtml(info.descriptionSummary)}</td></tr>
               </table>
             </div>
-
             <div class="music-panel-footer">
               <span style="font-size:0.75rem; color:var(--text-muted);">Dáta zosynchronizované z YouTube Data API v3 + názvu a popisu</span>
               <button class="pill-btn primary" onclick="triggerManualMusicRecognition('${escapeHtml(video.id)}', ${isModal})" style="padding:6px 12px; font-size:0.78rem;">
@@ -1683,18 +1910,14 @@
       if (!state.profile) return 50;
       const aff = state.profile.affinities;
       let score = 20;
-
       score += (aff.categories[video.category] || 0) * 6;
       score += (aff.channels[video.channelId] || 0) * 8;
       if (state.profile.subscriptions.some(s => s.channelId === video.channelId)) score += 25;
-      (video.tags || []).forEach(t => {
-        score += (aff.tags[t.toLowerCase()] || 0) * 4;
-      });
+      (video.tags || []).forEach(t => { score += (aff.tags[t.toLowerCase()] || 0) * 4; });
       if (state.profile.dislikedIds.includes(video.id)) score -= 80;
       if (state.profile.likedIds.includes(video.id)) score += 15;
       const daysOld = Math.max(0, (Date.now() - new Date(video.publishedAt || Date.now()).getTime()) / 86400000);
       score += Math.max(0, 20 - daysOld * 0.5);
-
       return Math.min(99, Math.max(1, Math.round(score)));
     }
 
@@ -1740,12 +1963,8 @@
 
         state.nextPageToken = data.nextPageToken || null;
         const ids = (data.items || []).map(i => i.id?.videoId).filter(Boolean);
-        if (!ids.length) {
-          showToast('Žiadne nové videá pre dopyt: ' + searchQ);
-          return;
-        }
+        if (!ids.length) { showToast('Žiadne nové videá pre dopyt: ' + searchQ); return; }
 
-        // Doplnenie detailov vrátane status.license a topicDetails pre rozpoznávač hudby
         const detailsUrl = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics,status,topicDetails&id=${ids.join(',')}&key=${encodeURIComponent(apiKey)}`;
         const detRes = await fetch(detailsUrl);
         const detData = await detRes.json();
@@ -1823,10 +2042,13 @@
     }
 
     /* ==========================================================================
-       6. PROFILY, PRIHLASOVANIE & REGISTRÁCIA
+       6. PROFILY, PRIHLASOVANIE, REGISTRÁCIA & ADMIN OPRÁVNENIA
        ========================================================================== */
     async function saveProfile() {
-      if (state.profile) await dbPut('profiles', state.profile);
+      if (state.profile) {
+        await dbPut('profiles', state.profile);
+        cloudSyncCurrentIndexedDB();
+      }
     }
 
     async function loadUserSession(user) {
@@ -1840,6 +2062,8 @@
       state.profile = prof;
       updateUserUI();
       renderAll();
+      cloudSyncCurrentIndexedDB();
+      checkModerationLock();
     }
 
     function updateUserUI() {
@@ -1850,8 +2074,12 @@
       document.getElementById('authLoggedOutView').style.display = isGuest ? 'block' : 'none';
       document.getElementById('authLoggedInView').style.display = isGuest ? 'none' : 'block';
       document.getElementById('profileModalAvatar').textContent = (u.name || 'U')[0].toUpperCase();
-      document.getElementById('profileModalName').textContent = u.name;
-      document.getElementById('profileModalEmail').textContent = u.email;
+      document.getElementById('profileModalName').textContent = u.name + (isAdminUser() ? ' 🛡️' : '');
+      document.getElementById('profileModalEmail').textContent = u.email + (u.isPrivate ? ' (Súkromný účet)' : '');
+
+      const adminOk = isAdminUser();
+      document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('visible', adminOk));
+
       renderSidebarSubs();
       renderSavedAccounts();
     }
@@ -1860,14 +2088,19 @@
       const users = await dbGetAll('users');
       const box = document.getElementById('savedAccountsList');
       box.innerHTML = users.length
-        ? users.map(u => `<button class="chip" onclick="quickSwitchUser('${escapeHtml(u.email)}')">👤 ${escapeHtml(u.name)}</button>`).join('')
+        ? users.map(u => `<button class="chip" onclick="quickSwitchUser('${escapeHtml(u.email)}')">${u.role === 'admin' ? '🛡️ ' : '👤 '}${escapeHtml(u.name)}</button>`).join('')
         : '<span style="font-size:0.8rem; color:var(--text-muted);">Zatiaľ žiadne uložené účty.</span>';
     }
 
     window.quickSwitchUser = async (email) => {
       const user = await dbGet('users', email);
       if (!user) return;
-      if (user.pin) {
+      if (user.role === 'admin') {
+        const enteredPw = prompt(`Zadaj administrátorské heslo pre ${user.name}:`);
+        if (enteredPw === null) return;
+        const enteredHash = await hashPassword(enteredPw);
+        if (enteredHash !== user.passwordHash) return showToast('❌ Nesprávne administrátorské heslo!');
+      } else if (user.pin) {
         const entered = prompt(`Zadaj 4-miestny PIN pre profil ${user.name}:`);
         if (entered !== user.pin) return showToast('❌ Nesprávny PIN!');
       }
@@ -1877,18 +2110,169 @@
     };
 
     /* ==========================================================================
+       6B. GAMEPLA631 ADMIN PANEL RENDERER
+       ========================================================================== */
+    async function renderAdminPanel() {
+      if (!isAdminUser()) return;
+      updateCloudStatusUI(state.cloud.statusText);
+
+      const localUsers = await dbGetAll('users');
+      const userMap = new Map();
+      for (const u of localUsers) {
+        const prof = await dbGet('profiles', u.email);
+        userMap.set(u.email, await buildSafeUserCloudRecord(u, prof));
+      }
+      Object.values(state.cloud.records).forEach(rec => {
+        if (rec.recordKey?.startsWith('user:')) userMap.set(rec.userEmail, rec);
+      });
+
+      const allUsers = Array.from(userMap.values());
+      const privateCount = allUsers.filter(u => u.isPrivate).length;
+      const watchEvents = Object.values(state.cloud.records)
+        .filter(r => r.recordKey?.startsWith('watch:'))
+        .sort((a,b) => new Date(b.watchedAt || 0) - new Date(a.watchedAt || 0));
+
+      document.getElementById('adminStatsGrid').innerHTML = `
+        <div class="admin-stat-card"><div style="font-size:0.75rem; color:var(--text-muted);">Všetky účty (Cloud + DB)</div><div class="admin-stat-val">${allUsers.length}</div></div>
+        <div class="admin-stat-card"><div style="font-size:0.75rem; color:var(--text-muted);">Súkromné účty</div><div class="admin-stat-val" style="color:#fbbf24;">${privateCount}</div></div>
+        <div class="admin-stat-card"><div style="font-size:0.75rem; color:var(--text-muted);">Sledované videá v Cloude</div><div class="admin-stat-val" style="color:var(--yt-blue);">${watchEvents.length}</div></div>
+        <div class="admin-stat-card"><div style="font-size:0.75rem; color:var(--text-muted);">MQTT Cloud Udalosti</div><div class="admin-stat-val" style="color:var(--success);">${state.cloud.eventLog.length}</div></div>
+      `;
+
+      // Záložka 1: Čo ľudia pozerajú
+      document.getElementById('adminWatchTab').innerHTML = `
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Používateľ</th><th>Typ</th><th>Video (YouTube API v3)</th><th>Kanál &amp; Čas</th><th>Dohľad / Hovor</th></tr></thead>
+            <tbody>
+              ${watchEvents.length ? watchEvents.map(ev => {
+                const mod = getUserModerationState(ev.userEmail);
+                const isSelf = ev.userEmail === GAMEPLA631_CLOUD.adminEmail;
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(ev.userName || 'Používateľ')}</strong><br><small style="color:var(--text-muted);">${escapeHtml(ev.userEmail)}</small></td>
+                    <td>${ev.isPrivate ? '<span class="privacy-badge private">🔒 Súkromný</span>' : '<span class="privacy-badge public">🌐 Verejný</span>'} ${mod ? '<span class="privacy-badge banned">⛔ Odpojený</span>' : ''}</td>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:10px;">
+                        <img src="${escapeHtml(ev.thumbnail || `https://i.ytimg.com/vi/${ev.videoId}/hqdefault.jpg`)}" style="width:68px; aspect-ratio:16/9; border-radius:6px; object-fit:cover;" />
+                        <div>
+                          <div style="font-weight:600;">${escapeHtml(ev.watchingTitle || ev.videoId)}</div>
+                          <small style="color:var(--yt-blue);">ID: ${escapeHtml(ev.videoId)}</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>${escapeHtml(ev.watchingChannel || 'YouTube')}<br><small style="color:var(--text-muted);">${formatDate(ev.watchedAt)}</small></td>
+                    <td>
+                      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button class="pill-btn" style="padding:5px 9px; font-size:0.75rem;" onclick="closeModal('adminPanelModal'); openVideo('${escapeHtml(ev.videoId)}')">▶</button>
+                        ${!isSelf ? `
+                          <button class="pill-btn" style="padding:5px 9px; font-size:0.75rem; color:#fbbf24;" onclick="adminDisconnectUser('${escapeHtml(ev.userEmail)}', 'timed')" title="Odpojiť na čas">⏱️ Na čas</button>
+                          <button class="pill-btn" style="padding:5px 9px; font-size:0.75rem; color:#ef4444;" onclick="adminDisconnectUser('${escapeHtml(ev.userEmail)}', 'permanent')" title="Odpojiť natrvalo">⛔ Natrvalo</button>
+                          ${mod ? `<button class="pill-btn" style="padding:5px 9px; font-size:0.75rem; color:#4ade80;" onclick="adminDisconnectUser('${escapeHtml(ev.userEmail)}', 'restore')">✅ Obnoviť</button>` : ''}
+                        ` : ''}
+                      </div>
+                    </td>
+                  </tr>`;
+              }).join('') : '<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">Zatiaľ neboli v cloude zaznamenané žiadne prehratia.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // Záložka 2: Všetky účty & Moderácia (Verejné + Súkromné)
+      document.getElementById('adminUsersTab').innerHTML = `
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Účet</th><th>Stav &amp; Súkromie</th><th>Naposledy pozeral</th><th>Štatistika</th><th>Odpojiť z hovoru / platformy</th></tr></thead>
+            <tbody>
+              ${allUsers.map(u => {
+                const mod = getUserModerationState(u.userEmail);
+                const isSelf = u.userEmail === GAMEPLA631_CLOUD.adminEmail;
+                const statusBadge = u.role === 'admin'
+                  ? '<span class="privacy-badge admin">🛡️ Admin</span>'
+                  : (u.isPrivate ? '<span class="privacy-badge private">🔒 Súkromný</span>' : '<span class="privacy-badge public">🌐 Verejný</span>');
+                const modInfo = mod
+                  ? `<div style="margin-top:4px;"><span class="privacy-badge banned">${mod.status === 'permanent' ? '⛔ Natrvalo odpojený' : '⏱️ Odpojený do ' + new Date(mod.expiresAt).toLocaleTimeString('sk-SK')}</span></div>`
+                  : '';
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(u.userName)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(u.userEmail)}</small></td>
+                    <td>${statusBadge} ${modInfo}</td>
+                    <td>${u.watchingTitle ? `<strong>${escapeHtml(u.watchingTitle)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(u.watchingChannel || '')}</small>` : '<span style="color:var(--text-muted);">Nič nepozeral</span>'}</td>
+                    <td>👍 ${u.likedCount || 0} • 📺 ${u.subsCount || 0} • 🕒 ${u.historyCount || 0}</td>
+                    <td>
+                      ${isSelf ? '<span style="font-size:0.78rem; color:var(--text-muted);">Chránený Admin</span>' : `
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                          <button class="pill-btn" style="padding:5px 10px; font-size:0.76rem; color:#fbbf24;" onclick="adminDisconnectUser('${escapeHtml(u.userEmail)}', 'timed')">⏱️ Na čas</button>
+                          <button class="pill-btn" style="padding:5px 10px; font-size:0.76rem; color:#ef4444;" onclick="adminDisconnectUser('${escapeHtml(u.userEmail)}', 'permanent')">⛔ Natrvalo</button>
+                          ${mod ? `<button class="pill-btn" style="padding:5px 10px; font-size:0.76rem; color:#4ade80;" onclick="adminDisconnectUser('${escapeHtml(u.userEmail)}', 'restore')">✅ Obnoviť</button>` : ''}
+                        </div>
+                      `}
+                    </td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // Záložka 3: Cloud MQTT Log
+      document.getElementById('adminLogTab').innerHTML = `
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Čas</th><th>Téma (MQTT)</th><th>Používateľ</th><th>Detail</th></tr></thead>
+            <tbody>
+              ${state.cloud.eventLog.length ? state.cloud.eventLog.map(l => `
+                <tr>
+                  <td><small>${new Date(l.time).toLocaleTimeString('sk-SK')}</small></td>
+                  <td><code>${escapeHtml(l.topic)}</code></td>
+                  <td>${escapeHtml(l.user)}</td>
+                  <td>${escapeHtml(l.detail)}</td>
+                </tr>`).join('') : '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--text-muted);">Žiadne prijaté MQTT správy v tejto relácii.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function adminEnrichWatchedWithYouTubeAPI() {
+      const apiKey = state.apiConfig.apiKey.trim();
+      if (!apiKey) return showToast('Zadaj YouTube Data API v3 kľúč v "API & DB".');
+      const watchRecs = Object.values(state.cloud.records).filter(r => r.recordKey?.startsWith('watch:') && r.videoId);
+      const ids = [...new Set(watchRecs.map(r => r.videoId))].slice(0, 40);
+      if (!ids.length) return showToast('Žiadne videá na overenie.');
+
+      const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,status&id=${ids.join(',')}&key=${encodeURIComponent(apiKey)}`);
+      const data = await res.json();
+      if (!res.ok) return showToast('API Chyba: ' + (data.error?.message || 'Chyba'));
+
+      for (const item of (data.items || [])) {
+        for (const r of watchRecs.filter(x => x.videoId === item.id)) {
+          r.watchingTitle = item.snippet?.title || r.watchingTitle;
+          r.watchingChannel = item.snippet?.channelTitle || r.watchingChannel;
+          r.thumbnail = item.snippet?.thumbnails?.high?.url || r.thumbnail;
+          r.views = parseInt(item.statistics?.viewCount || r.views || 0, 10);
+          state.cloud.records[r.recordKey] = r;
+          await dbPut('cloudRecords', r);
+        }
+      }
+      state.apiConfig.quotaToday += 1;
+      await dbPut('settings', { key: 'apiConfig', value: state.apiConfig });
+      updateSyncIndicator();
+      renderAdminPanel();
+      showToast('✅ Sledované videá overené cez YouTube Data API v3!');
+    }
+
+    /* ==========================================================================
        7. RENDEROVANIE UI (Netflix Hero, Karusely, Shorts, Škálovateľná Mriežka)
        ========================================================================== */
     function getFilteredVideos() {
       let list = [...state.videos];
 
-      if (state.activeView === 'foryou') {
-        list.sort((a, b) => computeAlgoScore(b) - computeAlgoScore(a));
-      } else if (state.activeView === 'trending') {
-        list.sort((a, b) => b.views - a.views);
-      } else if (state.activeView === 'shorts') {
-        list = list.filter(v => v.durationSec > 0 && v.durationSec <= 65);
-      } else if (state.activeView === 'subscriptions') {
+      if (state.activeView === 'foryou') list.sort((a, b) => computeAlgoScore(b) - computeAlgoScore(a));
+      else if (state.activeView === 'trending') list.sort((a, b) => b.views - a.views);
+      else if (state.activeView === 'shorts') list = list.filter(v => v.durationSec > 0 && v.durationSec <= 65);
+      else if (state.activeView === 'subscriptions') {
         const subIds = new Set(state.profile.subscriptions.map(s => s.channelId));
         list = list.filter(v => subIds.has(v.channelId));
       } else if (state.activeView === 'history') {
@@ -2056,6 +2440,7 @@
     }
 
     window.openVideo = async (videoId) => {
+      if (checkModerationLock()) return;
       const video = state.videos.find(v => v.id === videoId);
       if (!video) return;
       state.currentVideoId = videoId;
@@ -2093,6 +2478,7 @@
       state.profile.history.unshift({ videoId, watchedAt: new Date().toISOString(), progress: Math.floor(Math.random() * 60) + 25 });
       if (state.profile.history.length > 100) state.profile.history.pop();
       await recordInteraction(video, 3);
+      cloudLogWatchActivity(video);
 
       updateWatchActionButtons();
       renderWatchMusicCard(video);
@@ -2164,13 +2550,8 @@
 
     window.toggleWatchLater = async (vid) => {
       const idx = state.profile.watchLaterIds.indexOf(vid);
-      if (idx >= 0) {
-        state.profile.watchLaterIds.splice(idx, 1);
-        showToast('Odstránené zo zoznamu Pozrieť neskôr');
-      } else {
-        state.profile.watchLaterIds.unshift(vid);
-        showToast('🔖 Pridané do Pozrieť neskôr');
-      }
+      if (idx >= 0) { state.profile.watchLaterIds.splice(idx, 1); showToast('Odstránené zo zoznamu Pozrieť neskôr'); }
+      else { state.profile.watchLaterIds.unshift(vid); showToast('🔖 Pridané do Pozrieť neskôr'); }
       await saveProfile();
       if (state.currentVideoId === vid) updateWatchActionButtons();
       renderAll();
@@ -2189,10 +2570,7 @@
         const has = pl.videoIds.includes(vid);
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; background:var(--bg-elevated); border-radius:10px; margin-bottom:8px;">
-            <div>
-              <strong>${escapeHtml(pl.name)}</strong>
-              <div style="font-size:0.75rem; color:var(--text-muted);">${pl.videoIds.length} videí</div>
-            </div>
+            <div><strong>${escapeHtml(pl.name)}</strong><div style="font-size:0.75rem; color:var(--text-muted);">${pl.videoIds.length} videí</div></div>
             <button class="pill-btn ${has ? 'primary' : ''}" onclick="toggleVideoInPlaylist('${escapeHtml(pl.id)}')">${has ? '✓ Pridané' : '+ Pridať'}</button>
           </div>
         `;
@@ -2220,16 +2598,9 @@
     function renderAnalytics() {
       const p = state.profile;
       document.getElementById('analyticsStatsGrid').innerHTML = `
-        <div style="background:var(--bg-elevated); padding:12px; border-radius:12px;">
-          <div style="font-size:0.76rem; color:var(--text-muted);">Pozreté videá</div>
-          <div style="font-size:1.3rem; font-weight:800;">${p.history.length}</div>
-        </div>
-        <div style="background:var(--bg-elevated); padding:12px; border-radius:12px;">
-          <div style="font-size:0.76rem; color:var(--text-muted);">Páči sa mi / Odbery</div>
-          <div style="font-size:1.3rem; font-weight:800;">${p.likedIds.length} / ${p.subscriptions.length}</div>
-        </div>
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:12px;"><div style="font-size:0.76rem; color:var(--text-muted);">Pozreté videá</div><div style="font-size:1.3rem; font-weight:800;">${p.history.length}</div></div>
+        <div style="background:var(--bg-elevated); padding:12px; border-radius:12px;"><div style="font-size:0.76rem; color:var(--text-muted);">Páči sa mi / Odbery</div><div style="font-size:1.3rem; font-weight:800;">${p.likedIds.length} / ${p.subscriptions.length}</div></div>
       `;
-
       const entries = Object.entries(p.affinities.tags).sort((a,b) => b[1] - a[1]).slice(0, 7);
       const maxVal = entries[0]?.[1] || 1;
       document.getElementById('affinityBars').innerHTML = entries.length
@@ -2239,6 +2610,12 @@
               <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${Math.round((val/maxVal)*100)}%"></div></div>
             </div>`).join('')
         : '<div style="font-size:0.84rem; color:var(--text-muted);">Pozri si alebo olajkuj pár videí a algoritmus začne budovať tvoj profil záujmov.</div>';
+    }
+
+    function openAdminPanelModal() {
+      if (!isAdminUser()) return showToast('⛔ Prístup iba pre administrátora Gamepla631!');
+      renderAdminPanel();
+      openModal('adminPanelModal');
     }
 
     function bindEvents() {
@@ -2254,12 +2631,9 @@
       };
 
       document.getElementById('logoHomeBtn').onclick = () => {
-        state.activeView = 'home';
-        state.activeCategory = 'Všetko';
-        state.searchQuery = '';
+        state.activeView = 'home'; state.activeCategory = 'Všetko'; state.searchQuery = '';
         document.getElementById('searchInput').value = '';
-        showBrowseView();
-        renderAll();
+        showBrowseView(); renderAll();
       };
 
       document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
@@ -2268,8 +2642,7 @@
           btn.classList.add('active');
           state.activeView = btn.dataset.view;
           document.getElementById('viewHeading').textContent = btn.querySelector('.nav-label').textContent;
-          showBrowseView();
-          renderAll();
+          showBrowseView(); renderAll();
           document.getElementById('sidebar').classList.remove('mobile-open');
         };
       });
@@ -2294,8 +2667,7 @@
           await saveProfile();
         }
         histDrop.classList.remove('open');
-        showBrowseView();
-        renderAll();
+        showBrowseView(); renderAll();
       };
 
       searchIn.oninput = () => {
@@ -2326,15 +2698,9 @@
       document.getElementById('voiceSearchBtn').onclick = () => {
         const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!Speech) return showToast('Hlasové vyhľadávanie nie je podporované v tomto prehliadači.');
-        const rec = new Speech();
-        rec.lang = 'sk-SK';
-        rec.onresult = (ev) => {
-          const text = ev.results[0][0].transcript;
-          searchIn.value = text;
-          runSearch(text);
-        };
-        rec.start();
-        showToast('🎙️ Počúvam...');
+        const rec = new Speech(); rec.lang = 'sk-SK';
+        rec.onresult = (ev) => { const text = ev.results[0][0].transcript; searchIn.value = text; runSearch(text); };
+        rec.start(); showToast('🎙️ Počúvam...');
       };
 
       document.getElementById('gridScaleRange').oninput = (e) => {
@@ -2363,40 +2729,28 @@
         if (v) renderWatchMusicCard(v);
       };
       document.getElementById('watchLikeBtn').onclick = async () => {
-        const vid = state.currentVideoId;
-        const v = state.videos.find(x => x.id === vid);
+        const vid = state.currentVideoId; const v = state.videos.find(x => x.id === vid);
         state.profile.dislikedIds = state.profile.dislikedIds.filter(id => id !== vid);
         const i = state.profile.likedIds.indexOf(vid);
         if (i >= 0) state.profile.likedIds.splice(i, 1);
         else { state.profile.likedIds.push(vid); await recordInteraction(v, 5); showToast('👍 Algoritmus si zapamätal, čo sa ti páči!'); }
-        await saveProfile();
-        updateWatchActionButtons();
+        await saveProfile(); updateWatchActionButtons();
       };
       document.getElementById('watchDislikeBtn').onclick = async () => {
-        const vid = state.currentVideoId;
-        const v = state.videos.find(x => x.id === vid);
+        const vid = state.currentVideoId; const v = state.videos.find(x => x.id === vid);
         state.profile.likedIds = state.profile.likedIds.filter(id => id !== vid);
         const i = state.profile.dislikedIds.indexOf(vid);
         if (i >= 0) state.profile.dislikedIds.splice(i, 1);
         else { state.profile.dislikedIds.push(vid); await recordInteraction(v, -4); showToast('👎 Znižujem váhu podobného obsahu.'); }
-        await saveProfile();
-        updateWatchActionButtons();
+        await saveProfile(); updateWatchActionButtons();
       };
       document.getElementById('watchSubBtn').onclick = async () => {
         const v = state.videos.find(x => x.id === state.currentVideoId);
         if (!v) return;
         const idx = state.profile.subscriptions.findIndex(s => s.channelId === v.channelId);
-        if (idx >= 0) {
-          state.profile.subscriptions.splice(idx, 1);
-          showToast(`Odber kanála ${v.channel} zrušený`);
-        } else {
-          state.profile.subscriptions.push({ channelId: v.channelId, channel: v.channel });
-          await recordInteraction(v, 6);
-          showToast(`🔔 Odoberáš kanál ${v.channel}`);
-        }
-        await saveProfile();
-        updateWatchActionButtons();
-        renderSidebarSubs();
+        if (idx >= 0) { state.profile.subscriptions.splice(idx, 1); showToast(`Odber kanála ${v.channel} zrušený`); }
+        else { state.profile.subscriptions.push({ channelId: v.channelId, channel: v.channel }); await recordInteraction(v, 6); showToast(`🔔 Odoberáš kanál ${v.channel}`); }
+        await saveProfile(); updateWatchActionButtons(); renderSidebarSubs();
       };
       document.getElementById('watchLaterBtn').onclick = () => toggleWatchLater(state.currentVideoId);
       document.getElementById('watchPlaylistBtn').onclick = () => openPlaylistModal(state.currentVideoId);
@@ -2407,8 +2761,7 @@
         document.getElementById('miniPlayerBody').appendChild(iframe);
         document.getElementById('miniPlayerTitle').textContent = document.getElementById('watchTitle').textContent;
         document.getElementById('miniPlayer').classList.add('open');
-        state.miniActive = true;
-        showBrowseView();
+        state.miniActive = true; showBrowseView();
       };
       document.getElementById('miniExpandBtn').onclick = () => openVideo(state.currentVideoId);
       document.getElementById('miniCloseBtn').onclick = () => {
@@ -2424,14 +2777,9 @@
         if (state.sleepTimer) clearTimeout(state.sleepTimer);
         const m = parseInt(mins, 10);
         if (m > 0) {
-          state.sleepTimer = setTimeout(() => {
-            document.getElementById('ytIframe').src = '';
-            showToast('⏱️ Časovač vypnutia zastavil video.');
-          }, m * 60000);
+          state.sleepTimer = setTimeout(() => { document.getElementById('ytIframe').src = ''; showToast('⏱️ Časovač vypnutia zastavil video.'); }, m * 60000);
           showToast(`⏱️ Časovač nastavený na ${m} minút`);
-        } else {
-          showToast('⏱️ Časovač zrušený');
-        }
+        } else showToast('⏱️ Časovač zrušený');
       };
 
       document.getElementById('shareBtn').onclick = async () => {
@@ -2449,39 +2797,75 @@
 
       document.getElementById('saveNoteBtn').onclick = async () => {
         state.profile.notes[state.currentVideoId] = document.getElementById('videoNoteInput').value;
-        await saveProfile();
-        showToast('📝 Poznámka uložená do lokálnej DB');
+        await saveProfile(); showToast('📝 Poznámka uložená do lokálnej DB');
       };
 
       document.getElementById('postCommentBtn').onclick = async () => {
         const inp = document.getElementById('commentInput');
         const text = inp.value.trim();
         if (!text) return;
-        const comment = {
-          id: 'c_' + Date.now(),
-          videoId: state.currentVideoId,
-          author: state.currentUser.name,
-          text,
-          createdAt: new Date().toISOString()
-        };
+        const comment = { id: 'c_' + Date.now(), videoId: state.currentVideoId, author: state.currentUser.name, text, createdAt: new Date().toISOString() };
         await dbPut('comments', comment);
-        state.comments.push(comment);
-        inp.value = '';
+        state.comments.push(comment); inp.value = '';
         renderComments(state.currentVideoId);
       };
 
       document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));
       document.getElementById('userProfileBtn').onclick = () => { renderSavedAccounts(); openModal('authModal'); };
+      document.getElementById('modSwitchAdminBtn').onclick = async () => {
+        await loadUserSession({ email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H', role: 'user' });
+        renderSavedAccounts();
+        openModal('authModal');
+      };
       document.getElementById('apiModalBtn').onclick = () => {
         document.getElementById('apiKeyInput').value = state.apiConfig.apiKey || '';
         document.getElementById('syncTopicsInput').value = state.apiConfig.topics || '';
         document.getElementById('syncIntervalSelect').value = String(state.apiConfig.intervalMs || 0);
         document.getElementById('regionSelect').value = state.apiConfig.region || 'SK';
         updateSyncIndicator();
+        updateCloudStatusUI(state.cloud.statusText);
         openModal('apiModal');
       };
       document.getElementById('openAnalyticsNav').onclick = () => { renderAnalytics(); openModal('analyticsModal'); };
 
+      // Admin Panel tlačidlá
+      document.getElementById('headerAdminBtn').onclick = openAdminPanelModal;
+      document.getElementById('openAdminNav').onclick = openAdminPanelModal;
+      document.getElementById('profileOpenAdminBtn').onclick = () => { closeModal('authModal'); openAdminPanelModal(); };
+      document.getElementById('adminRequestSyncBtn').onclick = async () => {
+        await cloudPublish('commands', { type: 'REQUEST_FULL_SYNC', by: GAMEPLA631_CLOUD.adminEmail }, false);
+        await cloudSyncAllLocalUsers();
+        renderAdminPanel();
+        showToast('📡 Cloud požiadavka odoslaná všetkým zariadeniam.');
+      };
+      document.getElementById('adminPushLocalBtn').onclick = async () => {
+        await cloudSyncAllLocalUsers();
+        renderAdminPanel();
+        showToast('☁️ Lokálna IndexedDB odoslaná do Gamepla631 Cloudu.');
+      };
+      document.getElementById('adminEnrichYtBtn').onclick = adminEnrichWatchedWithYouTubeAPI;
+      document.getElementById('adminExportCloudBtn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state.cloud.records, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = `gamepla631-cloud-db-${new Date().toISOString().slice(0,10)}.json`; a.click();
+        showToast('💾 Cloud databáza exportovaná!');
+      };
+
+      const adminTabs = [
+        ['adminTabWatchBtn', 'adminWatchTab'],
+        ['adminTabUsersBtn', 'adminUsersTab'],
+        ['adminTabLogBtn', 'adminLogTab']
+      ];
+      adminTabs.forEach(([btnId, panelId]) => {
+        document.getElementById(btnId).onclick = () => {
+          adminTabs.forEach(([b, p]) => {
+            document.getElementById(b).classList.toggle('active', b === btnId);
+            document.getElementById(p).style.display = p === panelId ? 'block' : 'none';
+          });
+        };
+      });
+
+      // Auth tabs & forms
       document.getElementById('tabLoginBtn').onclick = () => {
         document.getElementById('tabLoginBtn').classList.add('active');
         document.getElementById('tabRegisterBtn').classList.remove('active');
@@ -2501,14 +2885,15 @@
         const email = document.getElementById('regEmail').value.trim().toLowerCase();
         const pw = document.getElementById('regPassword').value;
         const pin = document.getElementById('regPin').value.trim();
+        const isPrivate = document.getElementById('regPrivate').checked;
 
         const existing = await dbGet('users', email);
         if (existing) return showToast('❌ Tento e-mail je už zaregistrovaný.');
-        const user = { email, name, passwordHash: await hashPassword(pw), pin };
+        const user = { email, name, passwordHash: await hashPassword(pw), pin, isPrivate, role: 'user' };
         await dbPut('users', user);
         await loadUserSession(user);
         closeModal('authModal');
-        showToast(`🎉 Účet ${name} vytvorený v lokálnej databáze!`);
+        showToast(`🎉 ${isPrivate ? 'Súkromný' : 'Verejný'} účet ${name} vytvorený a zosynchronizovaný do Gamepla631 Cloudu!`);
       };
 
       document.getElementById('loginForm').onsubmit = async (e) => {
@@ -2526,7 +2911,7 @@
       };
 
       document.getElementById('logoutBtn').onclick = async () => {
-        await loadUserSession({ email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H' });
+        await loadUserSession({ email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H', role: 'user' });
         closeModal('authModal');
         showToast('Odhlásený do režimu Hosť');
       };
@@ -2549,25 +2934,19 @@
         if (!name) return;
         const newPl = { id: 'pl_' + Date.now(), name, videoIds: state.playlistTargetVid ? [state.playlistTargetVid] : [] };
         state.profile.playlists.push(newPl);
-        await saveProfile();
-        inp.value = '';
-        renderPlaylistModal();
+        await saveProfile(); inp.value = ''; renderPlaylistModal();
         showToast(`📂 Playlist "${name}" vytvorený`);
       };
 
       document.getElementById('exportDbBtn').onclick = async () => {
         const dump = {
-          videos: await dbGetAll('videos'),
-          users: await dbGetAll('users'),
-          profiles: await dbGetAll('profiles'),
-          comments: await dbGetAll('comments'),
-          settings: await dbGetAll('settings')
+          videos: await dbGetAll('videos'), users: await dbGetAll('users'),
+          profiles: await dbGetAll('profiles'), comments: await dbGetAll('comments'),
+          settings: await dbGetAll('settings'), cloudRecords: await dbGetAll('cloudRecords')
         };
         const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `bannatube-backup-${new Date().toISOString().slice(0,10)}.json`;
-        a.click();
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = `bannatube-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
         showToast('💾 Záloha databázy exportovaná!');
       };
 
@@ -2580,6 +2959,7 @@
         for (const p of (data.profiles || [])) await dbPut('profiles', p);
         for (const c of (data.comments || [])) await dbPut('comments', c);
         for (const s of (data.settings || [])) await dbPut('settings', s);
+        for (const cr of (data.cloudRecords || [])) await dbPut('cloudRecords', cr);
         showToast('📂 Databáza obnovená! Reštartujem...');
         setTimeout(() => location.reload(), 800);
       };
@@ -2589,16 +2969,13 @@
         await dbClear('videos');
         for (const v of SEED_VIDEOS) await dbPut('videos', v);
         state.videos = [...SEED_VIDEOS];
-        renderAll();
-        updateSyncIndicator();
+        renderAll(); updateSyncIndicator();
         showToast('🗑️ Cache videí vyčistená');
       };
 
       document.getElementById('resetAlgoBtn').onclick = async () => {
         state.profile.affinities = { tags: {}, categories: {}, channels: {} };
-        await saveProfile();
-        renderAnalytics();
-        renderAll();
+        await saveProfile(); renderAnalytics(); renderAll();
         showToast('🔄 Preferencie algoritmu boli resetované');
       };
 
@@ -2615,7 +2992,7 @@
     }
 
     /* ==========================================================================
-       10. ŠTART APLIKÁCIE
+       10. ŠTART APLIKÁCIE & ZALOŽENIE VEREJNÉHO ADMIN ÚČTU GAMEPLA631
        ========================================================================== */
     (async function boot() {
       const savedTheme = localStorage.getItem('bannatube_theme');
@@ -2626,6 +3003,20 @@
 
       await initDB();
 
+      // Automatické založenie verejného administrátorského účtu Gamepla631 Corporation
+      const existingAdmin = await dbGet('users', GAMEPLA631_CLOUD.adminEmail);
+      const adminHash = await hashPassword(GAMEPLA631_CLOUD.adminPublicPassword);
+      if (!existingAdmin || existingAdmin.passwordHash !== adminHash) {
+        await dbPut('users', {
+          email: GAMEPLA631_CLOUD.adminEmail,
+          name: GAMEPLA631_CLOUD.adminName,
+          passwordHash: adminHash,
+          pin: '',
+          isPrivate: false,
+          role: 'admin'
+        });
+      }
+
       let storedVideos = await dbGetAll('videos');
       if (!storedVideos.length) {
         for (const v of SEED_VIDEOS) await dbPut('videos', v);
@@ -2633,6 +3024,9 @@
       }
       state.videos = storedVideos;
       state.comments = await dbGetAll('comments');
+
+      const storedCloud = await dbGetAll('cloudRecords');
+      for (const rec of storedCloud) state.cloud.records[rec.recordKey] = rec;
 
       const savedApi = await dbGet('settings', 'apiConfig');
       if (savedApi?.value) {
@@ -2646,11 +3040,12 @@
 
       const lastEmail = localStorage.getItem('bannatube_active_email');
       let user = lastEmail ? await dbGet('users', lastEmail) : null;
-      if (!user) user = { email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H' };
+      if (!user) user = { email: 'guest@bannatube.local', name: 'Hosť', avatar: 'H', role: 'user' };
 
       bindEvents();
       await loadUserSession(user);
       setupAutoSyncTimer();
+      connectGamepla631Cloud();
     })();
   </script>
 </body>
